@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Антон Бузулуцкий · Продуктовый дизайнер</title>
+  <meta name="robots" content="noindex, nofollow"/>
+  <link rel="icon" type="image/png" href="assets/icons/anton-favicon.png"/>
+  <link rel="preload" href="assets/fonts/inter/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href="assets/fonts/inter/Inter-SemiBold.woff2" as="font" type="font/woff2" crossorigin/>
+  <style>
+    @font-face{font-family:'Inter';src:url('assets/fonts/inter/Inter-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+    @font-face{font-family:'Inter';src:url('assets/fonts/inter/Inter-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+    @font-face{font-family:'Inter';src:url('assets/fonts/inter/Inter-SemiBold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+
+    :root{
+      --bg:#0B0C0E;
+      --surface:#121419;
+      --surface2:#171A21;
+      --line:rgba(255,255,255,.10);
+      --ink:#F2F3F5;
+      --sub:#9BA1AE;
+      --muted:#676E7B;
+      --accent:#D5DCE8;
+      --good:#6FD195;
+      --warn:#E6B36A;
+      --sans:'Inter',system-ui,-apple-system,sans-serif;
+      --mono:ui-monospace,'SF Mono',Menlo,monospace;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+    body{background:var(--bg);color:var(--ink);overflow-x:hidden}
+
+    /* Sticky minimal top navigation */
+    .topbar{
+      position:fixed;top:0;left:0;right:0;height:54px;z-index:40;
+      display:flex;align-items:center;justify-content:space-between;gap:20px;
+      padding:0 32px;background:rgba(11,12,14,.86);backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--line);transition:right .22s ease;
+    }
+    body.guide-open .topbar{right:420px}
+    .brand{font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;white-space:nowrap}
+    .nav{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+    .nav::-webkit-scrollbar{display:none}
+    .nav a{
+      font-family:var(--mono);font-size:11.5px;color:var(--muted);text-decoration:none;
+      padding:5px 10px;border-radius:999px;white-space:nowrap;transition:color .15s,background .15s;
+    }
+    .nav a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+    .nav a.cur{color:var(--ink);background:rgba(255,255,255,.12)}
+    .g-btn{
+      background:none;border:1px solid var(--line);color:var(--sub);
+      padding:5px 12px;border-radius:999px;cursor:pointer;
+      font-family:var(--mono);font-size:11.5px;white-space:nowrap;transition:all .15s;
+    }
+    .g-btn:hover,.g-btn.on{color:var(--ink);border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.08)}
+    .top-acts{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+    body.share-clean .top-acts{opacity:0;pointer-events:none}
+    body.share-clean .topbar:hover .top-acts{opacity:.35;pointer-events:auto}
+
+    .prog{position:fixed;top:54px;left:0;height:2px;background:rgba(255,255,255,.42);z-index:42;width:0;transition:width .08s linear}
+
+    /* Longread page container — wide & comfortable so NO clicking/zooming needed! */
+    .page{transition:margin-right .22s ease;padding:54px 0 120px}
+    body.guide-open .page{margin-right:420px}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 40px}
+
+    /* Sections */
+    .sec{padding:88px 0;border-bottom:1px solid var(--line);scroll-margin-top:54px}
+    .sec:last-of-type{border-bottom:0;padding-bottom:40px}
+    .sec.hero{padding:96px 0 80px}
+
+    .kicker{
+      font-family:var(--mono);font-size:12px;letter-spacing:.07em;
+      text-transform:uppercase;color:var(--muted);margin-bottom:10px;
+    }
+    h1{font-size:58px;font-weight:600;letter-spacing:-.04em;line-height:1.06;color:var(--ink)}
+    h2{font-size:36px;font-weight:600;letter-spacing:-.03em;line-height:1.15;color:var(--ink)}
+    .lead{font-size:21px;line-height:1.48;color:var(--sub);max-width:780px;margin-top:14px}
+
+    /* Unified clean top-to-bottom row list */
+    .row-list{display:flex;flex-direction:column;margin-top:34px;max-width:960px}
+    .r-item{
+      display:grid;grid-template-columns:180px 1fr;gap:28px;align-items:baseline;
+      padding:17px 0;border-top:1px solid var(--line);
+    }
+    .r-item:first-child{border-top:0;padding-top:0}
+    .r-item:last-child{padding-bottom:0}
+    .r-item span{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+    .r-item span.warn{color:var(--warn)}
+    .r-item span.good{color:var(--good)}
+    .r-txt{display:flex;flex-direction:column;gap:5px}
+    .r-txt b{font-size:20px;font-weight:500;color:var(--ink);line-height:1.34;letter-spacing:-.015em}
+    .r-txt small{font-size:15px;color:var(--sub);line-height:1.5}
+
+    /* Clean 4-item responsibility list (no pyramid/diagram clutter) */
+    .exp-wrap{margin-top:48px;padding-top:32px;border-top:1px solid var(--line)}
+    .exp-head{display:flex;flex-direction:column;gap:6px;margin-bottom:24px}
+    .exp-head span{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+    .exp-head h3{font-size:24px;font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1.22}
+
+    .num-list{display:flex;flex-direction:column;max-width:960px}
+    .num-item{
+      display:grid;grid-template-columns:48px 220px 1fr;gap:24px;align-items:baseline;
+      padding:18px 0;border-top:1px solid var(--line);
+    }
+    .num-item:first-child{border-top:0;padding-top:0}
+    .num-item:last-child{padding-bottom:0}
+    .num-idx{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.06em}
+    .num-title{font-size:17px;font-weight:600;color:var(--ink);line-height:1.35}
+    .num-desc{font-size:15.5px;color:var(--sub);line-height:1.5}
+
+    /* Adaptive 3-breakpoint visual strip (1440 / 768 / 390) */
+    .adapt-row{display:grid;grid-template-columns:1.55fr .92fr .53fr;gap:20px;align-items:end}
+    .adapt-row .fig img{width:100%;height:auto}
+
+    /* Sub-step dividers inside long cases */
+    .sub-div{
+      margin-top:52px;padding-top:26px;border-top:1px solid var(--line);
+      display:flex;flex-direction:column;gap:6px;
+    }
+    .sub-div span{font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+    .sub-div h3{font-size:24px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+    .sub-div p{font-size:15.5px;color:var(--sub);line-height:1.5;max-width:820px}
+
+    /* ALL DESKTOP SCREENS FULL WIDTH — uniform crisp rounded frames & generous air */
+    .media-block{margin-top:38px;display:flex;flex-direction:column;gap:64px}
+    .fig{display:flex;flex-direction:column;gap:14px}
+    .fig img,.fig video{
+      width:100%;height:auto;display:block;
+      border-radius:16px;border:1px solid rgba(255,255,255,.11);
+      box-shadow:0 24px 60px rgba(0,0,0,.52);
+      background:#111318;
+    }
+    .fig img.crop-top{aspect-ratio:16/10;object-fit:cover;object-position:top center}
+    .fig img.device{
+      border:0;border-radius:0;box-shadow:none;background:transparent;
+      filter:drop-shadow(0 20px 44px rgba(0,0,0,.55));
+    }
+    .figcap{display:flex;flex-direction:column;gap:4px;max-width:860px}
+    .figcap span{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+    .figcap span.warn{color:var(--warn)}
+    .figcap span.good{color:var(--good)}
+    .figcap b{font-size:17.5px;font-weight:500;color:var(--ink);line-height:1.4}
+
+    /* Sequential mobile phone strips (large readable phones side-by-side in natural step order) */
+    .phones-2{display:grid;grid-template-columns:repeat(2,minmax(0,320px));gap:44px;align-items:start}
+    .phones-3{display:grid;grid-template-columns:repeat(3,minmax(0,300px));gap:32px;align-items:start}
+    .phones-2 .fig img,.phones-3 .fig img{width:100%;height:auto}
+
+    .fig img.crop-top{aspect-ratio:16/10;object-fit:cover;object-position:top}
+
+    /* Outcome vs Problems two columns */
+    .vs-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;margin-top:48px}
+    .vs-col{display:flex;flex-direction:column;gap:18px;padding-top:18px;border-top:2px solid var(--line)}
+    .vs-col.good{border-top-color:rgba(111,209,149,.60)}
+    .vs-col.warn{border-top-color:rgba(230,179,106,.60)}
+    .vs-head{font-family:var(--mono);font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+    .vs-col.good .vs-head{color:var(--good)}
+    .vs-col.warn .vs-head{color:var(--warn)}
+    .vs-item{display:flex;flex-direction:column;gap:4px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+    .vs-item:last-child{border-bottom:0;padding-bottom:0}
+    .vs-item b{font-size:18.5px;font-weight:500;color:var(--ink);line-height:1.34}
+    .vs-item small{font-size:14.5px;color:var(--sub);line-height:1.48}
+
+    /* Optional slots for Anton's AI screenshots */
+    .ai-slots{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .ai-slot{
+      min-height:190px;border-radius:14px;border:1px dashed rgba(255,255,255,.18);
+      background:rgba(255,255,255,.018);padding:20px;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:6px;text-align:center;
+    }
+    .ai-slot span,.slot-wide span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+    .ai-slot b,.slot-wide b{font-size:15.5px;font-weight:500;color:var(--sub);line-height:1.35}
+    .slot-wide{
+      min-height:220px;border-radius:14px;border:1px dashed rgba(255,255,255,.18);
+      background:rgba(255,255,255,.018);padding:28px;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      gap:8px;text-align:center;
+    }
+
+    /* Simple calm 4-column grid for 14 Web 2.0 sections (no flashy SVG mindmap) */
+    .web-map-simple{
+      display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;
+      padding:22px;border-radius:16px;
+      background:var(--surface);border:1px solid var(--line);
+    }
+    .wms-col{display:flex;flex-direction:column;gap:10px}
+    .wms-t{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);padding-bottom:8px;border-bottom:1px solid var(--line)}
+    .wms-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+    .wms-list li{font-size:14.5px;color:var(--sub);line-height:1.4}
+    @media (max-width:860px){.web-map-simple{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+    /* Footer */
+    .page-foot{
+      margin-top:64px;padding-top:24px;border-top:1px solid var(--line);
+      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+      font-family:var(--mono);font-size:12px;color:var(--muted);
+    }
+    .page-foot a{color:var(--sub);text-decoration:none}
+    .page-foot a:hover{color:var(--ink)}
+
+    /* Auto-tracking synced Presenter / Director drawer + standalone window (?presenter=1) */
+    .guide{
+      position:fixed;top:0;right:0;bottom:0;width:440px;
+      background:#0E1014;border-left:1px solid var(--line);
+      display:flex;flex-direction:column;z-index:50;
+      transform:translateX(100%);transition:transform .22s ease;
+    }
+    body.guide-open .topbar{right:440px}
+    body.guide-open .page{margin-right:440px}
+    body.guide-open .guide{transform:translateX(0)}
+    .guide-head{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      padding:14px 18px;border-bottom:1px solid var(--line);flex:0 0 auto;
+    }
+    .guide-head-l{display:flex;flex-direction:column;gap:4px;min-width:0}
+    .g-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .g-meta span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+    .g-pace{
+      font-family:var(--mono);font-size:10.5px;padding:2px 8px;border-radius:999px;
+      background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--accent);
+    }
+    .g-pace.fast{color:var(--good);border-color:rgba(111,209,149,.28);background:rgba(111,209,149,.07)}
+    .guide-head b{font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.28}
+    .g-head-r{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+    .g-icon-btn{
+      height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:none;
+      color:var(--sub);cursor:pointer;font-family:var(--mono);font-size:11px;
+      display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+    }
+    .g-icon-btn:hover,.g-icon-btn.on{color:var(--ink);border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.08)}
+    .guide-close{
+      width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:none;
+      color:var(--sub);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;
+    }
+    .guide-close:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+    .g-bar{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;
+      padding:10px 18px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.018);flex:0 0 auto;
+    }
+    .g-tabs{display:flex;gap:6px}
+    .g-timer{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11.5px;color:var(--sub)}
+    .g-timer b{color:var(--ink);font-weight:500;min-width:44px;text-align:right}
+    .g-jump{
+      display:flex;align-items:center;gap:6px;padding:9px 18px;border-bottom:1px solid var(--line);flex:0 0 auto;
+    }
+    .g-jump select{
+      flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);color:var(--ink);
+      border-radius:8px;padding:6px 10px;font-family:var(--sans);font-size:12.5px;outline:none;cursor:pointer;
+    }
+    .g-jump select:focus{border-color:rgba(255,255,255,.32)}
+    .guide-body{
+      flex:1;min-height:0;overflow-y:auto;padding:16px 18px 26px;
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .g-thumb{
+      display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;
+      background:var(--surface);border:1px solid var(--line);
+    }
+    .g-thumb img{width:88px;height:54px;object-fit:cover;object-position:top;border-radius:6px;border:1px solid rgba(255,255,255,.12);flex:0 0 auto}
+    .g-thumb-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+    .g-thumb-txt span{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+    .g-thumb-txt b{font-size:13px;font-weight:500;color:var(--ink);line-height:1.3}
+    .g-sec{
+      padding:13px 15px;border-radius:10px;background:var(--surface);border:1px solid var(--line);
+      display:flex;flex-direction:column;gap:8px;
+    }
+    .g-sec.say{border-color:rgba(213,220,232,.22);background:#14171D}
+    .g-sec.facts{border-color:rgba(111,209,149,.26);background:rgba(111,209,149,.04)}
+    .g-sec.qa{border-color:rgba(230,179,106,.26);background:rgba(230,179,106,.04)}
+    .g-sec.next{border-style:dashed;border-color:rgba(255,255,255,.16);background:transparent}
+    .g-sec-t{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+    .g-sec.facts .g-sec-t{color:var(--good)}
+    .g-sec.qa .g-sec-t{color:var(--warn)}
+    .g-sec.next .g-sec-t{color:var(--muted)}
+    .g-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+    .g-list li{
+      font-size:14.2px;line-height:1.54;color:var(--ink);padding-left:14px;position:relative;
+    }
+    .g-list li::before{
+      content:'•';position:absolute;left:0;top:0;color:var(--muted);
+    }
+    .g-sec-p{font-size:14px;line-height:1.54;color:var(--ink);white-space:pre-line}
+    .g-sec.next .g-sec-p{color:var(--sub);font-size:13.5px}
+    .g-qa-list{display:flex;flex-direction:column;gap:10px}
+    .g-qa-item{display:flex;flex-direction:column;gap:4px;padding-bottom:10px;border-bottom:1px solid rgba(230,179,106,.16)}
+    .g-qa-item:last-child{border-bottom:0;padding-bottom:0}
+    .g-qa-q{font-size:13.5px;font-weight:600;color:var(--warn);line-height:1.38}
+    .g-qa-a{font-size:13.8px;line-height:1.54;color:var(--ink);white-space:pre-line}
+    .guide-foot{
+      padding:11px 18px;border-top:1px solid var(--line);
+      font-family:var(--mono);font-size:11px;color:var(--muted);
+      display:flex;justify-content:space-between;align-items:center;gap:8px;flex:0 0 auto;
+    }
+    .g-sync-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--good);margin-right:6px;vertical-align:middle}
+
+    @media (max-width: 860px){
+      .wrap{padding:0 22px}
+      h1{font-size:42px}
+      h2{font-size:28px}
+      .r-item,.num-item,.phones-2,.phones-3,.before-row,.vs-grid,.ai-slots,.adapt-row,.web-map{grid-template-columns:1fr;gap:12px}
+      .wm-svg{display:none}
+      .wm-hub{order:-1;flex-direction:row;justify-content:center;padding:12px 16px}
+      .topbar{padding:0 16px}
+      .nav{display:none}
+      body.guide-open .topbar{right:0}
+      body.guide-open .page{margin-right:0}
+      .guide{width:100%}
+    }
+
+    /* On-demand backup cases drawer at the bottom (collapsed by default so main run stays 16-18 min!) */
+    .backup-bar{
+      margin-top:44px;padding-top:26px;border-top:1px dashed rgba(255,255,255,.14);
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .backup-bar span{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+    .backup-btns{display:flex;flex-wrap:wrap;gap:10px}
+    .bk-btn{
+      background:var(--surface);border:1px solid var(--line);color:var(--ink);
+      padding:10px 16px;border-radius:10px;cursor:pointer;font-family:var(--sans);font-size:14px;font-weight:500;
+      transition:border-color .15s,background .15s;
+    }
+    .bk-btn:hover,.bk-btn.on{border-color:rgba(255,255,255,.32);background:var(--surface2)}
+    .backup-pane{display:none;margin-top:36px;padding-top:44px;border-top:1px solid var(--line)}
+    .backup-pane.on{display:block}
+  </style>
+</head>
+<body>
+
+  <!-- STICKY TOPBAR -->
+  <header class="topbar">
+    <a class="brand" href="#intro">Антон Бузулуцкий</a>
+    <nav class="nav" id="nav">
+      <a href="#studio" data-for="1">Студия</a>
+      <a href="#ekvio" data-for="2">Эквио</a>
+      <a href="#admin-home" data-for="3">Главная админки</a>
+      <a href="#admin-ai" data-for="4">Концепция и ИИ</a>
+      <a href="#web" data-for="5">Веб 2.0</a>
+      <a href="#next" data-for="6">ИИ</a>
+    </nav>
+  </header>
+  <div class="prog" id="prog"></div>
+
+  <main class="page">
+    <div class="wrap">
+
+      <!-- 00 · HERO -->
+      <section class="sec hero" id="intro" data-sec="0" data-cue="0">
+        <div class="kicker">Знакомство · Ozon Tech</div>
+        <h1>Антон Бузулуцкий</h1>
+        <p class="lead">Продуктовый дизайнер · 11 лет опыта</p>
+      </section>
+
+      <!-- 01 · STUDIO (AGENTON 2 SCREENS + RESTAURANT CRM) -->
+      <section class="sec" id="studio" data-sec="1" data-cue="1">
+        <div class="kicker">2015 — 2018 · Студия Background</div>
+        <h2>Студийный опыт</h2>
+        <p class="lead" style="margin-top:14px">3 года в дизайн-студии: сразу с интерфейсов — CRM, сервисы для бизнеса и веб.</p>
+
+        <div class="media-block">
+          <figure class="fig">
+            <img class="screen-16-10" src="assets/cases/archive/agenton-02.webp" alt="Агентон (Рамблер)"/>
+            <figcaption class="figcap"><span>«Агентон» (Рамблер) · Рабочий стол</span></figcaption>
+          </figure>
+          <figure class="fig">
+            <img class="screen-16-10" src="assets/cases/archive/agenton-04.webp" alt="Агентон (Рамблер) — Объекты и карта"/>
+            <figcaption class="figcap"><span>«Агентон» (Рамблер) · Объекты и карта</span></figcaption>
+          </figure>
+          <figure class="fig">
+            <img class="screen-16-10" src="assets/cases/archive/youhookah-01.webp" alt="CRM для ресторанов"/>
+            <figcaption class="figcap"><span>CRM для ресторанов</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 02 · EKVIO -->
+      <section class="sec" id="ekvio" data-sec="2">
+        <div data-cue="2">
+          <div class="kicker">2018 — 2026 · Эквио</div>
+          <h2>Опыт в Эквио</h2>
+          <p class="lead" style="margin-top:12px">B2B-платформа для корпоративного обучения, мотивации и управления командой · 500+ клиентов</p>
+
+          <div class="row-list" style="margin-top:28px">
+            <div class="r-item">
+              <span>2018 — 2021</span>
+              <div class="r-txt"><b>Мобильное приложение (iOS, Android), затем сквозной цикл на все 4 платформы</b></div>
+            </div>
+            <div class="r-item">
+              <span>2022 — 2026</span>
+              <div class="r-txt"><b>Руководитель команды дизайна (до 5 человек) · 80% руками, 20% управление</b></div>
+            </div>
+            <div class="r-item">
+              <span>Процесс</span>
+              <div class="r-txt"><b>Запрос клиента · разбор с БА · 2–3 концепта · тесты · MVP · разработка и фидбэк</b></div>
+            </div>
+            <div class="r-item">
+              <span>Почему 8 лет</span>
+              <div class="r-txt"><b>Постоянно рос масштаб: мобилка, команда, ИПР, Веб 2.0, админка и айдентика</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div data-cue="3" style="margin-top:44px">
+          <div class="sub-div" style="margin-top:0">
+            <span>Зона ответственности</span>
+            <h3>Основные направления</h3>
+          </div>
+
+          <div class="row-list" style="margin-top:24px">
+            <div class="r-item">
+              <span>Клиентская часть</span>
+              <div class="r-txt"><b>Обучение, тесты, полевые проверки без сети, кабинет руководителя и Единый профиль</b></div>
+            </div>
+            <div class="r-item">
+              <span>Панель управления</span>
+              <div class="r-txt"><b>Конструкторы, оргструктура, права доступа, аналитика и настройки безопасности</b></div>
+            </div>
+            <div class="r-item">
+              <span>Дизайн-система</span>
+              <div class="r-txt"><b>Общая база компонентов на 4 платформы под 500+ брендов и ревью с разработкой</b></div>
+            </div>
+            <div class="r-item">
+              <span>Лидерство</span>
+              <div class="r-txt"><b>Найм, ревью и наставничество до 5 дизайнеров, старт ИПР, редизайны и айдентика</b></div>
+            </div>
+          </div>
+
+          <div class="sub-div" style="margin-top:44px">
+            <span>Панель управления</span>
+            <h3>С чем работал в админ-панели</h3>
+          </div>
+
+          <div class="media-block" style="margin-top:32px">
+            <figure class="fig">
+              <img class="screen-16-10" src="assets/admin-live/vue-01-users.webp" alt="Пользователи"/>
+              <figcaption class="figcap"><span>Пользователи</span><b>Обновление таблицы · массовые действия · настройка приглашений · настройка колонок</b></figcaption>
+            </figure>
+            <figure class="fig">
+              <img class="screen-16-10" src="assets/admin-live/vue-10-org-multimanagement.webp" alt="Оргструктура и руководители"/>
+              <figcaption class="figcap"><span>Оргструктура и руководители</span><b>Многоначалие · панель «Руководство» · группы руководителей · защита в Excel-импорте</b></figcaption>
+            </figure>
+            <figure class="fig">
+              <img class="screen-16-10" src="assets/admin-live/vue-05d-track-content.webp" alt="Внутри траектории · 7 вкладок и содержание"/>
+              <figcaption class="figcap"><span>Внутри траектории · 7 вкладок и содержание</span><b>Уход от графа к таблице · программы, мероприятия и задания · блокировка активной траектории</b></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 · CASE 01 · ADMIN HOME (NEW REPORTS) -->
+      <section class="sec" id="admin-home" data-sec="3" data-cue="4">
+        <div class="kicker">Кейс 01 · Панель управления</div>
+        <h2>Обновление главной страницы админки</h2>
+
+        <div class="row-list">
+          <div class="r-item">
+            <span class="warn">Исходные данные</span>
+            <div class="r-txt"><b>4 таблицы с обрезанными колонками, главный график активности уезжал ниже первого экрана</b></div>
+          </div>
+          <div class="r-item">
+            <span>Что сделали</span>
+            <div class="r-txt"><b>Быстрые действия, командная палитра ⌘+K, график на первом экране и мягкий вход через баннер</b></div>
+          </div>
+        </div>
+
+        <div class="media-block" style="margin-top:40px">
+          <figure class="fig">
+            <img class="screen-16-10" src="assets/cases/admin/home-old-replica.webp" alt="Было · Старая главная"/>
+            <figcaption class="figcap"><span class="warn">Было · Старая главная</span></figcaption>
+          </figure>
+          <figure class="fig">
+            <img class="screen-16-10" src="assets/cases/admin/home-new.webp" alt="Стало · Новые отчёты"/>
+            <figcaption class="figcap"><span class="good">Стало · «Новые отчёты»</span></figcaption>
+          </figure>
+          <figure class="fig">
+            <img class="screen-16-10" src="assets/cases/admin/home-cmdk.webp" alt="Быстрые действия ⌘+K"/>
+            <figcaption class="figcap"><span>Быстрые действия · ⌘ + K</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="row-list" style="margin-top:34px">
+          <div class="r-item">
+            <span class="good">Итог</span>
+            <div class="r-txt"><b>Новая страница стала основным экраном · мягкий переезд с выбором «Старая версия» прошёл спокойно</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · CASE 02 · ADMIN REDESIGN CONCEPT 2026 & AI PROTOTYPES -->
+      <section class="sec" id="admin-ai" data-sec="4" data-cue="5">
+        <div class="kicker">Кейс 02 · Концепция 2026 и проверка с ИИ</div>
+        <h2>Заход на редизайн админки: 2 живых прототипа</h2>
+
+        <div class="row-list">
+          <div class="r-item">
+            <span class="warn">Зачем</span>
+            <div class="r-txt"><b>Перегруженный визуал на демо клиентам и боль широких таблиц у поддержки</b></div>
+          </div>
+          <div class="r-item">
+            <span>Как проверял</span>
+            <div class="r-txt"><b>Взял слепок кодовой базы, собрал с ИИ 2 отдельных прототипа и прогнал на 13 внутренних админах</b></div>
+          </div>
+        </div>
+
+        <div class="media-block" style="margin-top:40px">
+          <figure class="fig">
+            <video class="screen-16-10" controls muted loop playsinline preload="metadata" poster="assets/cases/admin/admin-interface-poster.webp" data-src="assets/cases/admin/admin-interface-hd-opt.mp4"></video>
+            <figcaption class="figcap"><span>Прототип 1 · Новое оформление</span></figcaption>
+          </figure>
+          <figure class="fig">
+            <video class="screen-16-10" controls muted loop playsinline preload="metadata" poster="assets/cases/admin/admin-filtering-poster.webp" data-src="assets/cases/admin/admin-filtering-opt.mp4"></video>
+            <figcaption class="figcap"><span>Прототип 2 · Фильтры и пресеты</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="row-list" style="margin-top:34px">
+          <div class="r-item">
+            <span class="good">Итог теста</span>
+            <div class="r-txt"><b>Новый стиль 11 из 12 (8–10) · пресеты фильтров зашли · от фильтров наверху отказался до разработки</b></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 · CASE 03 · WEB 2.0 & UNIFIED PROFILE (COMPACT) -->
+      <section class="sec" id="web" data-sec="5">
+        <div data-cue="6">
+          <div class="kicker">Кейс 03 · Клиентская веб-платформа</div>
+          <h2>Редизайн веб-платформы</h2>
+
+          <div class="row-list">
+            <div class="r-item">
+              <span>Исходные данные</span>
+              <div class="r-txt"><b>14 разделов без адаптива и единой базы компонентов</b></div>
+            </div>
+            <div class="r-item">
+              <span class="warn">Рамки</span>
+              <div class="r-txt"><b>Строго на текущем API и с сохранением брендинга 500+ клиентов</b></div>
+            </div>
+          </div>
+
+          <div class="media-block">
+            <figure class="fig">
+              <div class="web-map-simple" aria-label="14 разделов веб-платформы Эквио">
+                <div class="wms-col">
+                  <div class="wms-t">Основа</div>
+                  <ul class="wms-list">
+                    <li>Авторизация</li>
+                    <li>Главная</li>
+                    <li>Профиль</li>
+                    <li>Поиск и избранное</li>
+                    <li>Уведомления</li>
+                  </ul>
+                </div>
+                <div class="wms-col">
+                  <div class="wms-t">Обучение</div>
+                  <ul class="wms-list">
+                    <li>Программы и траектории</li>
+                    <li>Тесты и опросы</li>
+                    <li>Медиатека</li>
+                    <li>Сертификаты</li>
+                  </ul>
+                </div>
+                <div class="wms-col">
+                  <div class="wms-t">Работа и команда</div>
+                  <ul class="wms-list">
+                    <li>Задания</li>
+                    <li>Моя команда</li>
+                    <li>База знаний</li>
+                    <li>Мероприятия</li>
+                  </ul>
+                </div>
+                <div class="wms-col">
+                  <div class="wms-t">Мотивация</div>
+                  <ul class="wms-list">
+                    <li>Сообщения</li>
+                    <li>Рейтинг</li>
+                    <li>Награды и баллы</li>
+                    <li>Магазин подарков</li>
+                  </ul>
+                </div>
+              </div>
+              <figcaption class="figcap"><span>14 разделов веб-платформы</span></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="media-block" style="margin-top:64px">
+          <div data-cue="7" style="display:flex;flex-direction:column;gap:64px">
+            <figure class="fig">
+              <img class="crop-top" src="assets/cases/web/old-home-clean.webp" alt="Было · Старая главная"/>
+              <figcaption class="figcap"><span class="warn">Было · Старая главная</span></figcaption>
+            </figure>
+
+            <figure class="fig">
+              <img class="screen-16-10" src="assets/cases/web/home-desktop.webp" alt="Стало · Главная"/>
+              <figcaption class="figcap"><span class="good">Стало · Главная</span></figcaption>
+            </figure>
+
+            <figure class="fig">
+              <img class="screen-16-10" src="assets/cases/web/catalog-real.webp" alt="Каталог и фильтры"/>
+              <figcaption class="figcap"><span>Каталог и фильтры</span></figcaption>
+            </figure>
+          </div>
+
+          <div data-cue="8" style="display:flex;flex-direction:column;gap:64px">
+            <figure class="fig">
+              <img class="screen-16-10" src="assets/cases/web/profile-v2.webp" alt="Единый профиль сотрудника"/>
+              <figcaption class="figcap"><span>Единый профиль</span></figcaption>
+            </figure>
+
+            <figure class="fig">
+              <img class="screen-16-10" src="assets/cases/web/profile-admin-constructor.webp" alt="Конструктор профиля и права видимости"/>
+              <figcaption class="figcap"><span>Конструктор профиля и права видимости в админке</span></figcaption>
+            </figure>
+          </div>
+
+          <div data-cue="9">
+            <div class="figcap" style="margin-bottom:16px">
+              <span>Единый адаптив · 1440 → 768 → 390</span>
+            </div>
+            <div class="adapt-row">
+              <figure class="fig">
+                <img src="assets/cases/web/adapt-1440.webp" alt="Адаптив десктоп 1440"/>
+                <figcaption class="figcap"><span>Desktop · 1440</span></figcaption>
+              </figure>
+              <figure class="fig">
+                <img src="assets/cases/web/adapt-768.webp" alt="Адаптив планшет 768"/>
+                <figcaption class="figcap"><span>Tablet · 768</span></figcaption>
+              </figure>
+              <figure class="fig">
+                <img src="assets/cases/web/adapt-390.webp" alt="Адаптив мобильный 390"/>
+                <figcaption class="figcap"><span>Mobile · 390</span></figcaption>
+              </figure>
+            </div>
+
+            <div class="row-list" style="margin-top:34px">
+              <div class="r-item">
+                <span class="good">Итог</span>
+                <div class="r-txt"><b>Единый адаптив вместо отдельной мобильной вебки · Единый профиль стал оплачиваемым модулем</b></div>
+              </div>
+              <div class="r-item">
+                <span class="warn">Урок запуска</span>
+                <div class="r-txt"><b>Выкатили «рубильником» без отката → собрали фидбэк с клиентов, поправили и применили мягкий вход в админке</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 · AI -->
+      <section class="sec" id="next" data-sec="6" data-cue="10">
+        <div class="kicker">Инструменты</div>
+        <h2>Как использую ИИ</h2>
+
+        <div class="row-list">
+          <div class="r-item">
+            <span>В работе</span>
+            <div class="r-txt"><b>Живые прототипы до кода · плагины для Figma</b></div>
+          </div>
+          <div class="r-item">
+            <span>Для себя</span>
+            <div class="r-txt"><b>Telegram-бот для жены · MIDI-приложение для пианино</b></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- SINGLE-PAGE AUTO-SYNCED TELEPROMPTER SIDEBAR (12 FOCUSED CUES · 16–18 MIN!) -->
+  <aside class="guide" id="guide" aria-label="Телесуфлёр и возможные вопросы">
+    <div class="guide-head">
+      <div class="guide-head-l">
+        <div class="g-meta">
+          <span id="gPos">Экран 01 / 11</span>
+          <span class="g-pace" id="gPace">⏱ 30 сек</span>
+        </div>
+        <b id="gTitle">Интро</b>
+      </div>
+      <div class="g-head-r">
+        <button class="guide-close" id="gClose" title="Скрыть (N)">×</button>
+      </div>
+    </div>
+
+    <div class="g-bar">
+      <div class="g-tabs">
+        <button class="g-icon-btn on" id="tabCue">Текущий экран</button>
+        <button class="g-icon-btn" id="tabFaq">Все вопросы (18)</button>
+      </div>
+      <div class="g-timer">
+        <b id="tClock">00:00</b>
+        <button class="g-icon-btn" id="tStart" title="Старт / Пауза таймера (ориентир 16–18 мин)">Старт</button>
+        <button class="g-icon-btn" id="tReset" title="Сбросить таймер">↺</button>
+      </div>
+    </div>
+
+    <div class="g-jump" id="gJumpBar">
+      <button class="g-icon-btn" id="prevCue" title="Предыдущий экран (←)">←</button>
+      <select id="cueSelect" aria-label="Перейти к экрану"></select>
+      <button class="g-icon-btn" id="nextCue" title="Следующий экран (→)">→</button>
+    </div>
+
+    <div class="guide-body" id="gBody"></div>
+
+    <div class="guide-foot">
+      <span><i class="g-sync-dot"></i>Синхрон · ориентир 16–18 мин</span>
+      <span>N — панель · H — скрыть кнопку</span>
+    </div>
+  </aside>
+
+  <script>
+    const sections = [...document.querySelectorAll('.sec[data-sec]')];
+    const cueEls = [...document.querySelectorAll('[data-cue]')].sort((a,b) => Number(a.dataset.cue) - Number(b.dataset.cue));
+    const navLinks = [...document.querySelectorAll('#nav a')];
+    const progEl = document.getElementById('prog');
+    const guideBtn = document.getElementById('guideBtn');
+    const gPos = document.getElementById('gPos');
+    const gPace = document.getElementById('gPace');
+    const gTitle = document.getElementById('gTitle');
+    const gBody = document.getElementById('gBody');
+    const gJumpBar = document.getElementById('gJumpBar');
+    const cueSelect = document.getElementById('cueSelect');
+    const prevCueBtn = document.getElementById('prevCue');
+    const nextCueBtn = document.getElementById('nextCue');
+    const tabCue = document.getElementById('tabCue');
+    const tabFaq = document.getElementById('tabFaq');
+
+    const cues = [
+      {
+        title: 'Интро · Приветствие',
+        pace: '⏱ 30 сек',
+        say: [
+          '«Всем привет! Очень рад, что пригласили. Специально выделил всё самое важное примерно на 15–18 минут — чтобы мой рассказ не занял весь час и у вас было достаточно времени на вопросы. Перебивайте в любой момент!»'
+        ],
+        facts: ['Весь основной прогон — 15–18 минут (2 главных кейса), остальное по клику внизу!'],
+        next: 'Листай к Студии.'
+      },
+      {
+        title: 'Студия Background (2015–2018)',
+        pace: '⏱ 1,5 мин',
+        thumb: 'assets/cases/archive/agenton-02.webp',
+        say: [
+          'В дизайн попал в 19 лет — с 14 интересовался кодом и сайтами, в вузе понял, что экономика не моё, собрал портфолио и попал джуном в дизайн-студию. Проработал там 3 года, сразу дали интерфейсы (Sketch, Zeplin, анимации).',
+          'Покажу пару проектов: «Агентон» (потом выкупил Рамблер — CRM для риелторов: рабочий стол с календарём звонков, подбор объектов и карта на одном экране) и CRM для ресторанов (бронирование столов и смены).',
+          'Через 3 года понял, что хочу развивать один продукт вдолгую, а не отдавать макеты — по рекомендации попал в Эквио.'
+        ],
+        qa: [
+          { q: '«Технический бэкграунд помогал с разработкой?»', a: '«Да, спокойно ищу решения сам: когда вёрстка не тянула сложную рамку с вырезанными углами, сам полез на StackOverflow, нашёл решение — и её сверстали как задумывалось».' }
+        ],
+        next: '«После студии я 8 лет проработал в Эквио».'
+      },
+      {
+        title: 'Опыт в Эквио · Роль, процесс и сокращение в 2026',
+        pace: '⏱ 2 мин',
+        say: [
+          'Эквио — B2B-платформа для корпоративного обучения (включая работу без интернета), мотивации и управления командой на 500+ клиентов.',
+          'Первые ~3 года вёл мобилку (iOS/Android). Потом перешли на сквозной цикл через все 4 платформы (например, стороннюю авторизацию продумываешь от приложения и веба до настроек в админке и требований ИБ).',
+          'С 2022 года — руководитель команды (до 5 дизайнеров: 2 граф + 3 продуктовых), но по времени 80 на 20: ~80% всё равно проектировал руками, ~20% — команда, ревью, найм. Поэтому мне сейчас абсолютно естественно идти сильным дизайнером руками.',
+          'Процесс: запрос → разбор с БА (на ретро договорились, что они приносят проблему, а не готовые макеты) → 2–3 концепта → тесты/демо → груминг и MVP → разработка, QA и фидбэк.',
+          'Почему 8 лет: всё время рос масштаб (мобилка, команда, старт ИПР, Веб 2.0, админка, сайт и айдентика). Почему сейчас на рынке: в 2026 компания сократилась (R&D и дизайн 6 → 2, меня сократили) — концепты ещё делали, но в большую разработку они уже не шли.'
+        ],
+        next: '«Коротко про 4 слоя моей работы».'
+      },
+      {
+        title: 'Зона ответственности и 6 экранов админки (зачем показываем каждый)',
+        pace: '⏱ 2 мин',
+        thumb: 'assets/admin-live/vue-10-org-multimanagement.webp',
+        say: [
+          '4 направления моей работы в Эквио: 1) Клиентская часть, 2) Панель управления, 3) Дизайн-система и 4) Лидерство и команда (включая старт дизайна нового продукта ИПР).',
+          'Покажу коротко 6 реальных экранов нашей панели управления и суперадминки (данные обезличены), чтобы сразу было понятно, с каким масштабом и сложностью сущностей я работал каждый день:',
+          '• Пользователи — ЗАЧЕМ ПОКАЗЫВАЮ: базовая рабочая таблица на тысячи людей со статусами приглашений/блокировок, фильтрами и массовыми операциями.',
+          '• Оргструктура и руководители — ЗАЧЕМ ПОКАЗЫВАЮ: работа со сложной иерархией и связями (дерево подразделений + сайдбар «Руководство» и «Группы руководителей»). Честно по границам: визуальный канвас делал старший коллега, а я доводил рабочий UX админки и «Моей команды» на 4 платформах, «Группы руководителей» и защиту от перезаписи в Excel-импорте.',
+          '• Программы и траектории обучения — ЗАЧЕМ ПОКАЗЫВАЮ: составной список из двух разных сущностей, сигналы «Требует внимания», мультиязычность «2 из 2» и 5 блоков фильтров.',
+          '• Внутри траектории (Настройки + Содержание) — ЗАЧЕМ ПОКАЗЫВАЮ: глубина сложных карточек на 7 вкладок — от базовых параметров до выстраивания последовательности программ, сроков и блокировки правок у активного материала, чтобы не сломать статистику.',
+          '• Настройки авторизации и безопасности (суперадминка) — ЗАЧЕМ ПОКАЗЫВАЮ: уровень корпоративной ИБ и 12 разделов настроек клиента — ограничения по логину/IP, каналы подтверждения, деавторизация и политика паролей.',
+          'А теперь плавно перейду к трём конкретным задачам: обновление главной админки, концепция редизайна всей админки с ИИ и кратко — клиентский веб.'
+        ],
+        next: '«Кейс 01 — Обновление главной страницы админки».'
+      },
+      {
+        title: 'Кейс 01 · Обновление главной страницы админки («Новые отчёты»)',
+        pace: '⏱ 1,5 мин',
+        thumb: 'assets/cases/admin/home-new.webp',
+        say: [
+          'Зачем обновили: раньше на стартовой висели 4 однотипные таблицы с обрезанными колонками, а нужный график активности уезжал ниже первого экрана. Интервью с 5 клиентами показали, что 4 из 5 смотрят только «Активность пользователей», а трое сразу уходят со стартовой. Созвон с поддержкой подтвердил лишние переходы ради рутины и путаницу с «Главной» мобильного приложения → переименовали в «Новые отчёты».',
+          'Что сделали: вынесли наверх 26 настраиваемых быстрых действий и командную палитру ⌘+K (чтобы не блуждать по 5 уровням меню), а график активности и 3 обновлённых дашборда подняли на первый экран (на суточных снапшотах).',
+          'К чему пришли: вместо резкого переключения дали мягкий вход через баннер «Попробовать →», кнопку «Старая версия» и тур «Что нового?» → экран стал основным, 0 жалоб за 5 месяцев (честно: клики и время не мерили, это показатель спокойного переезда — урок после запуска Веб 2.0).'
+        ],
+        next: '«Отдельная история — Кейс 02: концепция редизайна всей админ-панели и как я проверял её с помощью ИИ».'
+      },
+      {
+        title: 'Кейс 02 · Концепция редизайна админки 2026 (проверка с ИИ)',
+        pace: '⏱ 2 мин',
+        thumb: 'assets/cases/admin/admin-interface-poster.webp',
+        say: [
+          'Почему взялись: клиентскую веб-платформу мы уже обновили (про неё расскажу следом), а админка оставалась старой — на демо клиентам она выглядела перегруженной и сложной для восприятия, мы проигрывали в впечатлении. Плюс опрос поддержки показал боль широких таблиц (при скролле терялось название). Команда боялась, что админы не примут новый вид, и спорила, переносить ли фильтры наверх.',
+          'Что я сделал с помощью ИИ: за 2 дня собрал 2 отдельных живых прототипа (специально разделил новый стиль и фильтры, чтобы оценки не смешались), встроил туры и анкету с обязательными полями «что мешало». Протестировал на 13 внутренних админах из поддержки и внедрения — медиана прохождения 21,5 минуты (1 дал только тексты, 12 — оценки и тексты):',
+          '• Новое оформление: 11 из 12 поставили 8–10 + поймали 3 правки до кода (плотнее отступы, контрастнее блоки, выход по «Назад»).',
+          '• Пресеты фильтров: 8 из 12 поставили 10/10 — забираем в привычную левую панель.',
+          '• Фильтры сверху (моя же гипотеза): 5 из 12 разнесли на 4–7 (лишние клики, теряется обзор) — спокойно отказался от идеи до разработки.',
+          'Вывод: в сложных рабочих интерфейсах спорить словами бесполезно — быстрее за 2 дня собрать живой прототип с ИИ и проверить на реальных людях.'
+        ],
+        next: '«Кейс 03 — кратко про редизайн клиентской веб-платформы (Веб 2.0) и Единый профиль».'
+      },
+      {
+        title: 'Кейс 03 · Веб 2.0 · Вводная и карта 14 разделов (кратко)',
+        pace: '⏱ 1 мин',
+        say: [
+          'Теперь кратко про клиентскую часть — Веб 2.0 и Единый профиль. Веб долго был не в приоритете: накопилось 14 разделов без адаптива и единой базы компонентов, на пресейлах проигрывали конкурентам.',
+          'До старта провели интервью с 5 крупными клиентами из разных отраслей (5 стартовых интервью вёл арт-директор с аккаунтами, я взял выводы, вёл концепт и сам провёл 3 живых демо прототипа).',
+          'Вместе с разработкой зафиксировали жёсткие рамки: не трогаем API и сохраняем логику брендинга 500+ клиентов. Я вёл редизайн этих 14 разделов (работали втроём: я собрал ключевые разделы, задал сетку и вёл ревью).'
+        ],
+        next: '«Коротко посмотрим главную и каталог».'
+      },
+      {
+        title: 'Веб 2.0 · Главная ДО и ПОСЛЕ',
+        pace: '⏱ 1 мин',
+        thumb: 'assets/cases/web/home-desktop.webp',
+        say: [
+          'Было: узкое меню из иконок без подписей, одна длинная лента и активные цвета клиентов, мешавшие читать. Изначально хотели автосборку материалов (рекомендованные, новинки, дедлайны), но это выходило за рамки старого API — поэтому собрали 2 колонки на текущих виджетах, раскрыли меню с подписями и вынесли бренд-цвета 500+ клиентов только в акценты.'
+        ],
+        next: '«Отдельная большая часть — Единый профиль и конструктор прав в админке».'
+      },
+      {
+        title: 'Веб 2.0 · Единый профиль и конструктор прав для СБ',
+        pace: '⏱ 1,5 мин',
+        thumb: 'assets/cases/web/profile-v2.webp',
+        say: [
+          'На интервью клиенты говорили, что профиль пустой, а баллы, награды, сертификаты и результаты разбросаны по 5 разделам. Я собрал их в один профиль со стартовой «Сводкой» (загрузка в 2 запроса, чтобы не положить тяжёлые базы). Позже клиент профинансировал развитие — модуль стал оплачиваемым.',
+          'Для службы безопасности в админке сделал конструктор профиля: порядок разделов и 4 уровня видимости каждого поля — если прав нет, виджет в Сводке просто не рисуется, без пустых рамок.'
+        ],
+        next: '«Про адаптив, итоги и тот самый болезненный запуск».'
+      },
+      {
+        title: 'Веб 2.0 · Адаптив, итоги и урок запуска',
+        pace: '⏱ 1,5 мин',
+        thumb: 'assets/cases/web/adapt-1440.webp',
+        say: [
+          'Задали единый адаптив (1440 → 390) и убрали поддержку отдельной мобильной веб-версии. На этой же базе потом выросли календарь, оргструктура и старт ИПР.',
+          'Итоги: 14 разделов без переделки API, скелетоны и кэширование, по опросу (226 ответов из ~100 компаний) медиана 8/10 (честно: замера «до» не было — это общая реакция).',
+          'Что пошло не так: выкатили «рубильником» без отката (единая авторизация + параллельный модуль мероприятий; на демо-стенд клиенты почти не заходили), а мелкие переносы кнопок сломали их внутренние инструкции. Довели 33 из 36 главных правок до прода — поток во 2-ю линию упал примерно с 200 до 100 обращений.',
+          'Именно из этого урока мы потом и сделали мягкий переезд с баннером «Попробовать» и откатом в админке, который я показывал в первом кейсе.'
+        ],
+        next: '«И короткий финал — про ИИ и что я ищу дальше».'
+      },
+      {
+        title: 'ИИ, финал и твои 2 вопроса к Ozon',
+        pace: '⏱ 2 мин',
+        say: [
+          'Нейронками пользуюсь каждый день (Antigravity, Codex, Claude Code), но всегда проверяю руками: техпроверки до кода (подписка на календарь в 1 клик — руками проверял в Outlook на Mac и поймал 3 ловушки), прототипы для стратсессий, плагины для Figma (под Jira и CMYK), а для себя — Telegram-бот книжных новинок для жены и MIDI-приложение для пианино. Данные клиентов в ИИ не кладу.',
+          'Чего ищу дальше: большой продукт с реальным влиянием, сложные внутренние сервисы (посмотрел ваш Ozon ОРД — это ровно тот класс задач с таблицами, правами, массовыми операциями и высокой ценой ошибки, в котором я себя уверенно чувствую) в связке с полноценными UX-исследованиями и аналитикой.',
+          '«На этом основной рассказ всё! Если интересно, внизу в один клик могу открыть ещё кейс про мобильные Задания/Аудиты или про дизайн-систему — или сразу перейти к вашим вопросам».'
+        ],
+        qa: [
+          { q: 'Твой вопрос №1 к Насте и Вике (про Ozon ОРД!):', a: '«Я посмотрел вашу справку и интерфейс Ozon ОРД — вижу цепочку от площадок до актов, массовую работу в Excel, шаблоны автостатистики и ошибки ЕРИР. Какая часть продукта сейчас болит сильнее всего — порог входа для новичков или массовые правки для крупных агентств?»' },
+          { q: 'Твой вопрос №2 к Насте и Вике:', a: '«Как у вас в команде выстроена связка с UX-исследователями и аналитиками — дизайнер сам инициирует проверки или это отдельный процесс?»' }
+        ]
+      }
+    ];
+
+    const generalFaq = [
+      {
+        t: '01 · Как у вас было с UX-исследованиями? (вопрос после HR)',
+        p: '«Отдельного отдела исследователей у нас не было — классические большие исследования хочу освоить у вас. Но вслепую не работали: проводили интервью и демо прототипов клиентам до кода, опросы (70 компаний по Аудитам, 226 пользователей после Веб 2.0), созвоны с поддержкой и тест двух живых прототипов админки на 13 админах (медиана 21,5 мин)».'
+      },
+      {
+        t: '02 · Ты 4 года руководил командой — не скучно вернуться руками?',
+        p: '«Я и в Эквио ~80% времени проектировал руками. Сейчас интереснее глубоко поработать над большим продуктом, исследованиями и аналитикой, а не заниматься администрированием маленького отдела».'
+      },
+      {
+        t: '03 · Где продуктовые метрики и A/B-тесты?',
+        p: '«Не буду выдумывать проценты: в B2B на 500+ клиентов A/B не делали, пострелизные клики почти не замеряли. Опирались на реальные сигналы (Задания — 100+ компаний, Профиль — отдельный модуль, Веб 2.0 — 8/10 и падение 2-й линии с ~200 до ~100, Новые отчёты — 0 жалоб). Поэтому и хочу в команду с сильной аналитикой».'
+      },
+      {
+        t: '04 · У нас своя большая ДС (OZI) — комфортно работать в чужой?',
+        p: '«Да, абсолютно спокойно. Сначала переиспользую готовые паттерны, а новое предлагаю только там, где текущие компоненты реально не закрывают сценарий».'
+      },
+      {
+        t: '05 · Конфликт / спор с разработкой или аналитиком',
+        p: '• Аналитики приносили готовые решения → на ретро договорились: от них проблема и критерии, решения за нами.\n• Разработка предлагала один общий комментарий в Заданиях → отстоял комментарии к конкретному полю.\n• Спор про фильтры сверху в админке → вместо спора собрал прототип и сам снял свою идею по данным.'
+      },
+      {
+        t: '06 · Разработка режет сценарий в MVP — что отдашь, за что упрёшься?',
+        p: '«Отдаю то, что можно докрутить позже (например, граф в траекториях заменили на таблицу, в дашбордах перешли на суточные снапшоты). Упираюсь в то, без чего сценарий ломается (как комментарии к конкретному полю в отчётах на 15–20 вопросов)».'
+      },
+      {
+        t: '07 · За какими ИИ-инструментами для дизайна следишь?',
+        p: '«Знаю Figma Make/MCP, v0, Lovable; сейчас хочу попробовать pen.dev (бывший Pencil.dev) — интересно, как там связали локальный канвас с кодом, MCP-агентами и импортом блоков с сайтов».'
+      },
+      {
+        t: '08 · Расскажи про Задания и Аудиты (если спросят без клика)',
+        p: '«Крупный телеком-клиент пришёл за разовой формой продажи SIM → я принёс 2 концепта и защитил общий конструктор (вырос на 100+ компаний). Добавили проверку с телефона, комментарии к полям, авточерновики на 7 дней без сети (с правилами конфликта версий) и вопрос над длинными списками 100+. Позже после опроса 70 компаний (41/60 ответивших) вывели балльные проверки с 2 ролями и весами в отдельный продукт Аудиты (переиспользовалась только треть кода)».'
+      },
+      {
+        t: '09 · Расскажи про Дизайн-систему (если спросят без клика)',
+        p: '«Параллельно с коллегой собрали B2B-кит WolfKit (60+ компонентов на Figma Properties без лишних обёрток) и перенёс этот подход в Эквио на 4 платформы: общий словарь, единый пак иконок, развели бренд 500+ клиентов от статусов ошибок, ревью в Storybook, автосборки iOS/Android и синки по средам».'
+      },
+      {
+        t: '10 · Расскажи про Многоначалие или Архивы статистики',
+        p: '«В многоначалии переходили от 1 начальника к нескольким руководителям, группам руководителей и правам без случайного выбора всех подгрупп (ранний прототип и дерево делал коллега). В архивах статистики проектировали, как не терять историю при правке живых курсов и тестов под большими нагрузками».'
+      },
+      {
+        t: '11 · Самая сложная задача / самое трудное решение',
+        p: '• Самая сложная задача: Веб 2.0 + Единый профиль (14 разделов на старом API, 500+ брендов, адаптив, 4 уровня прав под СБ) — или Многоначалие / офлайн-Аудиты.\n• Самое трудное решение: отказаться от своей же идеи фильтров сверху в админке 2026 (5/12 поставили 4–7) вместо того, чтобы продавливать макет; либо совместный отказ от переделки API в Веб 2.0 ради реального выпуска.'
+      },
+      {
+        t: '12 · Провал / ошибка и что бы переделал сегодня',
+        p: '• Провал: запуск Веб 2.0 «рубильником» без отката → сломали инструкции клиентов → довели 33/36 правок (2-я линия упала с ~200 до ~100) и применили урок в админке (мягкий вход + «Старая версия» → 0 жалоб за 5 мес).\n• Резерв под ОРД: в 2021 на тесте массовых приглашений случайно сбросил пароли ~2 000 людям → сделал «Только неприглашённым» по умолчанию и жёлтые предупреждения.\n• Что переделал бы сегодня: базовый опрос «до» в Веб 2.0 и замеры кликов/времени в «Новых отчётах».'
+      },
+      {
+        t: '13 · Защита от дурака (под высокую цену ошибки ОРД)',
+        p: '• Безопасный выбор по умолчанию (Excel-импорт: «Перезаписать» выключено; приглашения: «Только неприглашённым»).\n• Предупреждения ДО сохранения (архивация статистики — оранжевая подсветка опасных полей).\n• Явные красные диалоги удаления с перечислением потерь и построчный разбор ошибок импорта.'
+      },
+      {
+        t: '14 · Задача, которая не вышла в прод',
+        p: '«Часть концептов 2025–2026 не пошла в разработку из-за смены приоритетов и сокращения R&D (сертификаты за мероприятия, ИИ-чатбот, большой редизайн админки 2026). А ИИ-генератор тестов вышел: 34 компании, 20 попробовали (58,8%) — 2-ю фазу трезво поставили на паузу. К отменам на данных отношусь спокойно — это экономит недели разработки».'
+      },
+      {
+        t: '15 · Где ИИ реально ошибался / подводил тебя?',
+        p: '«В прототипе подписки на календарь модель упустила реальные ограничения ОС. Я сам поставил Outlook на Mac и руками прогнал все 4 календаря — поймал 3 ловушки (outlook.office.com в РФ, новый Outlook без webcal://, .ics на Mac) и починил матрицу кнопок до кода. Анкеты после ИИ всегда сверяю вручную. Данные клиентов в ИИ не загружаю».'
+      },
+      {
+        t: '16 · Как входишь в незнакомый домен (ОРД) и мутное ТЗ?',
+        p: '«Сначала разбираю правила, сущности и цену ошибки с продактом и аналитиком, иду к поддержке/операторам, прохожу текущий путь руками — и быстро приношу 2–3 варианта или живой прототип с ИИ за 1–2 дня, чтобы спорить на живом примере».'
+      },
+      {
+        t: '17 · Сильные стороны и честная слабая сторона',
+        p: '«Сильные: сложные B2B-интерфейсы (конструкторы, права, таблицы, офлайн), системность, доведение до прода, живые прототипы с ИИ.\nСлабые: не хватает опыта в связке с полноценным отделом UX-исследований и пострелизной аналитикой — за этим и иду к вам. И иногда слишком долго кручу решение в голове сам вместо раннего показа черновика».'
+      },
+      {
+        t: '18 · Твои 2 вопроса к Насте и Вике в конце',
+        p: '1) «Я посмотрел вашу справку и интерфейс Ozon ОРД — вижу цепочку от площадок до актов, массовую работу в Excel, шаблоны автостатистики и ошибки ЕРИР. Какая часть продукта сейчас болит сильнее всего — порог входа для новичков или массовые правки для крупных агентств?»\n2) «Как у вас в команде выстроена связка с UX-исследователями и аналитиками — дизайнер сам инициирует проверки или это отдельный процесс?»'
+      }
+    ];
+
+    const pad = n => String(n).padStart(2, '0');
+    let activeCue = 0;
+    let activeTab = 'cue';
+
+    cues.forEach((c, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = `${pad(i+1)}. ${c.title}`;
+      cueSelect.appendChild(opt);
+    });
+
+    function renderCue(idx) {
+      idx = Math.max(0, Math.min(cues.length - 1, idx));
+      activeCue = idx;
+      const c = cues[idx];
+      gPos.textContent = `Экран ${pad(idx + 1)} / ${pad(cues.length)}`;
+      gPace.textContent = c.pace || '⏱ 1 мин';
+      gPace.className = c.fast ? 'g-pace fast' : 'g-pace';
+      gTitle.textContent = c.title;
+      cueSelect.value = String(idx);
+      prevCueBtn.disabled = idx === 0;
+      nextCueBtn.disabled = idx === cues.length - 1;
+
+      if (activeTab !== 'cue') return;
+      gBody.innerHTML = '';
+
+      if (c.thumb) {
+        const th = document.createElement('div');
+        th.className = 'g-thumb';
+        th.innerHTML = `<img src="${c.thumb}" alt=""/><div class="g-thumb-txt"><span>Сейчас на экране</span><b></b></div>`;
+        th.querySelector('b').textContent = c.title;
+        gBody.appendChild(th);
+      }
+      if (c.say && c.say.length) {
+        const box = document.createElement('div');
+        box.className = 'g-sec say';
+        box.innerHTML = `<div class="g-sec-t">Что говорить сейчас</div><ul class="g-list"></ul>`;
+        const ul = box.querySelector('ul');
+        c.say.forEach(line => {
+          const li = document.createElement('li');
+          li.textContent = line;
+          ul.appendChild(li);
+        });
+        gBody.appendChild(box);
+      }
+      if (c.facts && c.facts.length) {
+        const box = document.createElement('div');
+        box.className = 'g-sec facts';
+        box.innerHTML = `<div class="g-sec-t">Ориентир</div><ul class="g-list"></ul>`;
+        const ul = box.querySelector('ul');
+        c.facts.forEach(line => {
+          const li = document.createElement('li');
+          li.textContent = line;
+          ul.appendChild(li);
+        });
+        gBody.appendChild(box);
+      }
+      if (c.qa && c.qa.length) {
+        const box = document.createElement('div');
+        box.className = 'g-sec qa';
+        box.innerHTML = `<div class="g-sec-t">Вопросы здесь</div><div class="g-qa-list"></div>`;
+        const list = box.querySelector('.g-qa-list');
+        c.qa.forEach(item => {
+          const el = document.createElement('div');
+          el.className = 'g-qa-item';
+          el.innerHTML = `<div class="g-qa-q"></div><div class="g-qa-a"></div>`;
+          el.querySelector('.g-qa-q').textContent = item.q;
+          el.querySelector('.g-qa-a').textContent = item.a;
+          list.appendChild(el);
+        });
+        gBody.appendChild(box);
+      }
+      if (c.next) {
+        const box = document.createElement('div');
+        box.className = 'g-sec next';
+        box.innerHTML = `<div class="g-sec-t">Переход дальше →</div><div class="g-sec-p"></div>`;
+        box.querySelector('.g-sec-p').textContent = c.next;
+        gBody.appendChild(box);
+      }
+      gBody.scrollTop = 0;
+    }
+
+    function renderFaq() {
+      gBody.innerHTML = '';
+      generalFaq.forEach(item => {
+        const box = document.createElement('div');
+        box.className = 'g-sec qa';
+        box.innerHTML = `<div class="g-sec-t"></div><div class="g-sec-p"></div>`;
+        box.querySelector('.g-sec-t').textContent = item.t;
+        box.querySelector('.g-sec-p').textContent = item.p;
+        gBody.appendChild(box);
+      });
+      gBody.scrollTop = 0;
+    }
+
+    function setTab(tab) {
+      activeTab = tab;
+      tabCue.classList.toggle('on', tab === 'cue');
+      tabFaq.classList.toggle('on', tab === 'faq');
+      gJumpBar.style.display = tab === 'cue' ? 'flex' : 'none';
+      if (tab === 'cue') renderCue(activeCue);
+      else renderFaq();
+    }
+    tabCue.onclick = () => setTab('cue');
+    tabFaq.onclick = () => setTab('faq');
+
+    function jumpToCue(idx) {
+      idx = Math.max(0, Math.min(cues.length - 1, idx));
+      const el = cueEls[idx];
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      renderCue(idx);
+    }
+    prevCueBtn.onclick = () => jumpToCue(activeCue - 1);
+    nextCueBtn.onclick = () => jumpToCue(activeCue + 1);
+    cueSelect.onchange = () => jumpToCue(Number(cueSelect.value));
+
+    function setGuide(open) {
+      document.body.classList.toggle('guide-open', open);
+      if (guideBtn) guideBtn.classList.toggle('on', open);
+    }
+    if (guideBtn) guideBtn.onclick = () => setGuide(!document.body.classList.contains('guide-open'));
+    document.getElementById('gClose').onclick = () => setGuide(false);
+
+    // On-demand backup case toggles at bottom
+    document.querySelectorAll('[data-bk]').forEach(btn => {
+      btn.onclick = () => {
+        const pane = document.getElementById(btn.dataset.bk);
+        const willOpen = !pane.classList.contains('on');
+        pane.classList.toggle('on', willOpen);
+        btn.classList.toggle('on', willOpen);
+        if (willOpen) {
+          pane.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          pane.querySelectorAll('video').forEach(v => {
+            if (!v.getAttribute('src') && v.dataset.src) { v.src = v.dataset.src; v.load(); }
+            v.play().catch(() => {});
+          });
+        }
+      };
+    });
+
+    // Timer
+    let timerSec = 0, timerId = null;
+    const tClock = document.getElementById('tClock');
+    const tStart = document.getElementById('tStart');
+    const tReset = document.getElementById('tReset');
+    function drawTimer() {
+      tClock.textContent = `${pad(Math.floor(timerSec / 60))}:${pad(timerSec % 60)}`;
+      tClock.style.color = timerSec >= 1140 ? 'var(--warn)' : 'var(--ink)';
+    }
+    tStart.onclick = () => {
+      if (timerId) {
+        clearInterval(timerId); timerId = null; tStart.textContent = 'Старт'; tStart.classList.remove('on');
+      } else {
+        timerId = setInterval(() => { timerSec++; drawTimer(); }, 1000);
+        tStart.textContent = 'Пауза'; tStart.classList.add('on');
+      }
+    };
+    tReset.onclick = () => {
+      clearInterval(timerId); timerId = null; timerSec = 0; drawTimer();
+      tStart.textContent = 'Старт'; tStart.classList.remove('on');
+    };
+
+    let scrollRaf = false;
+    function onScroll() {
+      scrollRaf = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progEl.style.width = max > 0 ? `${Math.min(100, (window.scrollY / max) * 100)}%` : '0%';
+
+      const secProbe = window.scrollY + window.innerHeight * 0.30;
+      let curSec = 0;
+      sections.forEach((s, i) => { if (s.offsetTop <= secProbe) curSec = i; });
+      navLinks.forEach(a => a.classList.toggle('cur', Number(a.dataset.for) === curSec));
+
+      const cueProbe = window.scrollY + window.innerHeight * 0.38;
+      let curCue = 0;
+      for (let i = 0; i < cueEls.length; i++) {
+        const top = cueEls[i].getBoundingClientRect().top + window.scrollY;
+        if (top <= cueProbe) curCue = i;
+        else break;
+      }
+      if (curCue !== activeCue) renderCue(curCue);
+    }
+    window.addEventListener('scroll', () => {
+      if (!scrollRaf) { scrollRaf = true; requestAnimationFrame(onScroll); }
+    }, { passive: true });
+
+    const vidObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        const v = e.target;
+        if (e.isIntersecting) {
+          if (!v.getAttribute('src') && v.dataset.src) { v.src = v.dataset.src; v.load(); }
+          if (v.dataset.userPaused !== '1') v.play().catch(() => {});
+        } else if (!v.paused) {
+          v.dataset.autoPaused = '1';
+          v.pause();
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('video').forEach(v => {
+      v.addEventListener('pause', () => {
+        if (v.dataset.autoPaused === '1') { v.dataset.autoPaused = ''; return; }
+        v.dataset.userPaused = '1';
+      });
+      v.addEventListener('play', () => { v.dataset.userPaused = ''; });
+      vidObs.observe(v);
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      if (e.key === 'Escape') { setGuide(false); return; }
+      if (e.key.toLowerCase() === 'n') { setGuide(!document.body.classList.contains('guide-open')); return; }
+      if (e.key.toLowerCase() === 'h') { document.body.classList.toggle('share-clean'); return; }
+      if (document.body.classList.contains('guide-open')) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); jumpToCue(activeCue + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); jumpToCue(activeCue - 1); }
+      }
+    });
+
+    const params = new URLSearchParams(location.search);
+    if (params.get('guide') === '1' || params.get('presenter') === '1') setGuide(true);
+    renderCue(0);
+    onScroll();
+  </script>
+</body>
+</html>
