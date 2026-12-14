@@ -3707,9 +3707,9 @@ function lhintPanel(m) {
   var now = lstepNow(m),
     steps = LSTEPS[m];
   var t = ltarget(m);
-  box.innerHTML = "<span class=\"hnum\">\u0428\u0430\u0433 ".concat(now, " \u0438\u0437 ").concat(steps.length, "</span>\n    <h3>").concat(steps[now - 1], "</h3>\n    <p>").concat(t ? 'Оранжевая пульсирующая обводка на экране показывает, куда нажать дальше.' : 'Свободный режим — можно ходить по прототипу как угодно.', "</p>\n    <ul class=\"hsteps\">").concat(steps.map(function (s, i) {
+  box.innerHTML = "<div class=\"thead\"><span class=\"hnum\">\u0428\u0430\u0433 ".concat(now, " \u0438\u0437 ").concat(steps.length, "</span></div>\n    <h3>").concat(steps[now - 1], "</h3>\n    <p>").concat(t ? 'Оранжевая пульсирующая обводка на экране показывает, куда нажать дальше.' : 'Свободный режим — можно ходить по прототипу как угодно.', "</p>\n    <ul class=\"hsteps\">").concat(steps.map(function (s, i) {
     return "<li class=\"".concat(i + 1 === now ? 'on' : i + 1 < now ? 'past' : '', "\"><span class=\"sn\">").concat(i + 1, "</span>").concat(s, "</li>");
-  }).join(''), "</ul>");
+  }).join(''), "</ul>\n    <div class=\"hopt\"><button type=\"button\" class=\"hbtn2\" onclick=\"setView('").concat(m, "')\">\u21BA \u041F\u0435\u0440\u0435\u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044C \u043F\u0440\u043E\u0442\u043E\u0442\u0438\u043F</button></div>");
 }
 function setView(v) {
   ['welcome', 'admin', 'mobile', 'min', 'max'].forEach(function (k) {
@@ -3953,6 +3953,14 @@ setView(START_VIEW);
 })();</script>
 <style>
 .page { padding: 24px 24px 36px !important; }
+.gatx { display: block !important; padding: 12px 14px 14px !important; box-sizing: border-box !important; }
+.gacov { padding-top: 26px !important; box-sizing: border-box !important; }
+.gacov .emoji { font-size: 46px !important; }
+.hint .thead { margin-bottom: 14px !important; }
+.hint h3 { margin: 0 0 10px !important; }
+.hint p { margin: 0 0 16px !important; }
+.hint .hsteps { margin-bottom: 4px !important; }
+.hint .hopt { margin-top: 18px !important; padding-top: 16px !important; }
 </style>
 <script>
 window.addEventListener('load', function() { try { setView('max'); } catch(e) {} });
