@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar Sync — Prototype + Dev</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f0f0f5;
+      min-height: 100vh;
+      padding: 32px 24px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    @media (max-width: 800px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    /* ─── LEFT: PROTOTYPE ─── */
+    .proto-col { position: sticky; top: 32px; }
+    .proto-label {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: #999;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.1); }
+    .p-header { display: flex; align-items: center; gap: 10px; padding: 16px; border-bottom: 0.5px solid #e0e0e0; }
+    .close-btn { width: 28px; height: 28px; border-radius: 50%; background: #f2f2f7; border: none; font-size: 13px; cursor: pointer; color: #666; }
+    .p-title { font-size: 16px; font-weight: 600; }
+    .p-subtitle { font-size: 13px; color: #666; padding: 12px 16px 8px; line-height: 1.5; }
+    .p-section { font-size: 12px; color: #999; padding: 4px 16px 8px; }
+
+    .p-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 16px; border-top: 0.5px solid #e0e0e0;
+      cursor: pointer; text-decoration: none; color: inherit;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.12s;
+    }
+    .p-row:hover { background: #f7f7f9; }
+    .p-row.active-row { background: #f0f0ff; }
+    .p-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .p-name { font-size: 15px; flex: 1; }
+    .p-badge { font-size: 10px; padding: 2px 7px; border-radius: 10px; font-weight: 500; }
+    .badge-auto { background: #e6faf0; color: #16a34a; }
+    .badge-manual { background: #fef9e7; color: #b45309; }
+    .p-chevron { color: #c7c7cc; font-size: 18px; transition: transform 0.2s; }
+
+    .toast { display: none; margin-top: 10px; background: #fff; border-radius: 12px; padding: 12px 16px; font-size: 13px; color: #555; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+    .toast.show { display: block; }
+
+    /* ─── RIGHT: DEV PANEL ─── */
+    .dev-col {}
+    .dev-label {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: #999;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .dev-card {
+      background: #1a1a20;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 8px;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: border-color 0.2s;
+    }
+    .dev-card.highlighted { border-color: rgba(120,120,255,0.4); }
+
+    .dev-header {
+      display: flex; align-items: center; gap: 10px;
+      padding: 13px 16px; cursor: pointer;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .dev-card.open .dev-header { border-bottom-color: rgba(255,255,255,0.06); }
+    .dev-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .dev-name { font-size: 13px; font-weight: 600; color: #e0e0f0; flex: 1; }
+    .dev-method { font-size: 10px; font-family: 'JetBrains Mono', monospace; color: #6b6b90; }
+    .dev-arrow { color: #444; font-size: 14px; transition: transform 0.2s; }
+    .dev-card.open .dev-arrow { transform: rotate(90deg); }
+
+    .dev-body { display: none; padding: 16px; }
+    .dev-card.open .dev-body { display: block; }
+
+    .platform-row {
+      display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .pl { font-size: 10px; padding: 2px 8px; border-radius: 20px; font-family: 'JetBrains Mono', monospace; }
+    .pl-ok { background: rgba(74,222,128,0.1); color: #4ade80; border: 1px solid rgba(74,222,128,0.2); }
+    .pl-warn { background: rgba(251,191,36,0.1); color: #fbbf24; border: 1px solid rgba(251,191,36,0.2); }
+    .pl-no { background: rgba(248,113,113,0.1); color: #f87171; border: 1px solid rgba(248,113,113,0.2); }
+
+    .code-block {
+      background: #111116;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      position: relative;
+    }
+    .code-block pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #c8c8e0;
+    }
+    .kw { color: #c084fc; }
+    .str { color: #86efac; }
+    .fn { color: #7dd3fc; }
+    .cm { color: #4b5563; }
+    .vr { color: #fde68a; }
+
+    .dev-note {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .note-warn { background: rgba(251,191,36,0.07); border: 1px solid rgba(251,191,36,0.15); color: #ca8a04; }
+    .note-info { background: rgba(96,165,250,0.07); border: 1px solid rgba(96,165,250,0.15); color: #60a5fa; }
+    .note-ok { background: rgba(74,222,128,0.07); border: 1px solid rgba(74,222,128,0.15); color: #4ade80; }
+
+    /* Yandex screen */
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .instr-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 16px rgba(0,0,0,0.1); }
+    .instr-header { display: flex; align-items: center; gap: 10px; padding: 16px; border-bottom: 0.5px solid #e0e0e0; }
+    .back-btn { width: 28px; height: 28px; border-radius: 50%; background: #f2f2f7; border: none; font-size: 20px; cursor: pointer; color: #666; display: flex; align-items: center; justify-content: center; }
+    .url-copy-row { display: flex; align-items: center; gap: 8px; background: #f7f7f7; border-radius: 8px; padding: 8px 10px; cursor: pointer; }
+    .url-copy-text { flex: 1; font-size: 12px; color: #444; font-family: monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .url-copy-icon { flex-shrink: 0; color: #7c3aed; display: flex; }
+    .m-add { font-size: 6px; color: #FC3F1D; font-weight: 600; animation: blink 1.4s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+    .open-btn { display: block; width: calc(100% - 32px); margin: 0 16px 16px; padding: 14px; background: #FC3F1D; border: none; border-radius: 12px; font-size: 15px; font-weight: 600; color: white; cursor: pointer; text-align: center; }
+    .info-box { margin: 4px 16px 16px; background: #f7f7f7; border-radius: 10px; padding: 10px 12px; display: flex; gap: 8px; align-items: flex-start; }
+    .info-i { width: 18px; height: 18px; border-radius: 50%; background: #ddd; display: flex; align-items: center; justify-content: center; font-size: 11px; font-style: italic; color: #666; flex-shrink: 0; font-family: Georgia, serif; }
+    .info-text { font-size: 12px; color: #555; line-height: 1.5; }
+  
+body { padding: 28px 28px !important; min-height: auto !important; }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ─── LEFT: PROTOTYPE ─── -->
+  <div class="proto-col">
+    <div class="proto-label">// прототип</div>
+
+    <div id="screen-main" class="screen active">
+      <div class="card">
+        <div class="p-header">
+          <button class="close-btn">✕</button>
+          <span class="p-title">Синхронизация календаря</span>
+        </div>
+        <p class="p-subtitle">События появятся в выбранном календаре и будут обновляться автоматически</p>
+        <p class="p-section">Выберите календарь</p>
+
+        <a class="p-row" id="yandex-btn" href="#" data-dev="dev-yandex">
+          <div class="p-icon" style="background:#fff0f0;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#FC3F1D"/><path d="M13.4 5H11.6C9.4 5 8 6.3 8 8.4C8 10.2 8.9 11.3 10.5 12.4L8 19H10.1L12.4 12.9L14.7 19H16.9L13.9 12C15.1 11.1 15.9 10 15.9 8.4C15.9 6.3 14.6 5 13.4 5ZM13.1 11.3L12 11.9V6.7H13C13.9 6.7 14.2 7.4 14.2 8.4C14.2 9.6 13.8 10.5 13.1 11.3Z" fill="white"/></svg>
+          </div>
+          <span class="p-name">Яндекс Календарь</span>
+          <span class="p-chevron">›</span>
+        </a>
+
+        <a class="p-row" id="apple-btn" href="#" data-dev="dev-apple">
+          <div class="p-icon" style="background:#f0f0f0;">
+            <svg width="24" height="24" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" fill="#555"/></svg>
+          </div>
+          <span class="p-name">Apple Календарь</span>
+          <span class="p-chevron">›</span>
+        </a>
+
+        <a class="p-row" id="google-btn" href="#" data-dev="dev-google">
+          <div class="p-icon" style="background:#e8f0fe;">
+            <svg width="24" height="24" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5C3.9 4 3 4.9 3 6v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z" fill="#4285F4"/></svg>
+          </div>
+          <span class="p-name">Google Календарь</span>
+          <span class="p-chevron">›</span>
+        </a>
+
+        <a class="p-row" id="outlook-btn" href="#" data-dev="dev-outlook-office">
+          <div class="p-icon" style="background:#e3f2fd;">
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="9" height="9" fill="#f25022"/>
+              <rect x="13" y="2" width="9" height="9" fill="#7fba00"/>
+              <rect x="2" y="13" width="9" height="9" fill="#00a4ef"/>
+              <rect x="13" y="13" width="9" height="9" fill="#ffb900"/>
+            </svg>
+          </div>
+          <div style="flex:1;">
+            <div class="p-name">Outlook 365</div>
+            <div style="font-size:11px; color:#999; margin-top:1px;">Корпоративные и Microsoft 365 Personal</div>
+          </div>
+          <span class="p-chevron">›</span>
+        </a>
+
+        <a class="p-row" id="outlook-live-btn" href="#" data-dev="dev-outlook-live">
+          <div class="p-icon" style="background:#e3f2fd;">
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="4" width="20" height="16" rx="2" fill="#0078D4"/>
+              <path d="M2 7l10 7 10-7" stroke="white" stroke-width="1.5" fill="none"/>
+            </svg>
+          </div>
+          <span class="p-name">Outlook Live</span>
+          <span class="p-chevron">›</span>
+        </a>
+
+        <a class="p-row" id="outlook-desktop-btn" href="#" data-dev="dev-outlook-desktop">
+          <div class="p-icon" style="background:#e8f4fd;">
+            <svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="3" width="20" height="14" rx="2" fill="#0078D4"/>
+              <rect x="8" y="17" width="8" height="2" fill="#0078D4"/>
+              <rect x="6" y="19" width="12" height="2" rx="1" fill="#0078D4"/>
+              <path d="M6 7h5v8H6z" fill="white" opacity="0.9"/>
+              <path d="M13 9h4M13 12h3" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div style="flex:1;">
+            <div class="p-name">Outlook Desktop</div>
+            <div style="font-size:11px; color:#999; margin-top:1px;">Classic Outlook для Windows</div>
+          </div>
+          <span class="p-chevron">›</span>
+        </a>
+
+        <div class="p-row" id="other-btn" data-dev="">
+          <div class="p-icon" style="background:#f3e5f5; font-size:18px;">🔗</div>
+          <span class="p-name">Другой календарь</span>
+        </div>
+      </div>
+      <div class="toast" id="toast"></div>
+    </div>
+
+    <div id="screen-yandex" class="screen">
+      <div class="instr-card">
+        <div class="instr-header">
+          <button class="back-btn" id="back-btn">‹</button>
+          <span class="p-title">Яндекс Календарь</span>
+        </div>
+        <div style="padding: 16px 16px 8px;">
+          <div style="border-radius:10px; overflow:hidden; border:0.5px solid #e8e8e8; margin-bottom:16px;">
+            <svg width="100%" height="120" viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg">
+              <rect width="340" height="120" fill="#fff"/>
+              <rect x="0" y="0" width="44" height="120" fill="#fafafa"/>
+              <rect x="44" y="0" width="1" height="120" fill="#efefef"/>
+              <circle cx="22" cy="16" r="11" fill="#FC3F1D"/>
+              <rect x="8" y="34" width="28" height="8" rx="3" fill="#e8e8e8"/>
+              <rect x="8" y="48" width="28" height="8" rx="3" fill="#e8e8e8"/>
+              <rect x="8" y="62" width="28" height="8" rx="3" fill="#ffd6cc"/>
+              <rect x="8" y="76" width="28" height="8" rx="3" fill="#e8e8e8"/>
+              <rect x="56" y="8" width="80" height="14" rx="4" fill="#FC3F1D"/>
+              <text x="96" y="19" font-size="7" fill="white" text-anchor="middle" font-weight="700">+ Создать событие</text>
+              <text x="260" y="19" font-size="8" fill="#555">Октябрь 2025</text>
+              <rect x="56" y="28" width="60" height="86" rx="4" fill="#f9f9f9"/>
+              <text x="66" y="90" font-size="6" fill="#888">Подписки</text>
+              <text id="hint-add-text" x="66" y="102" font-size="7" fill="#FC3F1D" font-weight="700">+ Добавить</text>
+              <rect x="124" y="28" width="210" height="86" rx="4" fill="#f9f9f9"/>
+              <circle id="hint-click" cx="70" cy="101" r="10" fill="rgba(252,63,29,0.15)" opacity="0"/>
+              <defs><filter id="shadow"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.12"/></filter></defs>
+              <rect id="hint-modal" x="60" y="10" width="200" height="100" rx="6" fill="white" stroke="#e0e0e0" stroke-width="0.5" opacity="0" filter="url(#shadow)"/>
+              <text id="hint-modal-title" x="75" y="27" font-size="8" fill="#1a1a1a" font-weight="700" opacity="0">Новая подписка</text>
+              <text id="hint-modal-label" x="75" y="44" font-size="6.5" fill="#999" opacity="0">Адрес календаря</text>
+              <rect id="hint-modal-input" x="75" y="48" width="172" height="18" rx="3" fill="#f7f7f7" stroke="#FC3F1D" stroke-width="1" opacity="0"/>
+              <text id="hint-modal-url" x="80" y="60" font-size="6" fill="#555" opacity="0">https://cal.yourapp.com/feed/...</text>
+              <rect id="hint-modal-btn" x="75" y="86" width="172" height="16" rx="4" fill="#FC3F1D" opacity="0"/>
+              <text id="hint-modal-btn-text" x="161" y="97" font-size="7" fill="white" text-anchor="middle" font-weight="700" opacity="0">Создать</text>
+            </svg>
+          </div>
+          <div class="url-copy-row" id="instr-copy-btn" style="margin-bottom:10px;">
+            <span style="font-size:13px; color:#1a1a1a; flex:1;">Скопировать ссылку</span>
+            <span class="url-copy-text" id="instr-url-text"></span>
+            <span class="url-copy-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></span>
+          </div>
+          <p style="font-size:12px; color:#999; text-align:center; margin-bottom:10px;">Вставьте в поле «Подписки → Добавить»</p>
+        </div>
+        <div class="info-box">
+          <div class="info-i">i</div>
+          <div class="info-text"><b>Синхронизация занимает от 1 часа до дня.</b> После этого события будут обновляться автоматически</div>
+        </div>
+        <button class="open-btn" id="open-yandex-btn">Перейти в Яндекс.Календарь</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── RIGHT: DEV PANEL ─── -->
+  <div class="dev-col">
+    <div class="dev-label">// реализация</div>
+
+    <!-- YANDEX -->
+    <div class="dev-card open" id="dev-yandex">
+      <div class="dev-header" onclick="toggleDev(this)">
+        <div class="dev-icon" style="background:#fff0f0;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#FC3F1D"/><path d="M13.4 5H11.6C9.4 5 8 6.3 8 8.4C8 10.2 8.9 11.3 10.5 12.4L8 19H10.1L12.4 12.9L14.7 19H16.9L13.9 12C15.1 11.1 15.9 10 15.9 8.4C15.9 6.3 14.6 5 13.4 5Z" fill="white"/></svg>
+        </div>
+        <span class="dev-name">Яндекс Календарь</span>
+        <span class="dev-method">clipboard + sidebar</span>
+        <span class="dev-arrow">›</span>
+      </div>
+      <div class="dev-body">
+        <div class="platform-row">
+          <span class="pl pl-warn">Web ⚠</span>
+          <span class="pl pl-no">iOS ✗</span>
+          <span class="pl pl-no">Android ✗</span>
+        </div>
+        <div class="code-block"><pre><span class="cm">// Нет deeplink — автозаполнение невозможно.
+// Копируем URL и открываем панель подписки.</span>
+navigator.clipboard.<span class="fn">writeText</span>(<span class="vr">icalURL</span>).<span class="fn">catch</span>(() => {});
+window.<span class="fn">open</span>(
+  <span class="str">'https://calendar.yandex.ru/week?sidebar=addFeed'</span>,
+  <span class="str">'_blank'</span>
+);</pre></div>
+        <div class="dev-note note-warn">⚠ URL в поле не подставляется. Пользователь вставляет вручную через Cmd+V. Это ограничение Яндекса — обойти нельзя.</div>
+      </div>
+    </div>
+
+    <!-- APPLE -->
+    <div class="dev-card" id="dev-apple">
+      <div class="dev-header" onclick="toggleDev(this)">
+        <div class="dev-icon" style="background:#f0f0f0;">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z" fill="#555"/></svg>
+        </div>
+        <span class="dev-name">Apple Календарь</span>
+        <span class="dev-method">webcal://</span>
+        <span class="dev-arrow">›</span>
+      </div>
+      <div class="dev-body">
+        <div class="platform-row">
+          <span class="pl pl-ok">iOS ✓</span>
+          <span class="pl pl-ok">macOS ✓</span>
+          <span class="pl pl-no">Windows ✗</span>
+          <span class="pl pl-no">Android ✗</span>
+        </div>
+        <div class="code-block"><pre><span class="cm">// iOS/macOS перехватывают webcal://
+// и открывают нативный диалог подписки</span>
+<span class="kw">const</span> <span class="vr">webcalURL</span> = icalURL.<span class="fn">replace</span>(<span class="str">'https://'</span>, <span class="str">'webcal://'</span>);
+window.location.href = <span class="vr">webcalURL</span>;
+
+<span class="cm">// Скрывать кнопку на Windows/Android:</span>
+<span class="kw">const</span> <span class="vr">isApple</span> = <span class="str">/iPhone|iPad|iPod|Macintosh/</span>.<span class="fn">test</span>(navigator.userAgent);
+<span class="kw">if</span> (!<span class="vr">isApple</span>) btn.style.display = <span class="str">'none'</span>;</pre></div>
+        <div class="dev-note note-ok">✓ Самый простой метод. iOS сам открывает нативный Calendar.app с диалогом подписки.</div>
+      </div>
+    </div>
+
+    <!-- GOOGLE -->
+    <div class="dev-card" id="dev-google">
+      <div class="dev-header" onclick="toggleDev(this)">
+        <div class="dev-icon" style="background:#e8f0fe;">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5C3.9 4 3 4.9 3 6v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z" fill="#4285F4"/></svg>
+        </div>
+        <span class="dev-name">Google Календарь</span>
+        <span class="dev-method">?cid=webcal://</span>
+        <span class="dev-arrow">›</span>
+      </div>
+      <div class="dev-body">
+        <div class="platform-row">
+          <span class="pl pl-ok">Web ✓</span>
+          <span class="pl pl-ok">iOS ✓</span>
+          <span class="pl pl-ok">Android ✓</span>
+          <span class="pl pl-ok">Windows ✓</span>
+          <span class="pl pl-ok">macOS ✓</span>
+        </div>
+        <div class="code-block"><pre><span class="cm">// Google принимает webcal:// через ?cid=
+// Открывает диалог с предзаполненным URL</span>
+<span class="kw">const</span> <span class="vr">webcalURL</span> = icalURL.<span class="fn">replace</span>(<span class="str">'https://'</span>, <span class="str">'webcal://'</span>);
+<span class="kw">const</span> <span class="vr">url</span> = <span class="str">'https://www.google.com/calendar/render?cid='</span>
+  + <span class="fn">encodeURIComponent</span>(<span class="vr">webcalURL</span>);
+window.<span class="fn">open</span>(<span class="vr">url</span>, <span class="str">'_blank'</span>);</pre></div>
+        <div class="dev-note note-ok">✓ Работает на всех платформах. Лучший выбор как универсальный вариант.</div>
+      </div>
+    </div>
+
+    <!-- OUTLOOK 365 -->
+    <div class="dev-card" id="dev-outlook-office">
+      <div class="dev-header" onclick="toggleDev(this)">
+        <div class="dev-icon" style="background:#e3f2fd;">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M19.5 3h-15A1.5 1.5 0 003 4.5v15A1.5 1.5 0 004.5 21h15a1.5 1.5 0 001.5-1.5v-15A1.5 1.5 0 0019.5 3zM9 17.25H6.75V10.5H9v6.75zm-1.125-7.688a1.313 1.313 0 110-2.625 1.313 1.313 0 010 2.625zM18 17.25h-2.25v-3.375c0-.844-.281-1.406-1.031-1.406-.563 0-.844.375-.985.75-.047.094-.047.281-.047.469v3.562H11.25V10.5h2.25v.938c.281-.469.844-1.126 2.063-1.126 1.5 0 2.437 1.032 2.437 3.188v3.75z" fill="#0078D4"/></svg>
+        </div>
+        <span class="dev-name">Outlook 365</span>
+        <span class="dev-method">outlook.office.com</span>
+        <span class="dev-arrow">›</span>
+      </div>
+      <div class="dev-body">
+        <div class="code-block"><pre><span class="cm">// Корпоративные и Microsoft 365 Personal аккаунты</span>
+<span class="kw">const</span> <span class="vr">webcalURL</span> = icalURL.<span class="fn">replace</span>(<span class="str">'https://'</span>, <span class="str">'webcal://'</span>);
+<span class="kw">const</span> <span class="vr">url</span> = <span class="str">'https://outlook.office.com/calendar/0/addfromweb?url='</span>
+  + <span class="fn">encodeURIComponent</span>(<span class="vr">webcalURL</span>);
+window.<span class="fn">open</span>(<span class="vr">url</span>, <span class="str">'_blank'</span>);</pre></div>
+        <div class="dev-note note-warn">⚠ outlook.office.com заблокирован в России для корпоративных аккаунтов с марта 2024 (санкции ЕС). Личные аккаунты могут работать.</div>
+      </div>
+    </div>
+
+    <!-- OUTLOOK LIVE -->
+    <div class="dev-card" id="dev-outlook-live">
+      <div class="dev-header" onclick="toggleDev(this)">
+        <div class="dev-icon" style="background:#e3f2fd;">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M19.5 3h-15A1.5 1.5 0 003 4.5v15A1.5 1.5 0 004.5 21h15a1.5 1.5 0 001.5-1.5v-15A1.5 1.5 0 0019.5 3zM9 17.25H6.75V10.5H9v6.75zm-1.125-7.688a1.313 1.313 0 110-2.625 1.313 1.313 0 010 2.625zM18 17.25h-2.25v-3.375c0-.844-.281-1.406-1.031-1.406-.563 0-.844.375-.985.75-.047.094-.047.281-.047.469v3.562H11.25V10.5h2.25v.938c.281-.469.844-1.126 2.063-1.126 1.5 0 2.437 1.032 2.437 3.188v3.75z" fill="#0078D4"/></svg>
+        </div>
+        <span class="dev-name">Outlook Live</span>
+        <span class="dev-method">outlook.live.com</span>
+        <span class="dev-arrow">›</span>
+      </div>
+      <div class="dev-body">
+        <div class="code-block"><pre><span class="cm">// Личные аккаунты Hotmail / Live / Outlook.com</span>
+<span class="kw">const</span> <span class="vr">webcalURL</span> = icalURL.<span class="fn">replace</span>(<span class="str">'https://'</span>, <span class="str">'webcal://'</span>);
+<span class="kw">const</span> <span class="vr">url</span> = <span class="str">'https://outlook.live.com/calendar/0/addfromweb?url='</span>
+  + <span class="fn">encodeURIComponent</span>(<span class="vr">webcalURL</span>);
+window.<span class="fn">open</span>(<span class="vr">url</span>, <span class="str">'_blank'</span>);</pre></div>
+        <div class="dev-note note-ok">✓ outlook.live.com работает в России без VPN — личные аккаунты под санкции не попали.</div>
+      </div>
+    </div>
+
+    <!-- OUTLOOK DESKTOP -->
+    <div class="dev-card" id="dev-outlook-desktop">
+      <div class="dev-header" onclick="toggleDev(this)">
+        <div class="dev-icon" style="background:#e8f4fd;">
+          <svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="3" width="20" height="14" rx="2" fill="#0078D4"/>
+            <rect x="6" y="19" width="12" height="2" rx="1" fill="#0078D4"/>
+            <path d="M6 7h5v8H6z" fill="white" opacity="0.9"/>
+          </svg>
+        </div>
+        <span class="dev-name">Outlook Desktop</span>
+        <span class="dev-method">webcal://</span>
+        <span class="dev-arrow">›</span>
+      </div>
+      <div class="dev-body">
+        <div class="code-block"><pre><span class="cm">// Classic Outlook перехватывает webcal://
+// и открывает нативный диалог подписки</span>
+<span class="kw">const</span> <span class="vr">webcalURL</span> = icalURL.<span class="fn">replace</span>(<span class="str">'https://'</span>, <span class="str">'webcal://'</span>);
+window.location.href = <span class="vr">webcalURL</span>;</pre></div>
+        <div class="dev-note note-warn">⚠ Работает только в Classic Outlook (старый десктопный). New Outlook (2024+) webcal:// не поддерживает — пользователю придётся вставить URL вручную.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const ICAL_URL = 'https://cal.yourapp.com/feed/user-123.ics';
+  const WEBCAL_URL = ICAL_URL.replace('https://', 'webcal://');
+  document.getElementById('instr-url-text').textContent = ICAL_URL;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function toggleDev(header) {
+    header.parentElement.classList.toggle('open');
+  }
+
+  // Highlight dev card + open it when row clicked
+  function highlightDev(devId) {
+    document.querySelectorAll('.dev-card').forEach(c => c.classList.remove('highlighted'));
+    document.querySelectorAll('.p-row').forEach(r => r.classList.remove('active-row'));
+    if (!devId) return;
+    const card = document.getElementById(devId);
+    if (card) {
+      card.classList.add('highlighted', 'open');
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  // Row clicks
+  document.getElementById('yandex-btn').addEventListener('click', function(e) {
+    e.preventDefault();
+    this.classList.add('active-row');
+    highlightDev('dev-yandex');
+    navigator.clipboard.writeText(ICAL_URL).catch(() => {});
+    showScreen('screen-yandex');
+  });
+
+  document.getElementById('apple-btn').addEventListener('click', function(e) {
+    e.preventDefault();
+    highlightDev('dev-apple');
+    this.classList.add('active-row');
+    window.location.href = WEBCAL_URL;
+    showToast('Открываем Apple Календарь…');
+  });
+
+  document.getElementById('google-btn').addEventListener('click', function(e) {
+    e.preventDefault();
+    highlightDev('dev-google');
+    this.classList.add('active-row');
+    window.open('https://www.google.com/calendar/render?cid=' + encodeURIComponent(WEBCAL_URL), '_blank');
+  });
+
+  document.getElementById('outlook-btn').addEventListener('click', function(e) {
+    e.preventDefault();
+    highlightDev('dev-outlook-office');
+    this.classList.add('active-row');
+    window.open('https://outlook.office.com/calendar/0/addfromweb?url=' + encodeURIComponent(WEBCAL_URL), '_blank');
+  });
+
+  document.getElementById('outlook-live-btn').addEventListener('click', function(e) {
+    e.preventDefault();
+    highlightDev('dev-outlook-live');
+    this.classList.add('active-row');
+    window.open('https://outlook.live.com/calendar/0/addfromweb?url=' + encodeURIComponent(WEBCAL_URL), '_blank');
+  });
+
+  document.getElementById('outlook-desktop-btn').addEventListener('click', function(e) {
+    e.preventDefault();
+    highlightDev('dev-outlook-desktop');
+    this.classList.add('active-row');
+    window.location.href = WEBCAL_URL;
+  });
+
+  document.getElementById('other-btn').addEventListener('click', function() {
+    highlightDev('');
+  });
+
+  document.getElementById('back-btn').addEventListener('click', function() {
+    showScreen('screen-main');
+    highlightDev('dev-yandex');
+  });
+
+  document.getElementById('open-yandex-btn').addEventListener('click', function() {
+    window.open('https://calendar.yandex.ru/week?sidebar=addFeed', '_blank');
+  });
+
+  document.getElementById('instr-copy-btn').addEventListener('click', function() {
+    navigator.clipboard.writeText(ICAL_URL).then(() => {
+      const icon = this.querySelector('.url-copy-icon');
+      icon.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>';
+      setTimeout(() => {
+        icon.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>';
+      }, 2000);
+    });
+  });
+
+  // SVG animation for Yandex screen
+  let animFrame;
+  function setOp(id, v) { const el = document.getElementById(id); if (el) el.setAttribute('opacity', v); }
+  function runAnim() {
+    const stages = [
+      { t: 0, fn: () => { setOp('hint-click',0); setOp('hint-modal',0); setOp('hint-modal-title',0); setOp('hint-modal-label',0); setOp('hint-modal-input',0); setOp('hint-modal-url',0); setOp('hint-modal-btn',0); setOp('hint-modal-btn-text',0); }},
+      { t: 600, fn: () => { setOp('hint-click',1); }},
+      { t: 900, fn: () => { setOp('hint-click',0); setOp('hint-modal',1); setOp('hint-modal-title',1); setOp('hint-modal-label',1); setOp('hint-modal-input',1); }},
+      { t: 1500, fn: () => { setOp('hint-modal-url',1); }},
+      { t: 2200, fn: () => { setOp('hint-modal-btn',1); setOp('hint-modal-btn-text',1); }},
+      { t: 3200, fn: () => { setOp('hint-modal',0); setOp('hint-modal-title',0); setOp('hint-modal-label',0); setOp('hint-modal-input',0); setOp('hint-modal-url',0); setOp('hint-modal-btn',0); setOp('hint-modal-btn-text',0); }},
+    ];
+    let start = null;
+    const total = 3800;
+    function tick(ts) {
+      if (!start) start = ts;
+      const el = (ts - start) % total;
+      stages.forEach(s => { if (Math.abs(el - s.t) < 30) s.fn(); });
+      animFrame = requestAnimationFrame(tick);
+    }
+    animFrame = requestAnimationFrame(tick);
+  }
+  runAnim();
+</script>
+</body>
+</html>
