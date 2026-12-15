@@ -743,19 +743,19 @@ function buildCurveball(c) {
 
 function renderCinemaHint() {
   return `
-    <div style="font-size:11.2px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px">🎬 Техника «Кино в голове» — представь живого человека и спроси любое из 3:</div>
+    <div style="font-size:11.2px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px">💬 Подсказка: 3 простых начала вопроса (подставь к фразе из задачи):</div>
     <div class="q-fbar" style="grid-template-columns:repeat(3,minmax(0,1fr))">
       <div class="q-fchip">
-        <b>🎬 Как делают руками?</b>
-        <span>Что происходит шаг за шагом?</span>
+        <b>1. «Как сейчас делают руками?»</b>
+        <span>Что происходит шаг за шагом до и после?</span>
       </div>
       <div class="q-fchip">
-        <b>🤔 Почему ошибаются?</b>
-        <span>Чего человеку не хватает в моменте?</span>
+        <b>2. «Почему так выходит?»</b>
+        <span>Где человек путается или теряет время?</span>
       </div>
       <div class="q-fchip">
-        <b>🚧 Что нельзя менять?</b>
-        <span>Закон, сроки, правила, чужая система</span>
+        <b>3. «Что точно нельзя менять?»</b>
+        <span>Правила, сроки, закон, чужая система</span>
       </div>
     </div>
   `;
@@ -1213,7 +1213,7 @@ function renderLeftWalk(c) {
           <span class="pill">Минуты 3–10</span>
         </div>
         <h3 class="step-h">Каждую зацепку по очереди превращаем в свой простой вопрос</h3>
-        <div class="coach-box"><b>🧭 Главный секрет шага 2:</b> Вопросы не нужно выдумывать с потолка — не выдумывай умные вопросы — включи в голове «кино» про человека из зацепки и спроси по-простому: как делают сейчас, почему ошибаются или что нельзя менять.</div>
+        <div class="coach-box"><b>🧭 Главный секрет шага 2:</b> Вопросы не нужно выдумывать с потолка — просто возьми зацепку из Колонки 1 и подставь к ней одно из 3 простых начал вопроса ниже.</div>
         ${renderCinemaHint()}
         <div style="margin-bottom:12px">
           ${c.hookQs.map((hq, i) => {
