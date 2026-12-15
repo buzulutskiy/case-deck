@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Подробный план живой доски FigJam (от 0 до 60 минуты) · Ozon Whiteboard</title>
+<style>
+  :root {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --border: #CBD5E1;
+    --text: #0F172A;
+    --text2: #334155;
+    --muted: #64748B;
+    --blue: #005BFF;
+    --blue-bg: #EFF6FF;
+    --blue-bd: #93C5FD;
+    --purple-bg: #F5F3FF;
+    --purple-bd: #C4B5FD;
+    --purple-txt: #4C1D95;
+    --red-bg: #FEF2F2;
+    --red-bd: #FCA5A5;
+    --red-txt: #991B1B;
+    --green-bg: #F0FDF4;
+    --green-bd: #86EFAC;
+    --green-txt: #166534;
+    --yellow-bg: #FEF9C3;
+    --yellow-bd: #FDE047;
+    --yellow-txt: #713F12;
+    --amber-bg: #FFFBEB;
+    --amber-bd: #FCD34D;
+    --amber-txt: #78350F;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.48;
+  }
+  .noprint {
+    position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+    border-bottom: 1px solid #E2E8F0; padding: 10px 18px;
+  }
+  .noprint-in {
+    max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .nav-links { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid #CBD5E1; background: #fff; color: var(--text); text-decoration: none;
+    padding: 7px 13px; border-radius: 9px; font-size: 12.6px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn.pri { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  .page { max-width: 960px; margin: 18px auto 60px; padding: 0 18px; }
+  .sheet {
+    background: var(--surface); border: 1px solid #E2E8F0; border-radius: 16px;
+    padding: 24px 26px; margin-bottom: 18px; box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+  }
+  .hero {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%); color: #fff;
+    border-radius: 16px; padding: 22px 26px; margin-bottom: 18px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 22px; font-weight: 900; letter-spacing: -.01em; }
+  .hero p { margin: 0; font-size: 13.8px; color: #CBD5E1; line-height: 1.5; }
+  .meta-pills { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px; }
+  .mp { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 999px; font-size: 11.8px; font-weight: 700; color: #F8FAFC; }
+
+  h2 { margin: 0 0 10px; font-size: 17.5px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+  .sub { margin: 0 0 14px; font-size: 13.2px; color: var(--muted); }
+
+  /* Visual FigJam 6-column blueprint */
+  .fj-board {
+    background-color: #F8FAFC; background-image: radial-gradient(#CBD5E1 1.1px, transparent 1.1px); background-size: 14px 14px;
+    border: 1.5px solid #CBD5E1; border-radius: 14px; padding: 14px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px;
+  }
+  .fj-col {
+    background: rgba(255,255,255,0.95); border: 1.5px solid #CBD5E1; border-radius: 10px; padding: 10px 11px;
+  }
+  .fj-col-h { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .04em; color: var(--blue); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .fj-note {
+    border-radius: 7px; padding: 6px 8px; font-size: 11.6px; font-weight: 600; margin-bottom: 5px; border: 1px solid; line-height: 1.32;
+  }
+  .fj-note:last-child { margin-bottom: 0; }
+  .n-blue { background: var(--blue-bg); border-color: var(--blue-bd); color: #1E3A8A; }
+  .n-purple { background: var(--purple-bg); border-color: var(--purple-bd); color: var(--purple-txt); }
+  .n-red { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-txt); }
+  .n-green { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-txt); }
+  .n-yellow { background: var(--yellow-bg); border-color: var(--yellow-bd); color: var(--yellow-txt); }
+  .n-amber { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-txt); }
+
+  /* Step blocks */
+  .step-card {
+    border: 1.5px solid #E2E8F0; border-radius: 14px; padding: 16px 18px; margin-bottom: 14px;
+    page-break-inside: avoid; break-inside: avoid;
+  }
+  .step-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .step-badge { background: var(--blue); color: #fff; font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+  .time-badge { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-bd); font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+  .step-title { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
+
+  .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 11px 13px; font-size: 12.8px; }
+  .box b.h { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 5px; }
+  .box.say { background: var(--blue-bg); border-color: var(--blue-bd); color: #1E3A8A; }
+  .box.say b.h { color: var(--blue); }
+  .box.warn { background: var(--red-bg); border-color: var(--red-bd); color: var(--red-txt); }
+  .box.warn b.h { color: var(--red-txt); }
+  .box.ok { background: var(--green-bg); border-color: var(--green-bd); color: var(--green-txt); }
+  .box.ok b.h { color: var(--green-txt); }
+  .box.amber { background: var(--amber-bg); border-color: var(--amber-bd); color: var(--amber-txt); }
+  .box.amber b.h { color: #92400E; }
+
+  ul.clean { margin: 0; padding-left: 17px; }
+  ul.clean li { margin-bottom: 5px; }
+  ul.clean li:last-child { margin-bottom: 0; }
+
+  .rec6 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .r-item { border: 1px solid #CBD5E1; border-radius: 10px; padding: 9px 11px; background: #F8FAFC; font-size: 12.4px; }
+  .r-item b { display: block; font-size: 13px; color: var(--blue); margin-bottom: 3px; }
+
+  .rescue-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+  @media print {
+    body { background: #fff; font-size: 11.5px; }
+    .noprint { display: none !important; }
+    .page { max-width: 100%; margin: 0; padding: 0; }
+    .sheet { border: none; box-shadow: none; padding: 8px 0; margin-bottom: 10px; }
+    .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 16px 20px; margin-bottom: 12px; }
+    .fj-board, .fj-note, .box, .step-badge, .time-badge, .r-item { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page-break { page-break-before: always; break-before: page; }
+  }
+  @media (max-width: 760px) {
+    .fj-board, .two-col, .rec6, .rescue-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="noprint">
+  <div class="noprint-in">
+    <div class="nav-links">
+      <a class="btn" href="real-ozon.html">← Назад в тренажёр (94 кейса)</a>
+      <a class="btn" href="ozon.html">🎬 Разбор 3 видео</a>
+      <a class="btn" href="shema.html">📄 Краткая карта 1 лист</a>
+    </div>
+    <button class="btn pri" onclick="window.print()">🖨️ Распечатать / Сохранить в PDF</button>
+  </div>
+</div>
+
+<div class="page">
+  <div class="hero">
+    <h1>Подробный план живой доски FigJam (от 0 до 60 минуты)</h1>
+    <p>Полная пошаговая шпаргалка перед созвоном с Вадимом, Настей и Викой в четверг в 16:00. Собрана по реальному прохождению из <b>Success Example</b>, разбору ошибок из <b>Fail Example</b> и нашему 6-колоночному тренажёру — простыми словами, без заумных терминов и без рисования макетов.</p>
+    <div class="meta-pills">
+      <span class="mp">⏱ 1 час · без рисования UI</span>
+      <span class="mp">📋 6 заранее готовых колонок в FigJam</span>
+      <span class="mp">🗣 Говоришь вслух · как коллега с коллегами</span>
+      <span class="mp">🛟 Никакой роли «эксперта по 1С и налогам»</span>
+    </div>
+  </div>
+
+  <!-- BLOCK 0: BEFORE THE CALL -->
+  <div class="sheet">
+    <h2>0. За 10 минут до созвона: заготовь 6 пустых колонок в FigJam</h2>
+    <p class="sub">Как сделала Полина в успешном видео: сразу покажи Вадиму и Насте структуру доски — это мгновенно снимает стресс и даёт им ощущение «с этим дизайнером спокойно и понятно работать». Ниже точный порядок колонок слева направо (ровно как в твоём тренажёре):</p>
+
+    <div class="fj-board">
+      <div class="fj-col">
+        <div class="fj-col-h"><span>1. Задача и зацепки</span><span>0–3 мин</span></div>
+        <div class="fj-note n-blue">Текст задачи (вставь целиком)</div>
+        <div class="fj-note n-blue">Зацепка 1 · Зацепка 2 · Зацепка 3 (живые слова из текста)</div>
+      </div>
+      <div class="fj-col">
+        <div class="fj-col-h"><span>2. Вопросы и ответы</span><span>3–12 мин</span></div>
+        <div class="fj-note n-purple">Как делают сейчас? (+1 шаг до / +1 после)</div>
+        <div class="fj-note n-purple">Кто участвует · что ломается чаще всего · какие запреты?</div>
+      </div>
+      <div class="fj-col">
+        <div class="fj-col-h"><span>3. Паспорт задачи</span><span>12–18 мин</span></div>
+        <div class="fj-note n-blue">Суть в 1 строчку + Кто люди</div>
+        <div class="fj-note n-red">🔴 Главная пробка (1 шт)</div>
+        <div class="fj-note n-purple">✂️ Берём сейчас / На потом</div>
+      </div>
+      <div class="fj-col">
+        <div class="fj-col-h"><span>4. 3 идеи → выбор</span><span>18–30 мин</span></div>
+        <div class="fj-note n-amber">🩹 Слабая заплатка (почему нет)</div>
+        <div class="fj-note n-green">⭐ Берём для старта (просто!)</div>
+        <div class="fj-note n-blue">🔮 На 2-й этап (отложили)</div>
+      </div>
+      <div class="fj-col">
+        <div class="fj-col-h"><span>5. Flow-стикеры</span><span>30–48 мин</span></div>
+        <div class="fj-note n-yellow">1. Вход → 2. Выбор → 3. Проверка → 4. Действие → 5. Итог</div>
+        <div class="fj-note n-yellow">Без рисования кнопок и макетов — только логика шагов!</div>
+      </div>
+      <div class="fj-col">
+        <div class="fj-col-h"><span>6. Сбои и 3 цифры</span><span>48–58 мин</span></div>
+        <div class="fj-note n-amber">⚠️ 2–3 сбоя (ошибка / нет сети / отпуск)</div>
+        <div class="fj-note n-green">📊 3 простые цифры пользы для Вадима</div>
+      </div>
+    </div>
+
+    <div class="box ok">
+      <b class="h">Первая фраза в 16:00 (снимает напряжение за 10 секунд)</b>
+      «Привет! Я накидал себе простую доску из 6 шагов, чтобы мы не потерялись: сначала разберёмся в задаче и я позадаю простые вопросы, потом зафиксируем главную боль и рамки, накидаем 3 варианта решения, разложим выбранный в стикерах и проверим сбои с цифрами. Буду проговаривать мысли вслух — поправляйте меня в любой момент, работаем как одна команда. Ок?»
+    </div>
+  </div>
+
+  <!-- DETAILED STEPS 1 TO 6 -->
+  <div class="sheet">
+    <h2>Пошаговый маршрут: что именно делать, писать и говорить</h2>
+    <p class="sub">Иди строго по порядку. Главное правило из обоих видео: <b>не перепрыгивай с Шага 1 сразу в Шаг 4 (решение)</b>, даже если идея кажется очевидной.</p>
+
+    <!-- STEP 1 -->
+    <div class="step-card">
+      <div class="step-top">
+        <span class="step-badge">ШАГ 1 · КОЛОНКА 1</span>
+        <span class="time-badge">⏱ 0–3 минута</span>
+      </div>
+      <div class="step-title">Читаем задачу вслух и вытаскиваем 3 зацепки (БЕЗ решений!)</div>
+      <div class="two-col">
+        <div class="box">
+          <b class="h">Что кладёшь в Колонку 1 на доске</b>
+          <ul class="clean">
+            <li>Копируешь текст задачи целиком в верхний блок.</li>
+            <li><b>Не придумываешь решение!</b> Просто выделяешь 3 конкретных слова/фразы из текста, где спрятана поломка, спешка, страх, очередь, потеря времени или денег.</li>
+            <li>Выносишь эти 3 фразы на 3 голубых стикера вниз Колонки 1.</li>
+          </ul>
+        </div>
+        <div class="box say">
+          <b class="h">Что говоришь вслух (как в видео)</b>
+          <ul class="clean">
+            <li>«Давайте я сначала перечитаю и выпишу, что меня тут сразу цепляет».</li>
+            <li>«Смотрите, тут три важных сигнала: 1) … 2) … 3) … — от них и оттолкнусь в вопросах».</li>
+            <li><b>Если встретил незнакомый термин</b> (например, «акт сверки» или «контрагент»): честно спрашиваешь «А можешь в двух словах на примере объяснить, как это у вас работает?» — за честность ставят ПЛЮС!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step-card">
+      <div class="step-top">
+        <span class="step-badge">ШАГ 2 · КОЛОНКА 2</span>
+        <span class="time-badge">⏱ 3–12 минута</span>
+      </div>
+      <div class="step-title">Задаём простые человеческие вопросы Вадиму и Насте</div>
+      <div class="two-col">
+        <div class="box say">
+          <b class="h">5 универсальных вопросов (работают ВСЕГДА, даже если ты не в теме)</b>
+          <ul class="clean">
+            <li><b>1. Как сейчас?</b> «Как человек сегодня с этим справляется — шаг за шагом? И что происходит за шаг ДО и за шаг ПОСЛЕ?» <i>(совет Андрея из видео!)</i></li>
+            <li><b>2. Кто люди?</b> «Кто именно тут мучается — один человек или две разные роли (например, сотрудник и руководитель / клиент и оператор)?»</li>
+            <li><b>3. Что горит чаще всего?</b> «Из-за чего проблема случается в 80% случаев? Что болит сильнее всего?»</li>
+            <li><b>4. Какие стены?</b> «Что мы точно НЕ можем поменять — закон, чужая программа, сроки, телефон вместо компьютера?»</li>
+            <li><b>5. Что у нас уже есть?</b> «А какие данные система уже знает сама, чтобы человеку не вводить их руками?»</li>
+          </ul>
+        </div>
+        <div class="box">
+          <b class="h">Что записываешь в Колонку 2 во время их ответов</b>
+          <ul class="clean">
+            <li>Короткие фиолетовые стикеры с <b>фактами из их ответов</b> (по 4–6 слов на стикер).</li>
+            <li>Если Настя или Вадим ответили «давай сам реши» — спокойно говоришь: <i>«Ок, тогда для примера зафиксирую, что это происходит вот так, а в реальной работе я бы уточнил это у аналитика/пользователей»</i> <b>(супер-приём Полины из видео!)</b>.</li>
+            <li><b>Чего НЕ спрашивать сейчас:</b> цвета, шрифты, размер кнопок, сколько человек в отделе и «а зачем вообще этот бизнес».</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step-card">
+      <div class="step-top">
+        <span class="step-badge">ШАГ 3 · КОЛОНКА 3</span>
+        <span class="time-badge">⏱ 12–18 минута</span>
+      </div>
+      <div class="step-title">Собираем «Паспорт задачи» и сверяемся перед идеями</div>
+      <div class="two-col">
+        <div class="box">
+          <b class="h">4 обязательных стикера в Колонке 3</b>
+          <ul class="clean">
+            <li><b>Голубой · Суть в 1 строчку:</b> «Помочь [кому] сделать [что] без [главной беды]».</li>
+            <li><b>Серый · Кто участвует:</b> Роль 1 (главный пользователь) + Роль 2 (кто проверяет/помогает).</li>
+            <li><b>Красный · 🔴 Главная пробка:</b> ОДНО главное узкое место (не симптом, а причина!).</li>
+            <li><b>Фиолетовый · ✂️ Рамки:</b> «Берём сегодня: [основной путь 80% случаев] | На потом: [сложные редкие случаи]».</li>
+          </ul>
+        </div>
+        <div class="box ok">
+          <b class="h">Обязательная фраза-синхронизация (проверка курса!)</b>
+          «Давайте сверимся, прежде чем придумывать решение. Правильно ли я понял, что главная пробка у нас вот здесь — [читаешь красный стикер], и на этот час мы чиним именно [берём сегодня], а [на потом] пока выносим за скобки? Всё ок, идём дальше?»<br><br>
+          <b>Зачем это нужно:</b> если ты свернул чуть не туда, Настя и Вадим мягко поправят тебя НА 15-Й МИНУТЕ, а не на 55-й!
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="step-card page-break">
+      <div class="step-top">
+        <span class="step-badge">ШАГ 4 · КОЛОНКА 4</span>
+        <span class="time-badge">⏱ 18–30 минута</span>
+      </div>
+      <div class="step-title">Придумываем 3 простых идеи и выбираем крепкий старт (без космолёта!)</div>
+      <div class="two-col" style="margin-bottom:10px">
+        <div class="box">
+          <b class="h">3 стикера в Колонке 4 (всегда 3, никогда не 1!)</b>
+          <ul class="clean">
+            <li><b>🩹 Идея 1 · Заплатка (не берём):</b> самое простое на словах (баннер, памятка, письмо, запрет) — сразу говоришь вслух, почему она НЕ вылечит причину.</li>
+            <li><b>⭐ Идея 2 · Берём для старта (зелёный стикер):</b> простое, понятное, приземлённое решение в интерфейсе, которое чинит 80% проблемы быстро и без «магического ИИ».</li>
+            <li><b>🔮 Идея 3 · На 2-й этап (отложили):</b> крутая автоматизация / умный прогноз / полная перестройка — честно говоришь, что это здорово, но долго, сделаем после первого запуска.</li>
+          </ul>
+        </div>
+        <div class="box amber">
+          <b class="h">Как не придумать «космолёт» (проверка на реализм)</b>
+          <ul class="clean">
+            <li>Не обещай сложные связки с чужими базами, если не спросил про них на Шаге 2.</li>
+            <li>Всегда сначала проверь: можно ли решить <b>простой подсказкой в нужном месте, шаблоном, разделением списка, статусом «у кого сейчас» или проверкой до отправки</b>?</li>
+            <li>Полина в видео победила именно тем, что сравнивала и не-интерфейсные/простые идеи!</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rec6">
+        <div class="r-item"><b>🛡️ 1. Ошибки и штрафы находят поздно</b>Предупредить заранее → показать точную строку брака → дать починить на месте → принять верную часть.</div>
+        <div class="r-item"><b>🧩 2. Рутина, почта, таблицы, заявки</b>Готовый шаблон на 80% дел → автозаполнение → прозрачный статус «у кого сейчас» + подмена в отпуске.</div>
+        <div class="r-item"><b>📥 3. Завал, очередь, споры, час пик</b>Разделить срочное и простое на входе → собрать факты в 1 окно → убрать лишние звонки и переспросы.</div>
+        <div class="r-item"><b>🚀 4. Новички боятся старта и уходят</b>Честно показать правила и деньги заранее → урезать старт до 2–3 шагов → страховка от ошибки.</div>
+        <div class="r-item"><b>📈 5. Много шума или «чёрный ящик»</b>Спрятать спокойную норму → подсветить 1–3 причины «где горит» → показать источник → оставить контроль человеку.</div>
+        <div class="r-item"><b>🔄 6. Переезд, перемены, сложный выбор</b>Взять расчёты на систему → показать «было → станет» → переводить мягко частями с откатом назад.</div>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="step-card">
+      <div class="step-top">
+        <span class="step-badge">ШАГ 5 · КОЛОНКА 5</span>
+        <span class="time-badge">⏱ 30–48 минута</span>
+      </div>
+      <div class="step-title">Раскладываем решение в 5 жёлтых Flow-стикеров (1 → 5)</div>
+      <div class="two-col">
+        <div class="box">
+          <b class="h">Формула каждого жёлтого стикера</b>
+          <ul class="clean">
+            <li>Не рисуй кнопки и иконки — пиши <b>живой путь человека в 5 стикеров</b> слева направо со стрелками <b>→</b>:</li>
+            <li><b>Стикер 1 (Вход / сигнал):</b> с чего человек начинает или какое предупреждение получает.</li>
+            <li><b>Стикер 2 (Выбор / заполнение):</b> что система уже подставила сама и что выбирает человек.</li>
+            <li><b>Стикер 3 (Проверка / защита):</b> где ловится ошибка, показывается итог «было → станет» или кто согласует.</li>
+            <li><b>Стикер 4 (Главное действие):</b> кнопка результата — и что происходит с другой ролью (коллегой/системой).</li>
+            <li><b>Стикер 5 (Спокойный финал):</b> понятный статус «Готово», что случилось и что делать дальше.</li>
+          </ul>
+        </div>
+        <div class="box say">
+          <b class="h">Если Настя или Вадим проверяют на прочность («А что если…?»):</b>
+          <ul class="clean">
+            <li><b>Не защищайся и не спорь!</b> Радуйся — это проверка, как ты работаешь в команде.</li>
+            <li>Отвечай спокойно: <i>«О, классный кейс, давай сразу доклеим его сюда стикером! Если случится [это], тогда на шаге 3 мы не ломаем весь путь, а показываем [простой запасной выход]».</i></li>
+            <li>Если заметил, что часть данных берётся из другой роли — добавь под жёлтой дорожкой 1–2 стикера <b>«Что в этот момент видит 2-я роль»</b> (Настя очень любит внимание к обеим ролям!).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 6 -->
+    <div class="step-card">
+      <div class="step-top">
+        <span class="step-badge">ШАГ 6 · КОЛОНКА 6</span>
+        <span class="time-badge">⏱ 48–58 минута</span>
+      </div>
+      <div class="step-title">Добиваем 2–3 сбоями и 3 простыми цифрами пользы для Вадима</div>
+      <div class="two-col">
+        <div class="box amber">
+          <b class="h">⚠️ 3 универсальных сбоя (всегда вспомнишь!)</b>
+          <ul class="clean">
+            <li><b>1. Человек ошибся или передумал:</b> есть ли отмена, черновик или возврат назад без потери текста?</li>
+            <li><b>2. Коллеги нет / нет интернета / данных не хватает:</b> что если согласующий в отпуске, пропала сеть или часть полей пустая?</li>
+            <li><b>3. Массовый объём / час пик:</b> что если не 1 документ, а 300 сразу, или вечером стоит очередь из 10 человек?</li>
+          </ul>
+        </div>
+        <div class="box ok">
+          <b class="h">📊 3 простые цифры пользы (БЕЗ заумных аббревиатур!)</b>
+          <ul class="clean">
+            <li><b>1. Время:</b> «Сколько минут теперь тратит человек на задачу вместо прежних X минут».</li>
+            <li><b>2. Ошибки и поддержка:</b> «На сколько стало меньше возвратов, штрафов и звонков в поддержку».</li>
+            <li><b>3. Успешный финал:</b> «Какая доля людей спокойно доходит до конца с первого раза».</li>
+            <li><i>(В успешном видео Полина честно сказала «я плохо знаю умные названия метрик» и назвала ровно такие простые цифры — и прошла на высокий балл!)</i></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESCUE CARD & ANTI-FAIL -->
+  <div class="sheet">
+    <h2>🛟 Карточка-спасатель (держи прямо перед глазами)</h2>
+    <div class="rescue-grid">
+      <div class="box say">
+        <b class="h">Если в голове пустота и ступор — скажи вслух одну из фраз:</b>
+        <ul class="clean">
+          <li>«Дай мне 20 секунд, я перечитаю условие и зацеплюсь за главные слова».</li>
+          <li>«Я не до конца знаком с этой темой — расскажи на одном простом примере, как это работает сегодня?»</li>
+          <li>«Чтобы не гадать, давай зафиксируем допущение: считаем, что чаще всего бывает вот так — ок?»</li>
+          <li>«В реальной работе я бы сначала сходил к паре сотрудников и посмотрел, как они это делают руками, а сегодня на доске давай проверим вот такую гипотезу».</li>
+        </ul>
+      </div>
+      <div class="box warn">
+        <b class="h">❌ 5 главных ошибок из «Fail Example» (чего НЕ делать)</b>
+        <ul class="clean">
+          <li><b>Молчать 2–3 минуты в тишине</b> — всегда думай вслух, даже если мысль сырая.</li>
+          <li><b>Прыгнуть в решение на 3-й минуте</b> до вопросов и рамок.</li>
+          <li><b>Влюбиться в первую идею</b> и не сравнить хотя бы 2–3 варианта.</li>
+          <li><b>Уйти в красоту и мелкий UI</b> (цвета, иконки, пиксели) вместо логики шагов.</li>
+          <li><b>Спорить с интервьюером</b>, когда он подкидывает сбой — наоборот, сразу бери его на доску!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
