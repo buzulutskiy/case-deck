@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0B1120">
-<title>Курс подготовки к вайтборду · Ozon Tech</title>
+<title>Этап 1: Понять и оформить задачу · Ozon Tech</title>
 <style>
   :root {
     --bg: #0B1120;
@@ -32,7 +32,7 @@
     margin: 0; padding: 0; width: 100%; overflow-x: hidden;
     background: var(--bg); color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-    line-height: 1.48;
+    line-height: 1.5;
   }
   .app {
     width: 100%; max-width: 520px; margin: 0 auto;
@@ -44,9 +44,9 @@
   .hdr-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .hdr-logo {
     width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
-    background: linear-gradient(135deg, #005BFF, #6D28D9);
+    background: linear-gradient(135deg, #005BFF, #3B82F6);
     display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 14px; color: #fff;
+    font-weight: 800; font-size: 15px; color: #fff;
   }
   .hdr-title { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
   .hdr-sub { font-size: 12px; color: var(--muted); }
@@ -56,30 +56,26 @@
     padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #FDE047;
   }
 
-  /* Hero progress card */
+  /* Hero */
   .hero {
-    background: linear-gradient(155deg, #162344 0%, #11192E 100%);
+    background: linear-gradient(155deg, #152344 0%, #11192E 100%);
     border: 1px solid #2A3D6B; border-radius: 20px; padding: 16px; margin-bottom: 16px;
   }
-  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-  .hero-h { font-size: 18px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
-  .hero-pct { font-size: 14px; font-weight: 800; color: var(--blue-txt); }
+  .hero-badge {
+    display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .05em; padding: 3px 9px; border-radius: 999px;
+    background: var(--green-soft); color: #86EFAC; margin-bottom: 8px;
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+  .hero-h { font-size: 18px; font-weight: 800; margin: 0; letter-spacing: -0.02em; line-height: 1.25; }
+  .hero-pct { font-size: 14px; font-weight: 800; color: var(--blue-txt); flex-shrink: 0; }
   .hero-p { font-size: 13px; color: #CBD5E1; margin: 0 0 12px; }
   .pbar { height: 8px; background: #0B1120; border-radius: 999px; overflow: hidden; margin-bottom: 12px; border: 1px solid #1E2D4E; }
   .pbar i { display: block; height: 100%; background: linear-gradient(90deg, #005BFF, #22C55E); border-radius: 999px; transition: width .3s ease; }
 
-  .loop-strip {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-bottom: 12px;
-  }
-  .loop-chip {
-    background: rgba(11, 17, 32, 0.7); border: 1px solid #243456; border-radius: 10px;
-    padding: 6px 4px; text-align: center; font-size: 11px; font-weight: 600; color: #CBD5E1;
-  }
-  .loop-chip span { display: block; font-size: 10px; color: var(--muted); font-weight: 500; }
-
   .primary-btn {
     width: 100%; border: none; border-radius: 14px; padding: 14px 16px; cursor: pointer;
-    background: linear-gradient(90deg, #005BFF, #5B21B6); color: #fff;
+    background: linear-gradient(90deg, #005BFF, #4F46E5); color: #fff;
     font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px;
   }
   .primary-btn:active { opacity: .9; transform: scale(.99); }
@@ -88,10 +84,10 @@
     background: var(--card); color: var(--text); font-size: 13px; font-weight: 600;
   }
 
-  /* Block headers & lesson list */
-  .block-hdr {
+  /* Lesson cards */
+  .sec-hdr {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    margin: 16px 0 8px; font-size: 11px; font-weight: 800; text-transform: uppercase;
+    margin: 14px 0 9px; font-size: 11px; font-weight: 800; text-transform: uppercase;
     letter-spacing: 0.06em; color: var(--muted);
   }
   .list { display: flex; flex-direction: column; gap: 9px; }
@@ -118,13 +114,17 @@
     background: var(--blue-soft); color: var(--blue-txt);
   }
   .l-tag.g { background: var(--green-soft); color: #86EFAC; }
-  .l-tag.p { background: var(--purple-soft); color: #D8B4FE; }
-  .l-tag.a { background: var(--amber-soft); color: #FCD34D; }
   .l-time { font-size: 11px; color: var(--muted); white-space: nowrap; }
   .l-title { font-size: 15px; font-weight: 700; line-height: 1.3; margin-bottom: 3px; }
-  .l-desc { font-size: 12.5px; color: var(--muted); line-height: 1.38; }
+  .l-desc { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
 
-  /* Lesson Top Bar & 4-Step Stepper */
+  .calm-note {
+    margin-top: 14px; background: rgba(19, 28, 49, 0.65); border: 1px dashed #2A3A60;
+    border-radius: 14px; padding: 12px 13px; font-size: 12.5px; color: var(--muted); line-height: 1.45;
+  }
+  .calm-note b { color: #CBD5E1; }
+
+  /* Lesson Top Bar & Stepper */
   .lbar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
   .xbtn {
     width: 36px; height: 36px; border-radius: 11px; border: 1px solid var(--border);
@@ -146,7 +146,7 @@
   .st-tab.active { background: var(--blue-soft); border-color: var(--blue); color: #fff; }
   .st-tab.passed { border-color: rgba(34, 197, 94, 0.45); color: #86EFAC; }
 
-  /* Content cards inside lesson */
+  /* Content cards */
   .box {
     background: var(--card); border: 1px solid var(--border); border-radius: 18px;
     padding: 16px; margin-bottom: 12px;
@@ -157,10 +157,10 @@
     background: var(--blue-soft); color: var(--blue-txt); margin-bottom: 10px;
   }
   .box-kicker.g { background: var(--green-soft); color: #86EFAC; }
-  .box-kicker.a { background: var(--amber-soft); color: #FCD34D; }
   .box-kicker.p { background: var(--purple-soft); color: #D8B4FE; }
+  .box-kicker.a { background: var(--amber-soft); color: #FCD34D; }
   .box h2 { font-size: 18px; font-weight: 800; margin: 0 0 10px; line-height: 1.3; letter-spacing: -0.015em; }
-  .box p { font-size: 14px; color: #E2E8F0; margin: 0 0 10px; line-height: 1.5; }
+  .box p { font-size: 14px; color: #E2E8F0; margin: 0 0 10px; line-height: 1.52; }
   .box p:last-child { margin-bottom: 0; }
 
   .formula {
@@ -169,31 +169,33 @@
   }
   .formula b { color: #fff; }
 
-  .bul { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 8px; }
-  .bul li {
-    display: flex; gap: 9px; align-items: flex-start;
-    font-size: 13.5px; color: #E2E8F0; line-height: 1.45;
-  }
+  .bul { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-direction: column; gap: 9px; }
+  .bul li { display: flex; gap: 9px; align-items: flex-start; font-size: 13.5px; color: #E2E8F0; line-height: 1.46; }
   .bul li i {
     font-style: normal; width: 20px; height: 20px; border-radius: 6px; flex-shrink: 0;
     background: var(--blue-soft); color: var(--blue-txt); font-size: 11px; font-weight: 800;
     display: flex; align-items: center; justify-content: center; margin-top: 2px;
   }
 
-  /* Example comparison (Bad vs Good) */
+  /* Example card */
   .ex-sit {
     background: #0E1629; border: 1px solid var(--border); border-radius: 13px;
-    padding: 11px 13px; font-size: 13.5px; color: #E2E8F0; margin-bottom: 11px;
+    padding: 12px 13px; font-size: 13.5px; color: #E2E8F0; margin-bottom: 11px; line-height: 1.48;
   }
-  .ex-sit b { color: #93C5FD; display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 3px; }
+  .ex-sit b { color: #93C5FD; display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+  .ex-decode {
+    background: rgba(245, 158, 11, 0.09); border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 12px; padding: 10px 12px; font-size: 13px; color: #FDE68A; margin-bottom: 11px; line-height: 1.45;
+  }
+  .ex-decode b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; color: #FCD34D; }
   .cmp { border-radius: 14px; padding: 12px 13px; margin-bottom: 10px; border: 1px solid; }
   .cmp.bad { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.35); }
   .cmp.good { background: rgba(34, 197, 94, 0.09); border-color: rgba(34, 197, 94, 0.4); }
   .cmp-h { font-size: 12px; font-weight: 800; margin-bottom: 5px; }
   .cmp.bad .cmp-h { color: #FCA5A5; }
   .cmp.good .cmp-h { color: #86EFAC; }
-  .cmp-q { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 5px; line-height: 1.42; }
-  .cmp-why { font-size: 12.5px; color: #CBD5E1; line-height: 1.4; }
+  .cmp-q { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 5px; line-height: 1.44; }
+  .cmp-why { font-size: 12.5px; color: #CBD5E1; line-height: 1.42; }
 
   .sticky-chip {
     display: inline-block; margin-top: 8px; padding: 5px 10px; border-radius: 8px;
@@ -201,22 +203,16 @@
   }
   .sticky-chip.y { background: #FEF08A; color: #713F12; }
   .sticky-chip.g { background: #BBF7D0; color: #14532D; }
-  .sticky-chip.p { background: #E9D5FF; color: #581C87; }
-  .sticky-chip.r { background: #FECACA; color: #7F1D1D; }
 
-  /* Quiz options */
-  .q-meta {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 10px; font-size: 12px; color: var(--muted); font-weight: 700;
-  }
-  .repeat-badge {
-    background: var(--amber-soft); color: #FCD34D; padding: 3px 9px; border-radius: 999px; font-size: 11px;
-  }
+  /* Quiz */
+  .q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12px; color: var(--muted); font-weight: 700; }
+  .repeat-badge { background: var(--amber-soft); color: #FCD34D; padding: 3px 9px; border-radius: 999px; font-size: 11px; }
+  .q-subnote { font-size: 12px; color: #93C5FD; font-weight: 700; margin-bottom: 8px; }
   .opts { display: flex; flex-direction: column; gap: 9px; margin-bottom: 12px; }
   .opt {
     width: 100%; text-align: left; cursor: pointer;
     background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
-    padding: 13px 14px; color: var(--text); font-size: 14px; line-height: 1.42;
+    padding: 13px 14px; color: var(--text); font-size: 13.8px; line-height: 1.44;
     display: flex; gap: 10px; align-items: flex-start;
   }
   .opt:active:not(:disabled) { transform: scale(.99); border-color: var(--blue); }
@@ -230,25 +226,23 @@
   .opt.good .opt-k { background: var(--green); color: #052E16; }
   .opt.bad { border-color: var(--red); background: rgba(239, 68, 68, 0.12); }
   .opt.bad .opt-k { background: var(--red); color: #fff; }
-  .opt.dim { opacity: 0.42; }
+  .opt.dim { opacity: 0.45; }
 
-  .fb {
-    border-radius: 15px; padding: 13px 14px; margin-bottom: 12px; border: 1px solid;
-  }
+  .fb { border-radius: 15px; padding: 13px 14px; margin-bottom: 12px; border: 1px solid; }
   .fb.good { background: rgba(34, 197, 94, 0.1); border-color: rgba(34, 197, 94, 0.45); }
   .fb.bad { background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.45); }
   .fb-h { font-size: 13.5px; font-weight: 800; margin-bottom: 5px; }
   .fb.good .fb-h { color: #86EFAC; }
   .fb.bad .fb-h { color: #FCA5A5; }
-  .fb-p { font-size: 13.5px; color: #E2E8F0; margin: 0; line-height: 1.45; }
+  .fb-p { font-size: 13.5px; color: #E2E8F0; margin: 0; line-height: 1.48; }
   .fb-say {
     margin-top: 9px; padding: 9px 11px; border-radius: 10px;
-    background: rgba(11, 17, 32, 0.7); border: 1px solid rgba(255,255,255,0.08);
-    font-size: 13px; color: #fff;
+    background: rgba(11, 17, 32, 0.72); border: 1px solid rgba(255,255,255,0.08);
+    font-size: 13px; color: #fff; line-height: 1.44;
   }
   .fb-say small { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 3px; }
 
-  /* Step 4: Own words practice */
+  /* Own words */
   .own-ta {
     width: 100%; min-height: 92px; border-radius: 14px; border: 1.5px solid var(--border);
     background: #0E1629; color: #fff; padding: 12px 13px; font-family: inherit;
@@ -270,36 +264,34 @@
   }
   .chk-item input { margin-top: 3px; accent-color: var(--green); width: 16px; height: 16px; flex-shrink: 0; }
 
-  /* Live Whiteboard (Tab 2) */
-  .wb-box {
-    background: #0F172A; border: 1px solid var(--border); border-radius: 16px;
-    padding: 11px; margin-bottom: 12px;
+  /* 5-Sticky Board Builder (Tab 2) */
+  .card5 {
+    background: #0F172A; border: 1px solid #2A3D6B; border-radius: 16px;
+    padding: 12px; margin-bottom: 12px;
   }
-  .wb-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-  .wb-title { font-size: 12px; font-weight: 800; color: #CBD5E1; display: flex; align-items: center; gap: 6px; }
-  .wb-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
-  .wb-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .wb-col { background: #141E34; border: 1px solid #223052; border-radius: 10px; padding: 7px 6px; min-height: 70px; }
-  .wb-col.active { border-color: var(--blue); }
-  .wb-col-h { font-size: 9.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-bottom: 5px; }
-  .wb-st { font-size: 10.5px; font-weight: 700; padding: 4px 5px; border-radius: 6px; margin-bottom: 4px; line-height: 1.25; background: #DBEAFE; color: #1E3A8A; }
-  .wb-st.y { background: #FEF08A; color: #713F12; }
-  .wb-st.g { background: #BBF7D0; color: #14532D; }
-  .wb-st.p { background: #E9D5FF; color: #581C87; }
-  .wb-st.r { background: #FECACA; color: #7F1D1D; }
-  .wb-empty { font-size: 10.5px; color: #475569; font-style: italic; }
+  .card5-h { font-size: 12px; font-weight: 800; color: #93C5FD; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px; }
+  .st5-grid { display: flex; flex-direction: column; gap: 6px; }
+  .st5-row {
+    display: flex; gap: 8px; align-items: baseline; background: #141E34;
+    border: 1px solid #223052; border-radius: 10px; padding: 8px 10px; font-size: 12.5px;
+  }
+  .st5-row.active { border-color: var(--blue); background: #172546; }
+  .st5-row.filled { border-color: rgba(34, 197, 94, 0.4); }
+  .st5-lbl { font-weight: 800; color: var(--muted); min-width: 108px; flex-shrink: 0; font-size: 11.5px; }
+  .st5-row.filled .st5-lbl { color: #86EFAC; }
+  .st5-val { color: #E2E8F0; line-height: 1.35; }
+  .st5-empty { color: #475569; font-style: italic; }
 
   /* Cheat Sheet (Tab 3) */
   .sheet-card {
     background: var(--card); border: 1px solid var(--border); border-radius: 16px;
     padding: 14px 15px; margin-bottom: 10px;
   }
-  .sheet-card h3 { margin: 0 0 8px; font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-  .sheet-q { font-size: 13.5px; color: #E2E8F0; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .sheet-card h3 { margin: 0 0 8px; font-size: 15px; font-weight: 800; }
+  .sheet-q { font-size: 13.5px; color: #E2E8F0; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.06); line-height: 1.45; }
   .sheet-q:last-child { border-bottom: none; padding-bottom: 0; }
   .sheet-q b { color: #93C5FD; }
 
-  /* Done screen */
   .done-box {
     background: linear-gradient(155deg, #132A24 0%, #11192E 100%);
     border: 1px solid rgba(34, 197, 94, 0.45); border-radius: 20px; padding: 22px 16px; text-align: center;
@@ -308,17 +300,14 @@
   .done-h { font-size: 20px; font-weight: 800; margin: 0 0 6px; }
   .done-p { font-size: 13.5px; color: #CBD5E1; margin: 0 0 14px; }
 
-  /* Bottom Navigation */
+  /* Bottom Nav */
   .bnav {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
     background: rgba(11, 17, 32, 0.94); backdrop-filter: blur(12px);
     border-top: 1px solid var(--border);
     padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
   }
-  .bnav-in {
-    max-width: 520px; margin: 0 auto;
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
-  }
+  .bnav-in { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .bn-btn {
     border: none; background: transparent; color: var(--muted);
     padding: 7px 6px; border-radius: 12px; cursor: pointer;
@@ -334,624 +323,511 @@
 
 <nav class="bnav" id="bnav">
   <div class="bnav-in">
-    <button class="bn-btn on" data-tab="course" onclick="goTab('course')"><span>📚</span>Курс (8 уроков)</button>
-    <button class="bn-btn" data-tab="cases" onclick="goTab('cases')"><span>🎯</span>Сборка доски</button>
-    <button class="bn-btn" data-tab="sheet" onclick="goTab('sheet')"><span>📋</span>Лист на стол</button>
+    <button class="bn-btn on" data-tab="stage1" onclick="goTab('stage1')"><span>1️⃣</span>Этап 1 (6 уроков)</button>
+    <button class="bn-btn" data-tab="frame" onclick="goTab('frame')"><span>🧩</span>Собрать карточку</button>
+    <button class="bn-btn" data-tab="sheet" onclick="goTab('sheet')"><span>📋</span>Шпаргалка</button>
   </div>
 </nav>
 
 <script>
 // ============================================================
-// 8 ПОШАГОВЫХ МИКРО-УРОКОВ: ТЕОРИЯ -> ПРИМЕР -> ТЕСТ -> СВОИМИ СЛОВАМИ
+// ФОКУС ТОЛЬКО НА ЭТАПЕ 1: «ПОНЯТЬ И ОФОРМИТЬ ЗАДАЧУ»
+// 6 РАЗЖЁВАННЫХ МИКРО-УРОКОВ С НЕОЧЕВИДНЫМИ РЕАЛИСТИЧНЫМИ ТЕСТАМИ
 // ============================================================
 const LESSONS = [
   {
-    id: 'l1',
-    block: 'Этап 1 · Понять задачу (первые 10 минут)',
-    tag: 'Шаг 1.1', tagCls: '', time: '3 мин',
-    title: 'Первая фраза и вопрос «Где болит?»',
-    shortDesc: 'Как спокойно начать разговор и найти, где именно всё тормозит.',
+    id: 's1',
+    tag: 'Урок 1.1', time: '3 мин',
+    title: 'Если вообще не понял, про что задача',
+    shortDesc: 'Самое первое действие: снять туман в голове за 30 секунд, не стесняясь переспросить.',
     theory: {
-      headline: 'Не спеши придумывать решение в первую минуту',
-      lead: 'Представь, что Вадим и Настя — это твой бизнес-аналитик, который прислал короткую задачу без деталей. Твоя первая работа — просто расспросить их, где главная пробка.',
-      formula: '<b>Правило:</b> Сначала спроси <b>«Где именно всё застревает?»</b> — и только потом думай про сервис.',
+      headline: 'Не стесняйся переспросить, как это устроено в жизни',
+      lead: 'Очень часто на вайтборде тебе дают короткую фразу из чужого мира — например: «деньги за командировку возвращают по 3 недели» или «зависают заявки на доступы». Если ты не понял саму суть (какие деньги? кто кому платит?), НЕ делай вид, что понял!',
+      formula: '<b>Правило 1-й минуты:</b> Сначала перескажи простыми словами, как ты понял ситуацию, и спроси: <b>«Верно я понял, как это работает?»</b>',
       points: [
-        'Начни со спокойной фразы-паузы: «Давайте сначала уточню пару вещей, чтобы не решать не ту проблему».',
-        'Ищи конкретное узкое место: люди долго ждут? часто ошибаются? тратят кучу времени руками?',
-        'Сразу запиши ответ на первый стикер в колонку «1. ПОНЯТЬ» — так ты держишь структуру.'
+        'Спрашивать базовые вещи — НЕ стыдно. Наоборот, Вадим и Настя видят: ты не гадаешь вслепую, а реально вникаешь.',
+        'Пример живого вопроса: «Правильно я понимаю: сотрудник сам тратит свои деньги на поездку, потом приносит чеки, а компания возвращает ему сумму на карту?»',
+        'Как только туман в голове рассеялся — ты уже спокойно можешь идти к следующему вопросу.'
       ]
     },
     example: {
-      sit: 'Вадим: «Сотрудники часто ездят в командировки. Всё через почту и Excel, бухгалтерия злится, деньги возвращают по 3 недели. Нужен удобный сервис».',
-      badQ: '«Давайте сразу сделаем мобильное приложение с фоткой чеков!»',
-      badWhy: 'Слишком рано! Мы ещё не знаем, почему деньги идут 3 недели — может, чеки вообще ни при чём, а заявки просто висят у начальника.',
-      goodQ: '«Давайте сначала разберёмся: на каком именно шаге всё застревает на 3 недели — при согласовании, покупке билетов или уже на проверке чеков?»',
-      goodWhy: 'Короткий, живой, человеческий вопрос. Он сразу показывает главную боль.',
-      sticky: '📌 Пробка: где теряются 3 недели?', stickyCls: ''
+      sit: 'Вадим: «Сотрудники ездят в командировки. Сейчас всё через почту и Excel, бухгалтерия злится, а люди ждут возврата денег по 3 недели. Нужен сервис».',
+      decode: 'Что может быть непонятно в голове: Какие именно деньги? Сотрудник сам покупал билеты и еду со своей карты, или ему выдавали корпоративную карту? Куда возвращают?',
+      badQ: '«Понял! А сколько примерно командировок проходит в месяц?»',
+      badWhy: 'Звучит вроде бы по-деловому, НО ты сам ещё не понял, что вообще происходит с деньгами и чеками. Дальше будешь плыть в тумане.',
+      goodQ: '«Подождите, я на секунду проверю, правильно ли понял сам процесс: сотрудник в поездке платит свои деньги за такси и еду, потом присылает чеки, а бухгалтерия проверяет их и возвращает сумму ему на карту — так?»',
+      goodWhy: 'За 10 секунд ты снял весь туман, и Вадим сам подтвердит или поправит картинку.',
+      sticky: '📌 Суть: сотрудник тратит свои → сдаёт чеки → возврат на карту', stickyCls: ''
     },
     quiz: [
       {
-        ctx: 'Выдача доступов новичкам в Ozon',
-        prompt: 'Настя: «Новички в первые 3 дня сидят без нужных программ и доступов. Менеджеры жалуются. Сделаем сервис выдачи доступов». С чего начнёшь?',
+        ctx: 'Незнакомая рабочая фраза',
+        prompt: 'Настя говорит: «У нас партнёры в конце месяца массово грузят закрывающие акты в систему, и из-за одной ошибки падает весь пакет». Ты не до конца понимаешь, что такое «пакет актов» и кто его грузит. Какой вопрос самый правильный прямо сейчас?',
         opts: [
-          { t: '«Сначала уточню: на каком шаге чаще всего тормозит — забывают подать заявку, долго согласуют или IT-отдел долго выдаёт?»', ok: true, fb: 'Точно! Простой живой вопрос, который сразу находит, где именно проблема.', say: '«На каком шаге новички чаще всего застревают без доступов?»' },
-          { t: '«Давайте сделаем красивую страницу каталога всех 200 программ компании!»', ok: false, fb: 'Рано придумывать каталог — сначала узнай, почему сейчас ждут 3 дня.' },
-          { t: '«А какие цвета и иконки должны быть у кнопок?»', ok: false, fb: 'Интерфейс на вайтборде Ozon вообще не проверяют — важна логика проблемы.' }
+          { t: '«А сколько примерно партнёров грузят эти пакеты каждый месяц?»', ok: false, fb: 'Вопрос про масштаб полезный, но чуть позже! Если ты сам ещё не понял, что такое «пакет актов» и зачем его грузят, цифра «500 партнёров» ясности не добавит.' },
+          { t: '«Правильно я понимаю: один файл — это таблица с десятками документов сразу, и если там ошибка в одной строчке, система не принимает весь файл целиком?»', ok: true, fb: 'В точку! Ты простым пересказом за 10 секунд снял туман и точно понял, что именно происходит.', say: '«Правильно я понимаю: это один файл с кучей строк, и одна битая строка валит весь файл?»' },
+          { t: '«А какая конкретно ошибка в строчках встречается чаще всего — формат даты или суммы?»', ok: false, fb: 'Это уже шаг глубже (в детали). Сначала убедись, что вообще правильно понял сам процесс целиком.' }
         ]
       },
-      {
-        ctx: 'Заявки на поломку ноутбуков',
-        prompt: 'Вадим: «Сотрудники пишут про сломанную технику в общий чат, IT-поддержка завалена и пропускает срочные случаи». Твой первый вопрос?',
-        opts: [
-          { t: '«Давайте подключим туда умного бота с искусственным интеллектом!»', ok: false, fb: 'Мы ещё даже не поняли, какие обращения срочные и сколько их.' },
-          { t: '«Подскажите: сколько примерно заявок в день и что именно теряется — срочные поломки или мелочи вроде мышки?»', ok: true, fb: 'Супер! Коротко, по делу, сразу узнаёшь масштаб и главную боль.', say: '«Сколько обращений в день и какие из них самые болезненные?»' },
-          { t: '«А сколько лет обычно служат ноутбуки в офисе?»', ok: false, fb: 'Этот вопрос уводит в сторону от пробки в поддержке.' }
-        ]
-      },
-      {
-        ctx: 'Переговорки в большом офисе',
-        prompt: 'Настя: «В офисе постоянные конфликты из-за переговорок — люди приходят, а комната занята». Как спросишь?',
-        opts: [
-          { t: '«Поставим планшеты у каждой двери!»', ok: false, fb: 'Сразу прыжок в дорогое решение, не поняв причины конфликтов.' },
-          { t: '«А почему так выходит чаще всего — люди не бронируют вообще, или бронируют на всякий случай и не приходят?»', ok: true, fb: 'Отлично! В зависимости от ответа решение будет совсем разным.', say: '«Конфликты из-за того, что не бронируют, или из-за „пустых“ броней?»' },
-          { t: '«Сколько стульев стоит в каждой переговорке?»', ok: false, fb: 'Мелкая деталь, не про корень проблемы.' }
-        ]
-      }
-    ],
-    own: {
-      sit: 'Вадим: «На складе сотрудники часто опаздывают на смены или путают свой график, руководителям приходится обзванивать людей вручную».',
-      task: 'Напиши 1–2 коротких вопроса своими словами — как бы ты спокойно спросил у Вадима, где именно корень проблемы.',
-      hint: 'Скелет: «Давайте сначала уточню: из-за чего чаще всего путают график — …? И сколько примерно …?»',
-      checks: [
-        'Не предложил сразу готовое приложение или решение',
-        'Спросил, на каком шаге или почему возникает путаница',
-        'Звучит просто и по-человечески (1–2 предложения)'
-      ],
-      sample: '«Давайте сначала уточню: люди путают смены, потому что график часто меняется в последний момент, или его просто неудобно смотреть? И сколько человек примерно в смене?»'
-    }
-  },
-
-  {
-    id: 'l2',
-    block: 'Этап 1 · Понять задачу (первые 10 минут)',
-    tag: 'Шаг 1.2', tagCls: '', time: '3 мин',
-    title: '«Как делают сейчас?» и ограничения',
-    shortDesc: 'Два простых вопроса, которые сразу спасают от фантазий и дают опору.',
-    theory: {
-      headline: 'Узнай реальность и границы поля',
-      lead: 'После вопроса «Где болит?» задай ещё два простых вопроса: как люди выкручиваются прямо сейчас и что нам точно нельзя делать или менять.',
-      formula: '<b>2 вопроса:</b> 1) <b>«Как справляются сейчас?»</b> + 2) <b>«Какие есть ограничения по срокам, правилам и технике?»</b>',
-      points: [
-        'Вопрос «как сейчас» сразу даёт тебе готовую цепочку шагов — не нужно выдумывать с нуля.',
-        'Вопрос про ограничения (сроки, законы, старые системы) — любимый вопрос Вадима. Так ты показываешь, что думаешь как реальный сеньор.',
-        'Если ответ короткий («сроки — месяц, старый сервер не трогаем»), просто запиши это на стикер.'
-      ]
-    },
-    example: {
-      sit: 'Настя рассказала, что заявки на командировку зависают на проверке чеков в бухгалтерии.',
-      badQ: '«Окей, понятно! Тогда сделаем автоматическую оплату без бухгалтерии!»',
-      badWhy: 'А вдруг по закону бухгалтерия обязана проверять каждый чек? Ты предложишь то, что нельзя внедрить.',
-      goodQ: '«А как сотрудник передаёт чеки прямо сейчас? И есть ли жёсткие правила бухгалтерии, которые мы точно не можем убрать?»',
-      goodWhy: 'Спокойно узнаёшь текущий путь и границы, в которых можно проектировать.',
-      sticky: '📌 Сейчас: Excel + почта · Ограничение: чеки нужны по закону', stickyCls: 'y'
-    },
-    quiz: [
       {
         ctx: 'Выдача доступов новичку',
-        prompt: 'Настя сказала, что доступы ждут по 3 дня, потому что заявки теряются в письмах. Что важно уточнить дальше?',
+        prompt: 'Вадим говорит: «Когда выходит новый сотрудник, он первые 3 дня сидит без доступов к рабочим контурам». Ты не знаешь, что они называют «рабочими контурами». Как поступишь?',
         opts: [
-          { t: '«Как сейчас руководитель оформляет заявку и есть ли системы, куда доступ нельзя выдать без отдельной проверки безопасности?»', ok: true, fb: 'В точку! Сразу узнал и текущий процесс, и жёсткие правила.', say: '«Как сейчас подают заявку и где нужна обязательная проверка?»' },
-          { t: '«Можно я сам выберу шрифт для новой формы?»', ok: false, fb: 'Это не влияет на решение задачи.' },
-          { t: '«Давайте сразу отменим все проверки, чтобы было быстро!»', ok: false, fb: 'Во внутренних сервисах Ozon нельзя просто отменить проверки безопасности.' }
+          { t: '«Уточню простыми словами: под доступами к контурам вы имеете в виду рабочую почту, чаты, таблицы и внутренние программы, без которых человек не может начать работу?»', ok: true, fb: 'Отлично! Перевёл их внутреннее слово на обычный человеческий язык — теперь у тебя в голове ясная картинка.', say: '«Под доступами вы имеете в виду почту, чаты и рабочие программы, верно?»' },
+          { t: '«А кто сейчас отвечает за выдачу этих доступов — HR или IT?»', ok: false, fb: 'Хороший вопрос про роли, но чуть рано: сначала важно понять, о каких именно доступах вообще речь (почта? пропуск в офис? серверы?).' },
+          { t: '«Ясно! Значит, нам нужно ускорить выдачу доступов до 1 дня — давайте посмотрим, где сейчас задержка».', ok: false, fb: 'Ты сделал вид, что понял слово «контуры», хотя в голове остался туман. Если под этим они имели в виду, например, пропуск на склад, вся твоя схема пойдёт не туда.' }
         ]
       },
       {
-        ctx: 'Массовая загрузка данных в отчётный сервис',
-        prompt: 'Настя: «Партнёры грузят таблицы на 500 строк, и из-за одной ошибки падает весь файл». Что спросишь про ограничения?',
+        ctx: 'Переработка заявок на складе',
+        prompt: 'Настя: «На складе бригадиры вручную сводят табели смен в конце недели, и постоянно вылезают расхождения с фактом». Что спросишь в самую первую минуту, чтобы понять суть?',
         opts: [
-          { t: '«Давайте запретим загружать больше 5 строк за раз!»', ok: false, fb: 'Это сломает работу людям, у которых сотни строк.' },
-          { t: '«Подскажите: наш сервер технически умеет принять 480 правильных строк отдельно, а 20 плохих вернуть на правку?»', ok: true, fb: 'Отличный сеньорский вопрос! Показывает, что ты думаешь про реальные возможности разработки.', say: '«Технически мы можем принять правильные строки отдельно от битых?»' },
-          { t: '«А какой вес у файла в килобайтах?»', ok: false, fb: 'Сейчас важнее понять возможности обработки, а не килобайты.' }
-        ]
-      },
-      {
-        ctx: 'Закупка техники для команды',
-        prompt: 'Вадим: «Руководители долго заказывают мониторы и ноутбуки для новых сотрудников». Что уточнишь про текущий процесс?',
-        opts: [
-          { t: '«Как руководитель делает это сейчас — кому пишет, кто согласует бюджет и сколько времени у нас на первую версию?»', ok: true, fb: 'Супер! Коротко закрыл и текущий путь, и ограничения по срокам.', say: '«Как это происходит сейчас и какие у нас сроки на запуск?»' },
-          { t: '«Какие модели мониторов самые красивые?»', ok: false, fb: 'Уводит от процесса.' },
-          { t: '«Сделаем целый интернет-магазин техники внутри компании!»', ok: false, fb: 'Слишком рано и слишком масштабно.' }
+          { t: '«А какую программу они используют для табелей — Excel или 1С?»', ok: false, fb: 'Название программы сейчас вторично — сначала важно понять, откуда вообще берутся «расхождения с фактом».' },
+          { t: '«А сколько человек примерно работает в одной смене?»', ok: false, fb: 'Это вопрос про масштаб — его зададим чуть позже, когда поймём саму суть проблемы.' },
+          { t: '«Проверю, правильно ли понял: есть плановый график, кто должен выйти на смену, и есть реальность — кто пришёл, опоздал или подменился. И бригадиру приходится вручную сверять план с фактом, верно?»', ok: true, fb: 'Блестяще! Ты сам перевёл непонятное «сводят табели» в простую живую картину, и Настя сразу скажет «Да, именно так!»', say: '«То есть бригадир вручную сверяет план смен с тем, кто реально вышел, верно?»' }
         ]
       }
     ],
     own: {
-      sit: 'Настя: «Операторы поддержки долго ищут нужную инструкцию в базе знаний, пока клиент висит на линии».',
-      task: 'Напиши 1–2 простых вопроса своими словами: как они ищут сейчас и какие есть ограничения.',
-      hint: 'Скелет: «А как операторы ищут ответы прямо сейчас? И есть ли ограничения — например, …?»',
+      sit: 'Вадим говорит: «В большом офисе сотрудники постоянно ругаются из-за сломанных заявок на гостевые пропуска на проходной».',
+      task: 'Допустим, тебе не до конца понятно, как устроены гостевые пропуска. Напиши 1 короткий вопрос-пересказ своими словами, чтобы снять туман.',
+      hint: 'Скелет: «Проверю, правильно ли я понял, как это работает: сотрудник заранее заказывает …, потом гость приходит на проходную и … — верно?»',
       checks: [
-        'Спросил, как операторы справляются прямо сейчас',
-        'Уточнил хотя бы одно ограничение (время, старая база, права на правку и т.д.)',
-        'Коротко и естественно'
+        'Пересказал ситуацию простыми человеческими словами (без умных терминов)',
+        'Спросил подтверждение («Верно я понял? / Так это устроено?»)',
+        'Не начал сразу предлагать решение или спрашивать мелкие детали'
       ],
-      sample: '«А как операторы ищут нужный ответ прямо сейчас — в поиске, в чате у коллег или в закладках? И есть ли ограничения: мы можем менять саму базу или только поиск по ней?»'
+      sample: '«Проверю, правильно ли я понял процесс: сотрудник заранее подаёт заявку на своего гостя, чтобы охрана на входе его пропустила по паспорту, но на проходной заявка не находится — верно?»'
     }
   },
 
   {
-    id: 'l3',
-    block: 'Этап 1 · Понять задачу (первые 10 минут)',
-    tag: 'Шаг 1.3', tagCls: '', time: '3 мин',
-    title: 'Отрезать лишнее и назвать всех людей',
-    shortDesc: 'Не пытаться решить всё за час: выбираем главный сценарий и 2–4 роли.',
+    id: 's2',
+    tag: 'Урок 1.2', time: '3 мин',
+    title: 'Найти, где именно главная пробка',
+    shortDesc: 'Учимся отличать настоящую причину боли от общих жалоб и мелких деталей.',
     theory: {
-      headline: 'Два сильных хода в конце 1-го этапа',
-      lead: 'Большая задача на час — ловушка. Если потащить всё сразу, не успеешь дойти до решения. И вторая ловушка в рабочих сервисах — забыть того, кто проверяет или делает руками.',
-      formula: '<b>Два стикера:</b> 1) <b>«Берём сейчас / На потом»</b> + 2) <b>«Кто участвует (2–4 роли)»</b>',
+      headline: 'Когда суть понятна — ищи одно место, где всё тормозит',
+      lead: 'Почти всегда в задаче много жалоб: «долго, неудобно, все злятся». Твоя задача — не спрашивать расплывчато «а что вам не нравится?», а ткнуть пальцем в конкретное место, где теряется больше всего времени или денег.',
+      formula: '<b>Рабочий вопрос:</b> «Из всего этого пути — <b>на каком именно шаге</b> сейчас теряется больше всего времени или случается больше всего ошибок?»',
       points: [
-        'Всегда вслух сужай объём: «Задач тут много — давай сегодня решим главную часть [X], а [Y] запишу на стикер „На потом“, ок?»',
-        'Назови всех участников цепочки: кто подаёт → кто согласует → кто выполняет руками → кто проверяет.',
-        'Обязательно спроси в конце: «Я никого не забыл?» — Настя это очень ценит.'
+        'Ловушка №1 (слишком общо): «А что именно неудобно сотрудникам?» — получишь кашу из 10 жалоб.',
+        'Ловушка №2 (слишком мелко): «А в каком формате они грузят фото?» — ещё рано, мы не знаем, в фото ли вообще проблема.',
+        'Правильный вопрос бьёт точно в цель: на каком шаге главная задержка или главная ошибка?'
       ]
     },
     example: {
-      sit: 'Задача про командировки: там и заказ билетов, и гостиницы, и суточные, и сдача чеков, и отчёты для директора.',
-      badQ: '«Давайте спроектируем сразу всё — от выбора билетов до годовой отчётности директора!»',
-      badWhy: 'За 45 минут вы утонете в деталях и ничего не доведёте до конца.',
-      goodQ: '«Тут много кусков. Раз деньги зависают именно на чеках — давай сегодня сфокусируемся на сдаче и проверке чеков, а билеты и отчёты припаркую „на потом“. По людям вижу троих: сотрудник, руководитель и бухгалтер — никого не забыл?»',
-      goodWhy: 'Чёткие рамки + сразу видны все участники + спокойная сверка с командой.',
-      sticky: '📌 Сейчас: чеки · На потом: билеты · Люди: сотрудник / рук-ль / бухгалтер', stickyCls: 'y'
+      sit: 'Суть мы уже поняли: сотрудник в командировке платит свои деньги, сдаёт чеки, бухгалтерия проверяет и возвращает сумму. Сейчас это тянется 3 недели.',
+      decode: 'Где могут теряться 3 недели? Либо руководитель долго подписывает, либо сотрудник долго собирает чеки, либо бухгалтерия возвращает отчёт из-за ошибок.',
+      badQ: '«А что именно сотрудникам больше всего не нравится в текущем процессе?»',
+      badWhy: 'Слишком размыто! Тебе начнут перечислять всё подряд — и плохой интерфейс, и неудобный Excel, и долгое ожидание.',
+      goodQ: '«А где именно теряются эти 3 недели — заявка долго висит у руководителя, или бухгалтерия возвращает отчёты из-за ошибок в чеках?»',
+      goodWhy: 'Ты сразу даёшь 2–3 понятные гипотезы и попадаешь в корень проблемы.',
+      sticky: '📌 Главная пробка: бухгалтерия 3 раза возвращает чеки из-за ошибок', stickyCls: ''
     },
     quiz: [
       {
-        ctx: 'Выдача доступов новичку',
-        prompt: 'В задаче про доступы есть: наём новичка, перевод в другой отдел, увольнение и временные доступы. Как задашь рамки?',
+        ctx: 'Выдача доступов новичку (ждёт 3 дня)',
+        prompt: 'Мы уже поняли суть: новичку нужны почта, чаты и рабочие программы. Сейчас он ждёт их по 3 дня. Какой вопрос лучше всего найдёт главную пробку?',
         opts: [
-          { t: '«Постараюсь успеть нарисовать схемы для всех четырёх случаев сразу».', ok: false, fb: 'Не успеешь за час — распылишься и не дойдёшь до проверки дыр.' },
-          { t: '«Давай сегодня разберём самый частый случай — выход новичка, а переводы и увольнение запишу на стикер „На потом“. Подходит?»', ok: true, fb: 'Идеально! Спокойно, уважительно и по-деловому.', say: '«Берём сегодня выход новичка, остальное паркую „на потом“ — ок?»' },
-          { t: '«Просто не будем упоминать про увольнение и переводы».', ok: false, fb: 'Лучше назвать их вслух и осознанно отложить — так видно, что ты их не забыл.' }
-        ]
-      },
-      {
-        ctx: 'Согласование отпусков и замен',
-        prompt: 'Сотрудник подаёт заявку на отпуск. Кого важно не забыть в списке участников?',
-        opts: [
-          { t: 'Только самого сотрудника — ему же в отпуск.', ok: false, fb: 'В рабочих сервисах никогда нет одного человека!' },
-          { t: 'Сотрудника, его руководителя (согласует), коллегу-замену и HR/бухгалтерию (оформляют).', ok: true, fb: 'Отлично! Сразу видна вся живая цепочка, а не только первая кнопка.', say: '«По людям вижу: сотрудник, руководитель, замена и HR — никого не забыл?»' },
-          { t: 'Сотрудника и генерального директора.', ok: false, fb: 'Директор не оформляет каждый отпуск — а вот руководитель и HR точно участвуют.' }
-        ]
-      },
-      {
-        ctx: 'Вика предложила мелкую фичу на середине встречи',
-        prompt: 'Вика спрашивает: «А можно ещё добавить выгрузку истории в красивый PDF с логотипом?» Осталось 20 минут. Как ответишь?',
-        opts: [
-          { t: '«Нет, PDF никому не нужен».', ok: false, fb: 'Резко — лучше спокойно припарковать через приоритет.' },
-          { t: '«Хорошая идея! Чтобы точно успеть довести главный путь, запишу PDF в „На потом“ — если останется время, вернёмся. Ок?»', ok: true, fb: 'Очень зрелая и спокойная реакция!', say: '«Запишу в „На потом“, чтобы успеть закрыть основной сценарий».' },
-          { t: '«Давай прямо сейчас 10 минут пообсуждаем шаблоны PDF!»', ok: false, fb: 'Съест всё оставшееся время.' }
-        ]
-      }
-    ],
-    own: {
-      sit: 'Задача: сделать сервис заявок на покупку рабочей техники (ноутбуки, мониторы, кресла, наушники, ремонт сломанного).',
-      task: 'Коротко своими словами: 1) что возьмёшь на сегодня, а что «на потом»; 2) какие 3–4 роли участвуют.',
-      hint: 'Скелет: «Давайте сегодня возьмём только [самое частое], а [остальное] на потом. По людям вижу: … — никого не забыл?»',
-      checks: [
-        'Чётко отделил главный сценарий от «На потом»',
-        'Назвал минимум 3 роли (кто просит, кто одобряет, кто выдаёт/закупает)',
-        'Спросил подтверждение («Ок? / Никого не забыл?»)'
-      ],
-      sample: '«Давайте сегодня сфокусируемся на самой частой заявке — выдача ноутбука новому сотруднику, а ремонт и мебель запишу „на потом“. По людям вижу: руководитель, сам сотрудник, IT-отдел и закупки — никого не забыл?»'
-    }
-  },
-
-  {
-    id: 'l4',
-    block: 'Этап 2 · Придумать схему (15–20 минут)',
-    tag: 'Шаг 2.1', tagCls: 'p', time: '3 мин',
-    title: 'Придумать 2 варианта и выбрать старт',
-    shortDesc: 'Не влюбляться в первую идею: сравниваем «совсем просто» и «нормальный старт».',
-    theory: {
-      headline: 'Покажи выбор — не цепляйся за одну идею',
-      lead: 'Вадим очень любит, когда дизайнер не строит сразу «космолёт на год», а за 2 минуты кладёт на стол 2 простых варианта и спокойно объясняет, с какого лучше начать.',
-      formula: '<b>Формула:</b> Вариант А (<b>совсем быстро и просто</b>) vs Вариант Б (<b>удобный первый сервис</b>) → выбираем старт.',
-      points: [
-        'Вариант А — самый дешёвый способ проверить идею за неделю (например, простая форма + готовые наборы вместо сложного конструктора).',
-        'Вариант Б — полноценный удобный шаг, который убирает главную рутину (например, личный кабинет со статусами и автоподсказками).',
-        'Назови по 1 плюсу и 1 минусу у каждого и предложи: «Я бы начал с А/Б, потому что… Как вам?»'
-      ]
-    },
-    example: {
-      sit: 'Новички ждут доступы по 3 дня, потому что руководители забывают подать заявку и не знают, какие из 50 систем нужны.',
-      badQ: '«Сделаем умную систему, которая сама читает резюме новичка и через нейросеть угадывает все доступы!»',
-      badWhy: 'Дорого, долго, рискованно — а простую боль можно закрыть намного быстрее.',
-      goodQ: '«Вижу два пути. Первый, совсем быстрый: сделать готовые пакеты по должностям (например, „Дизайнер“, „Аналитик“), чтобы руководитель нажимал одну кнопку. Второй, покруче: привязать это к кадровой системе, чтобы пакет выдавался сам за 2 дня до выхода. Я бы начал с готовых пакетов — это быстро запустить, а потом прикрутить автомат. Как думаете?»',
-      goodWhy: 'Просто, трезво, сразу видно, что ты думаешь и о скорости запуска, и о развитии.',
-      sticky: '📌 А: готовые пакеты (быстро) · Б: автовыдача из HR (2-й этап)', stickyCls: 'p'
-    },
-    quiz: [
-      {
-        ctx: 'Сдача чеков после командировки',
-        prompt: 'Люди путают поля в Excel-отчёте и присылают нечитаемые фото чеков. Какие 2 варианта сравнить?',
-        opts: [
-          { t: 'Вариант А: простая форма с проверкой фото и подсказками по полям. Вариант Б: автоматическое считывание QR с чека + подстановка сумм. Начать с А, потом добавить QR.', ok: true, fb: 'Отличное сравнение! Простой быстрый старт + понятный следующий шаг.', say: '«Вариант А — понятная форма с проверкой, Б — авточтение чека. Начнём с А, потом добавим Б».' },
-          { t: 'Вариант А: сделать форму синей. Вариант Б: сделать форму зелёной.', ok: false, fb: 'Варианты — это про разный подход к задаче, а не про цвет кнопок.' },
-          { t: 'Только один идеальный вариант на год разработки.', ok: false, fb: 'Всегда полезно показать хотя бы два подхода и объяснить выбор.' }
+          { t: '«На каком именно шаге теряются эти 3 дня — руководитель забывает вовремя подать заявку, она долго лежит на согласовании или IT-отдел физически не успевает её делать?»', ok: true, fb: 'Точно в цель! Сразу раскладываешь 3 возможных места затора — и Настя прямо покажет пальцем, где главная пробка.', say: '«Где именно теряются эти 3 дня — на подаче, на согласовании или в IT?»' },
+          { t: '«А какие программы чаще всего нужны новичкам — Jira, Figma или Slack?»', ok: false, fb: 'Это мелкая деталь раньше времени. Даже если назовут 5 программ, ты так и не узнаешь, почему их выдают 3 дня.' },
+          { t: '«А что именно больше всего раздражает новичков в первые дни?»', ok: false, fb: 'Слишком общий вопрос — уведёт в эмоции вместо конкретного узкого места.' }
         ]
       },
       {
         ctx: 'Очередь в офисной кофейне утром',
-        prompt: 'Пробка на кассе при выборе и оплате кофе с 9:00 до 10:00. Какие 2 варианта предложишь?',
+        prompt: 'С 9:00 до 10:30 в офисной кофейне очередь на 20 минут, люди опаздывают на встречи. Какой вопрос точнее всего найдёт узкое место?',
         opts: [
-          { t: 'Построить вторую кофейню на этом же этаже.', ok: false, fb: 'Дорого и упирается в физические ограничения офиса.' },
-          { t: 'Вариант А: укороченное «быстрое меню» из 5 хитов + оплата пропуском в одно касание. Вариант Б: предзаказ через бота/веб к нужному времени. Взять предзаказ или начать с быстрого меню.', ok: true, fb: 'Супер! Обе идеи реалистичные, и сразу видно, чем они отличаются.', say: '«Либо быстрое меню у кассы (быстро запустить), либо предзаказ в боте (убирает очередь совсем)».' },
-          { t: 'Запретить пить кофе до 10:30.', ok: false, fb: 'Это не решает проблему людей.' }
+          { t: '«А какой кофе сотрудники заказывают чаще всего — капучино или раф?»', ok: false, fb: 'Интересно, но не отвечает на главный вопрос — почему скапливается очередь на 20 минут.' },
+          { t: '«А на каком шаге тормозит сильнее всего — люди долго выбирают и платят на кассе, или просто одна кофемашина физически не успевает варить?»', ok: true, fb: 'Супер! От этого ответа зависит всё решение: если тормозит касса — поможет предзаказ; если кофемашина — предзаказ не спасёт без слотов.', say: '«Пробка на кассе (выбор и оплата) или сама кофемашина не успевает?»' },
+          { t: '«А во сколько обычно у сотрудников начинаются утренние встречи?»', ok: false, fb: 'Мы уже знаем из вводной, что пик с 9:00 до 10:30 — этот вопрос не приблизит к причине очереди.' }
         ]
       },
       {
-        ctx: 'Вадим урезал сроки до 2 недель',
-        prompt: 'Вадим: «Идея с автовыдачей классная, но у нас на первую версию есть только 2 недели!». Как отреагируешь?',
+        ctx: 'Обращения в IT-поддержку по сломанной технике',
+        prompt: 'Сотрудники пишут про сломанные ноутбуки в общий чат, поддержка завалена и пропускает срочные поломки. Какой вопрос точнее вскроет проблему?',
         opts: [
-          { t: '«Тогда за 2 недели ничего нормального сделать нельзя, отменяем».', ok: false, fb: 'Не сдавайся — просто сожми первый шаг.' },
-          { t: '«Ок, фиксирую 2 недели! Тогда берём самый простой старт — 5 готовых пакетов для самых массовых ролей, а всё остальное переносим на второй шаг».', ok: true, fb: 'Зрелая спокойная реакция — ровно то, что ждёт Вадим!', say: '«Фиксирую 2 недели — закроем главное самым простым стартом, остальное во второй этап».' },
-          { t: '«Ой, давайте начнём задачу заново…»', ok: false, fb: 'Начинать заново не нужно — просто упрости первый шаг.' }
+          { t: '«А почему именно теряются срочные поломки — они просто тонут среди мелких вопросов в чате, или в поддержке не хватает мастеров, чтобы их чинить?»', ok: true, fb: 'Блестяще! Ты сразу разделяешь две разные причины: хаос в приёме заявок vs нехватка рук.', say: '«Срочные поломки тонут в потоке чата или просто не хватает мастеров?»' },
+          { t: '«А сколько ноутбуков в компании старше трёх лет?»', ok: false, fb: 'Это уводит в сторону от проблемы приёма и разбора обращений.' },
+          { t: '«А сотрудникам удобно писать в чат или они хотят отдельную форму?»', ok: false, fb: 'Это уже скрытый прыжок в обсуждение решения до того, как мы нашли причину.' }
         ]
       }
     ],
     own: {
-      sit: 'Сотрудники пишут о поломке ноутбуков в общий чат, IT-поддержка пропускает срочные случаи.',
-      task: 'Напиши своими словами 2 простых варианта решения (А — совсем быстро, Б — поудобнее) и какой выберешь для старта.',
-      hint: 'Скелет: «Вариант А (быстро): … Вариант Б (удобнее): … Я бы начал с … потому что …»',
+      sit: 'Суть понятна: сотрудники заказывают гостевые пропуска заранее, но когда гость приходит на проходную, его не пускают по 15 минут, и на входе скапливается очередь.',
+      task: 'Напиши 1 короткий вопрос своими словами, чтобы найти, НА КАКОМ ИМЕННО ШАГЕ ломается пропуск.',
+      hint: 'Скелет: «А на каком шаге чаще всего происходит сбой — сотрудник … , охрана … или …?»',
       checks: [
-        'Есть 2 реально разных варианта (простой и более продвинутый)',
-        'Назвал, с какого лучше начать и почему',
-        'Без сложных слов, 2–3 живых предложения'
+        'Спросил про конкретное место поломки (а не просто «что неудобно?»)',
+        'Предложил 2–3 простые версии, где может быть сбой',
+        'Не прыгнул сразу в решение («давайте сделаем QR-код!»)'
       ],
-      sample: '«Вариант А (быстро): короткая форма заявки, где человек сам выбирает „не могу работать“ или „терпит“, и срочные сразу падают в начало списка. Вариант Б: отдельный кабинет со статусами и автоподбором свободного мастера. Начал бы с А — запустим за неделю и сразу перестанем терять срочные поломки».'
+      sample: '«А на каком именно шаге чаще всего сбой — сотрудники забывают подать заявку заранее, ошибаются в фамилии гостя, или охрана просто долго ищет заявку в своём списке?»'
     }
   },
 
   {
-    id: 'l5',
-    block: 'Этап 2 · Придумать схему (15–20 минут)',
-    tag: 'Шаг 2.2', tagCls: 'p', time: '3 мин',
-    title: 'Разложить шаги стикерами (без UI)',
-    shortDesc: 'Как накидать понятную цепочку блоков от старта до результата.',
+    id: 's3',
+    tag: 'Урок 1.3', time: '3 мин',
+    title: 'Увидеть, как люди делают это сейчас',
+    shortDesc: 'Один вопрос, который даёт готовую картинку процесса — не нужно ничего выдумывать с нуля.',
     theory: {
-      headline: '5 простых стикеров вместо рисования экранов',
-      lead: 'На вайтборде в Ozon НЕ надо рисовать поля и кнопки. Вся схема — это цепочка из 4–6 стикеров слева направо: кто что нажал → какой статус стал → что произошло дальше.',
-      formula: '<b>Скелет цепочки:</b> Старт (заявка) → Проверка/Согласование → Выполнение → Понятный статус → Готово',
+      headline: 'Текущий путь людей — твоя лучшая шпаргалка',
+      lead: 'Почему в голове бывает пустота? Потому что ты пытаешься придумать новый сервис в воздухе. Если спросить «как человек проходит это прямо сейчас, шаг за шагом?», тебе сами расскажут готовую цепочку — останется только починить в ней сломанное звено!',
+      formula: '<b>Рабочий вопрос:</b> «Расскажите коротко, <b>как это происходит прямо сейчас по шагам</b> — с чего всё начинается и чем заканчивается?»',
       points: [
-        'Подписывай на каждом шаге: КТО делает и ЧТО видит в статусе («На согласовании у Ивана», «В работе у IT», «Готово»).',
-        'Настя особенно любит, когда статусы прозрачные — человек не бегает в чат с вопросом «ну что там с моей заявкой?».',
-        'Если в задаче есть массовые таблицы/данные — покажи шаг проверки («480 ок / 20 с ошибкой»).'
+        'Не проси длинную лекцию — тебе хватит 3–4 простых шага («прислал письмо → скопировал в Excel → написал в чат»).',
+        'В реальных рабочих сервисах люди уже придумали свои «костыли» (таблички, напоминания, чаты) — именно они показывают, чего им больше всего не хватает.',
+        'Остерегайся ловушки: не спрашивай «какой сервис вам нравится у других компаний?» — спрашивай про их живую работу сегодня.'
       ]
     },
     example: {
-      sit: 'Выбрали идею: руководитель в один клик заказывает готовый пакет доступов новичку.',
-      badQ: 'Начать рисовать форму с логотипом, выпадающими списками, чекбоксами и футером.',
-      badWhy: 'Потеряешь 20 минут на пиксели и не покажешь, как заявка проходит через согласующих и IT.',
-      goodQ: '«Накидаю путь стикерами без рисования экранов: 1) Руководитель выбирает пакет роли → 2) Система сама делит пакет на „выдать сразу“ и „нужно одобрение“ → 3) IT получает готовую задачу → 4) В карточке виден статус каждого доступа (выдан / ждёт Ивана) → 5) Новичку приходит одно письмо с готовыми входами».',
-      goodWhy: 'За 1 минуту вся команда видит ясную логику от начала до конца.',
-      sticky: '📌 Пакет → Разделение прав → Выдача → Статус по пунктам → Готово', stickyCls: 'p'
+      sit: 'Настя сказала, что главная пробка в командировках — бухгалтерия по 3 раза возвращает отчёты из-за ошибок в чеках.',
+      decode: 'Чтобы понять, как это починить, нужно увидеть глазами, что сейчас делает сотрудник, когда возвращается из поездки.',
+      badQ: '«А какой сервис командировок в других компаниях вы считаете эталоном?»',
+      badWhy: 'Чужой эталон не покажет, на чём спотыкаются именно ваши сотрудники и ваша бухгалтерия.',
+      goodQ: '«А как сотрудник сдаёт чеки прямо сейчас — по шагам? Он фоткает их на телефон, заполняет шаблон Excel и шлёт на общую почту, а бухгалтер отвечает письмом?»',
+      goodWhy: 'Ты сразу видишь реальную цепочку руками — и сразу понятно, где возникают ошибки.',
+      sticky: '📌 Сейчас: фото в письмо + Excel → проверка → возврат письмом', stickyCls: 'y'
     },
     quiz: [
       {
-        ctx: 'Сдача чеков по командировке',
-        prompt: 'Как лучше показать решение на доске в FigJam?',
+        ctx: 'Выдача доступов новичку',
+        prompt: 'Настя сказала, что главная пробка — руководители подают заявки на доступы в последний день и часто забывают половину систем. Какой вопрос лучше всего раскроет текущий процесс?',
         opts: [
-          { t: 'Нарисовать аккуратный мобильный экран с иконками, отступами и календарём.', ok: false, fb: 'Рисовать UI не нужно — ты потратишь время зря.' },
-          { t: 'Собрать 5 стикеров: Сотрудник грузит чеки → Автопроверка читаемости → Бухгалтер видит только спорные чеки → Статус «Принято / Нужна правка» → Выплата.', ok: true, fb: 'Супер! Чистая, живая цепочка для всех участников.', say: '«5 шагов: загрузка → автопроверка → разбор спорных → понятный статус → выплата».' },
-          { t: 'Написать один стикер: «Сделать удобную кнопку „Отправить чек“».', ok: false, fb: 'Не видно, что происходит после нажатия кнопки.' }
+          { t: '«А как сейчас руководитель вообще узнаёт, какие системы нужны новичку, и куда именно он отправляет эту заявку?»', ok: true, fb: 'Идеально! Ты сразу увидишь, откуда берутся ошибки (например, копирует старое письмо прошлого сотрудника!).', say: '«Как руководитель сейчас узнаёт список систем и куда отправляет заявку?»' },
+          { t: '«А если мы сделаем напоминание руководителю за 3 дня — это поможет?»', ok: false, fb: 'Ты уже начал предлагать решение («напоминание»), ещё не узнав, как сам процесс работает сегодня.' },
+          { t: '«А в каком мессенджере общаются руководители в компании?»', ok: false, fb: 'Слишком узкая деталь — она не покажет всю цепочку от начала до конца.' }
         ]
       },
       {
-        ctx: 'Загрузка таблицы с актами (500 строк)',
-        prompt: 'Сервер умеет принимать правильные строки отдельно от битых. Какая цепочка стикеров самая сильная?',
+        ctx: 'Операторы поддержки ищут инструкции',
+        prompt: 'Вадим: «Новые операторы поддержки по 5 минут ищут ответ клиенту в базе знаний, клиент злится и бросает трубку». Что спросишь про текущую работу?',
         opts: [
-          { t: 'Загрузка файла → Проверка в фоне → Сводка «480 готово / 20 с ошибкой» → Принять 480 сразу + скачать только 20 плохих строк с понятной причиной ошибки.', ok: true, fb: 'Золотая логика! Человек не теряет работу из-за 20 строк и сразу видит, что чинить.', say: '«Проверка → сводка 480/20 → хорошие принять сразу, битые скачать с причиной».' },
-          { t: 'Загрузка файла → Красная надпись «Ошибка в файле, исправьте и попробуйте снова».', ok: false, fb: 'Это ровно та боль, которая уже была!' },
-          { t: 'Загрузка файла → Ожидание 15 минут с просьбой не закрывать вкладку.', ok: false, fb: 'Вкладка закроется — человек потеряет всё.' }
+          { t: '«А сколько всего статей сейчас лежит в базе знаний?»', ok: false, fb: 'Цифра «2 000 статей» полезна, но важнее понять, как именно оператор сейчас выкручивается во время звонка.' },
+          { t: '«Как оператор выкручивается прямо сейчас, пока клиент на линии — ищет через поиск, держит свои шпаргалки в заметках или спрашивает в чате у старшего?»', ok: true, fb: 'Отлично! Ответ сразу покажет живые «костыли» операторов — а значит, и точку для сильного решения.', say: '«Как оператор выкручивается прямо сейчас, пока клиент ждёт на линии?»' },
+          { t: '«А сколько секунд клиент готов ждать на линии в среднем?»', ok: false, fb: 'Мы уже знаем, что 5 минут — это слишком долго. Лучше посмотреть на действия самого оператора.' }
+        ]
+      },
+      {
+        ctx: 'Бригадир на складе сверяет смены',
+        prompt: 'Мы поняли суть: бригадир в конце недели вручную сверяет план смен с тем, кто реально вышел. Какой вопрос точнее покажет, как это устроено сейчас?',
+        opts: [
+          { t: '«А откуда бригадир сейчас берёт данные, кто реально вышел — записывает на бумажку утром, смотрит по турникету или спрашивает у сотрудников в чате?»', ok: true, fb: 'В точку! Сразу понимаешь, где источник ручной работы и ошибок.', say: '«Откуда бригадир сейчас берёт факт — из записей, турникета или чата?»' },
+          { t: '«А в какой день недели платят зарплату сотрудникам склада?»', ok: false, fb: 'Уводит в сторону от процесса сверки смен.' },
+          { t: '«А у всех бригадиров есть рабочий смартфон на смене?»', ok: false, fb: 'Это хороший вопрос про ограничения (следующий урок!), но сначала пойми саму цепочку действий сегодня.' }
+        ]
+      }
+    ],
+    own: {
+      sit: 'Пробка на проходной: охрана долго ищет заявки на гостевые пропуска в своём списке, а сотрудники ошибаются в фамилиях.',
+      task: 'Напиши 1 простой вопрос своими словами, чтобы увидеть, как сотрудник и охранник делают это прямо сейчас шаг за шагом.',
+      hint: 'Скелет: «А как это происходит прямо сейчас по шагам — куда сотрудник …, как это попадает к охране и …?»',
+      checks: [
+        'Спросил про реальные действия людей сегодня (сотрудника и/или охраны)',
+        'Не начал предлагать новое решение',
+        'Простой разговорный язык'
+      ],
+      sample: '«А как это работает прямо сейчас по шагам: куда сотрудник отправляет фамилию гостя, как этот список попадает к охраннику на входе и как он его там ищет?»'
+    }
+  },
+
+  {
+    id: 's4',
+    tag: 'Урок 1.4', time: '3 мин',
+    title: 'Узнать масштаб и жёсткие ограничения',
+    shortDesc: 'Два спокойных вопроса, которые Вадим любит больше всего.',
+    theory: {
+      headline: 'Узнай размер проблемы и границы, которые нельзя ломать',
+      lead: 'Решение на 10 человек в месяц и решение на 10 000 человек — это два совершенно разных сервиса. А ещё у любой большой компании есть жёсткие правила (сроки, закон, старая база), которые нельзя просто отменить.',
+      formula: '<b>Два вопроса:</b> 1) <b>«Сколько примерно людей и случаев в месяц?»</b> + 2) <b>«Что нам точно нельзя менять — по срокам, правилам или технике?»</b>',
+      points: [
+        'Вопрос про масштаб сразу показывает цену проблемы (и поможет потом назвать цифры Вадиму!).',
+        'Вопрос про ограничения страхует тебя от нелепых идей (например, отменить проверку, которая обязательна по закону).',
+        'Не спрашивай про 10 ограничений сразу — спроси одним простым предложением: «Есть ли жёсткие рамки по срокам, правилам или технике?»'
+      ]
+    },
+    example: {
+      sit: 'В командировках мы уже узнали суть, пробку (ошибки в чеках) и текущий процесс (фото + Excel по почте).',
+      decode: 'Осталось понять: это 20 командировок в месяц или 3 000? И какие правила бухгалтерии нельзя обойти?',
+      badQ: '«А какой у нас бюджет на этот проект в рублях?»',
+      badWhy: 'Дизайнеру на вайтборде редко называют бюджет в рублях — гораздо полезнее спросить про сроки, масштаб и правила.',
+      goodQ: '«Подскажите ещё две вещи: сколько примерно командировок в месяц? И есть ли жёсткие ограничения — по срокам запуска или правилам бухгалтерии, которые мы точно не можем убрать?»',
+      goodWhy: 'Спокойно, зрело, без единого умного термина — Вадим мысленно ставит тебе большой плюс.',
+      sticky: '📌 Масштаб: 1 500/мес · Ограничения: чеки по закону, срок 1 мес', stickyCls: 'y'
+    },
+    quiz: [
+      {
+        ctx: 'Выдача доступов новичку',
+        prompt: 'Мы уже поняли суть, пробку и текущий процесс подачи заявок. Что самое важное уточнить про масштаб и ограничения?',
+        opts: [
+          { t: '«Сколько примерно новичков выходит в месяц, и есть ли закрытые системы, куда по правилам безопасности доступ нельзя выдавать автоматически без одобрения?»', ok: true, fb: 'Супер! Масштаб + ключевое ограничение, которое сразу повлияет на логику твоего решения.', say: '«Сколько новичков в месяц и какие системы нельзя выдавать без одобрения?»' },
+          { t: '«А на каком языке программирования написана текущая система доступов?»', ok: false, fb: 'Язык программирования не влияет на твою схему на доске — важнее, что система умеет, а чего не умеет.' },
+          { t: '«А сколько стоит один час работы IT-специалиста?»', ok: false, fb: 'На вайтборде тебе не дадут зарплаты сотрудников — лучше спрашивать про число заявок и часов.' }
+        ]
+      },
+      {
+        ctx: 'Массовая загрузка таблиц с документами',
+        prompt: 'Партнёры грузят таблицы на 500 строк, и из-за одной ошибки падает весь файл. Какой вопрос про ограничения самый ценный?',
+        opts: [
+          { t: '«Какое максимальное расширение экрана у мониторов партнёров?»', ok: false, fb: 'Это про вёрстку, а нам сейчас важны правила и возможности самой системы.' },
+          { t: '«Сколько таких файлов грузят в конце месяца, и есть ли техническое ограничение — умеет ли сервер принимать правильные строки отдельно от битых?»', ok: true, fb: 'Точно в цель! Если сервер не умеет принимать частично — твоё решение будет одним, если умеет — совсем другим.', say: '«Сколько файлов в пик и умеет ли сервер принять хорошие строки отдельно от битых?»' },
+          { t: '«А партнёры работают на Windows или на Mac?»', ok: false, fb: 'Для логики обработки таблиц это сейчас не ключевое ограничение.' }
+        ]
+      },
+      {
+        ctx: 'Сверка смен на складе',
+        prompt: 'Бригадир вручную сверяет план и факт выхода на смену. Какой вопрос про ограничения реально повлияет на твоё решение?',
+        opts: [
+          { t: '«Сколько складов и людей в смене? И есть ли ограничения на самом складе — например, слабый интернет или запрет пользоваться личными телефонами?»', ok: true, fb: 'Гениально! Если на складе нет интернета или нельзя личный телефон — ты не предложишь мобильное приложение, которое там не заработает.', say: '«Сколько людей в смене и есть ли ограничения на месте — интернет, телефоны?»' },
+          { t: '«А сколько квадратных метров площадь склада?»', ok: false, fb: 'Площадь здания мало влияет на сервис учёта смен.' },
+          { t: '«А какого цвета форма у бригадиров?»', ok: false, fb: 'Не относится к задаче.' }
+        ]
+      }
+    ],
+    own: {
+      sit: 'Проходная офиса: сотрудники заказывают гостевые пропуска, охрана долго ищет их в общем списке.',
+      task: 'Напиши 1–2 простых вопроса своими словами про масштаб и жёсткие ограничения (например, правила охраны / паспорт / сроки).',
+      hint: 'Скелет: «Сколько примерно гостей приходит в день? И есть ли жёсткие ограничения — например, правила охраны или …?»',
+      checks: [
+        'Спросил про масштаб (сколько гостей в день/неделю)',
+        'Спросил про жёсткое ограничение (правила безопасности, проверка паспорта, сроки, техника у охраны)',
+        'Коротко и по делу'
+      ],
+      sample: '«Сколько примерно гостей проходит в день? И есть ли жёсткие правила охраны — например, паспорт всё равно обязаны проверять глазами, и можем ли мы менять программу на компьютере у охранника?»'
+    }
+  },
+
+  {
+    id: 's5',
+    tag: 'Урок 1.5', time: '3 мин',
+    title: 'Назвать всех участников процесса',
+    shortDesc: 'Во внутренних сервисах всегда 2–4 стороны. Учимся никого не терять.',
+    theory: {
+      headline: 'Проверь 4 роли — и ты никогда никого не забудешь',
+      lead: 'Частая ошибка дизайнеров из обычных сайтов — думать только про одного пользователя (например, сотрудника). В рабочих сервисах Ozon всегда есть цепочка людей, и Настя обязательно посмотрит, всех ли ты увидел.',
+      formula: '<b>4 роли-подсказки:</b> 1) <b>Кто начинает</b> · 2) <b>Кто одобряет</b> · 3) <b>Кто делает руками</b> · 4) <b>Кто проверяет / чинит</b>',
+      points: [
+        'В каждой задаче из этих четырёх обычно участвуют 2–4 роли (не обязательно все 4!).',
+        'Просто назови их вслух по порядку и спроси: «Я никого не забыл?»',
+        'И сразу отметь, у кого сейчас болит сильнее всего (например: страдают и сотрудник, и бухгалтер, но пробка — на проверке у бухгалтера).'
+      ]
+    },
+    example: {
+      sit: 'Задача про командировки и возврат денег за чеки.',
+      decode: 'Кто тут участвует? Сотрудник (ездит и грузит чеки), руководитель (подписывает поездку), бухгалтер (проверяет чеки и возвращает деньги).',
+      badQ: '«Наш пользователь — сотрудник, который ездит в командировки. Будем делать удобно ему!»',
+      badWhy: 'Если сделать удобно только сотруднику, но оставить хаос у бухгалтера — деньги всё равно будут возвращаться по 3 недели.',
+      goodQ: '«По участникам я вижу троих: сотрудник (сдаёт чеки), руководитель (одобряет поездку) и бухгалтер (проверяет и платит). Никого не забыл? И кажется, сейчас сильнее всего завален именно бухгалтер — верно?»',
+      goodWhy: 'Сразу вся картина людей + честная сверка с Настей + фокус на главную боль.',
+      sticky: '📌 Люди: сотрудник / рук-ль / бухгалтер (главная нагрузка)', stickyCls: ''
+    },
+    quiz: [
+      {
+        ctx: 'Выдача доступов новичку',
+        prompt: 'Кто реально участвует в процессе выдачи доступов новому сотруднику?',
+        opts: [
+          { t: 'Новичок и его руководитель — потому что доступы нужны им двоим.', ok: false, fb: 'А кто проверяет опасные доступы и кто руками их включает? Ты забыл две ключевые стороны!' },
+          { t: 'Руководитель (подаёт заявку), сам новичок (получает входы), IT-специалист (выдаёт) и специалист по безопасности (одобряет закрытые системы).', ok: true, fb: 'Точно! Все 4 роли по нашей формуле: начинает → одобряет → делает руками → получает результат.', say: '«Вижу 4 роли: руководитель, новичок, IT и безопасность — никого не забыл?»' },
+          { t: 'Новичок, руководитель и генеральный директор.', ok: false, fb: 'Директор не участвует в выдаче доступов, а вот IT и безопасность — участвуют напрямую.' }
         ]
       },
       {
         ctx: 'Заявка на поломку ноутбука',
-        prompt: 'Чего часто не хватает в цепочке «Создал заявку → IT починил → Закрыто»?',
+        prompt: 'Сотрудник сломал ноутбук и просит срочно починить или выдать подменный. Какой список участников самый точный?',
         opts: [
-          { t: 'Оценки дизайна формы по 5-балльной шкале.', ok: false, fb: 'Не это главное.' },
-          { t: 'Понятных статусов и времени ответа («Принято, срочно · мастер свяжется за 30 мин»), чтобы человек не дёргал поддержку в чате.', ok: true, fb: 'В точку! Прозрачный статус снимает половину лишних обращений.', say: '«Добавим честный статус и ориентир по времени — чтобы люди не переспрашивали в чате».' },
-          { t: 'Функции смены аватарки сотрудника.', ok: false, fb: 'Лишнее.' }
+          { t: 'Сотрудник (подаёт заявку), диспетчер/поддержка (распределяет срочные) и IT-мастер (чинит или выдаёт подменный).', ok: true, fb: 'Отлично! Не забыл ни того, кто просит, ни того, кто разгребает поток и чинит руками.', say: '«По людям: сотрудник, поддержка на разборе и IT-мастер — верно?»' },
+          { t: 'Только сотрудник и мастер.', ok: false, fb: 'Близко! Но в большой компании между ними часто есть первая линия поддержки, которая разбирает поток и решает, что срочно.' },
+          { t: 'Сотрудник, бухгалтер и поставщик ноутбуков.', ok: false, fb: 'Поставщик и бухгалтер не участвуют в срочной замене сломанного ноутбука.' }
+        ]
+      },
+      {
+        ctx: 'Оформление отпуска сотрудника',
+        prompt: 'Сотрудник хочет уйти в отпуск на 2 недели. Как лучше сформулировать роли на доске?',
+        opts: [
+          { t: '«Пользователь один — сотрудник, который выбирает даты в календаре».', ok: false, fb: 'Если забыть руководителя, замену и кадры — отпуск не согласуют и не оплатят.' },
+          { t: '«Тут участвуют четверо: сотрудник (выбирает даты), коллега-замена (подтверждает, что подхватит задачи), руководитель (одобряет) и HR/бухгалтерия (оформляют и платят отпускные). Никого не забыл?»', ok: true, fb: 'Блестяще! Живой рабочий взгляд на весь процесс целиком.', say: '«Вижу четверых: сотрудник, замена, руководитель и HR — никого не забыл?»' },
+          { t: '«Сотрудник и вся его команда из 15 человек».', ok: false, fb: 'Вся команда обычно только видит календарь, а активные действия делают именно замена, руководитель и HR.' }
         ]
       }
     ],
     own: {
-      sit: 'Сотрудник оформляет отпуск: нужно согласование руководителя, назначение замены и оформление в HR.',
-      task: 'Распиши короткую цепочку из 4–5 шагов через стрелки (→) своими словами.',
-      hint: 'Скелет: 1) Сотрудник выбирает даты и замену → 2) … → 3) … → 4) Статус «…»',
+      sit: 'Задача про гостевые пропуска на проходной офиса (сотрудник зовёт гостя на встречу, его нужно пропустить через охрану).',
+      task: 'Перечисли 3–4 участников своими словами и спроси в конце, никого ли ты не забыл.',
+      hint: 'Подумай по схеме: кто заказывает → кто приходит → кто проверяет на входе → (есть ли тот, кто одобряет или решает спорные случаи?).',
       checks: [
-        '4–5 понятных шагов от старта до финала',
-        'Видно, кто участвует на каждом шаге (сотрудник / руководитель / HR)',
-        'Есть понятный статус, чтобы человек знал, на каком этапе его отпуск'
+        'Назвал сотрудника (кто заказывает) и гостя (кто приходит)',
+        'Не забыл охранника / ресепшн (кто проверяет на входе)',
+        'Задал короткий вопрос на сверку («Никого не забыл?»)'
       ],
-      sample: '1) Сотрудник выбирает даты и коллегу-замену → 2) Замена подтверждает в 1 клик → 3) Руководитель видит пересечения с командой и одобряет → 4) Заявка сама уходит в HR → 5) Все видят статус «Одобрено и оформлено».'
+      sample: '«По участникам вижу троих: сотрудник (оформляет пропуск), сам гость (приходит с паспортом) и охранник на проходной (ищет заявку и пропускает). Ещё может быть администратор офиса, если что-то пошло не так — никого не забыл?»'
     }
   },
 
   {
-    id: 'l6',
-    block: 'Этап 3 · Проверить и закрыть (10–15 минут)',
-    tag: 'Шаг 3.1', tagCls: 'a', time: '3 мин',
-    title: 'Ловить дыры: «А что если сломалось?»',
-    shortDesc: '4 типовые поломки в рабочих сервисах, которые сразу выделяют сеньора.',
+    id: 's6',
+    tag: 'Урок 1.6 · Финал Этапа 1', time: '4 мин',
+    title: 'Отрезать лишнее и ОФОРМИТЬ ЗАДАЧУ на доске',
+    shortDesc: 'Как красиво сложить всё, что узнал, в 5 понятных стикеров и получить «Да, идём дальше!»',
     theory: {
-      headline: 'Сам найди слабые места, пока их не спросила Настя',
-      lead: 'Когда цепочка готова, остановись и скажи: «А теперь давайте проверим, где тут может пойти не так». В любых рабочих сервисах ломаются одни и те же 4 вещи:',
-      formula: '<b>Чек-лист 4 поломок:</b> 1) <b>Человек ошибся</b> · 2) <b>Нажал дважды / закрыл вкладку</b> · 3) <b>Согласующий в отпуске</b> · 4) <b>Сервер тормозит в пик</b>',
+      headline: 'Вот как выглядит идеально оформленная задача на доске',
+      lead: 'Всё, что ты узнал за первые 10 минут (уроки 1.1–1.5), НЕ должно остаться просто в разговоре! Ты складываешь это в 5 коротких стикеров в колонку «1. ПОНЯТЬ» — и сам себе создаёшь железную опору.',
+      formula: '<b>5 стикеров оформления задачи:</b><br>1. <b>Суть</b> (что за процесс)<br>2. <b>Главная пробка</b> (где теряется время/деньги)<br>3. <b>Люди</b> (2–4 роли)<br>4. <b>Ограничения</b> (масштаб, сроки, правила)<br>5. <b>Рамки на сегодня</b> (берём X · на потом Y)',
       points: [
-        'Тебе НЕ нужно проверять 20 мелочей — достаточно назвать 2–3 самых опасных сбоя из этой четвёрки.',
-        'На каждый сбой сразу дай простое решение на 1 строчку (например: если начальник в отпуске → заявка идёт его заместителю).',
-        'Этот шаг сразу показывает уровень Senior!'
+        'Последний, 5-й стикер («Рамки») — самый важный! Всегда отрезай лишнее: «Задач много, давай сегодня решим [главную пробку], а [остальное] отложим на потом».',
+        'Когда 5 стикеров готовы — просто прочитай их вслух за 20 секунд и спроси: «Я всё верно зафиксировал? Если да, давайте перейдём к идеям решения».',
+        'С этого момента паника исчезает: перед глазами ясное ТЗ, которое ты сам собрал!'
       ]
     },
     example: {
-      sit: 'Цепочка выдачи доступов новичку готова: заявка идёт руководителю на одобрение, а потом в IT.',
-      badQ: '«Ну вот, всё просто и красиво, тут вроде больше нечего добавить!»',
-      badWhy: 'Настя тут же спросит: «А если руководитель в отпуске? А если новичок передумал выходить?»',
-      goodQ: '«Давайте проверим слабые места. Первое: что если руководитель в отпуске? Значит, через 24 часа заявка должна сама уходить его заместителю. Второе: что если выход новичка отменили? Тогда система должна автоматом отозвать выданные доступы».',
-      goodWhy: 'Спокойно поймал две реальные рабочие проблемы и сразу предложил простые решения.',
-      sticky: '📌 Сбой 1: рук-ль в отпуске → заму · Сбой 2: отмена выхода → отзыв', stickyCls: 'r'
+      sit: 'Прошло 10 минут разговора с Вадимом и Настей про командировки. Пора подвести итог 1-го этапа и оформить задачу на доске.',
+      decode: 'У тебя уже есть все 5 кусочков — осталось красиво проговорить их вслух и отрезать всё лишнее (билеты, отели, отчёты директора).',
+      badQ: '«Вроде всё понятно! Ну я тогда сразу начну рисовать схему заказа билетов, гостиниц и сдачи чеков».',
+      badWhy: '1) Не зафиксировал итог вслух — Вадим и Настя не видят, правильно ли ты их понял. 2) Потащил с собой лишние билеты и отели вместо главной пробки.',
+      goodQ: '«Давайте коротко сверюсь по доске, чтобы мы точно были на одной волне. Суть: возврат денег сотруднику за чеки из командировки. Главная пробка: 3 недели задержки из-за ошибок и возвратов в бухгалтерии (1 500 поездок в месяц). Люди: сотрудник, руководитель и бухгалтер. Ограничение: чеки обязательны по закону, срок на старт — месяц. Предлагаю сегодня сфокусироваться ТОЛЬКО на сдаче и проверке чеков, а билеты и отели припарковать „на потом“. Всё верно? Можем идти к вариантам решения?»',
+      goodWhy: 'Это звук настоящего Senior Product Designer! Спокойно, чётко, структурно — и ты сам теперь чётко видишь, что именно проектировать.',
+      sticky: '📌 5 стикеров в колонке «1. ПОНЯТЬ» → «Верно? Идём к решению?»', stickyCls: 'g'
     },
     quiz: [
       {
-        ctx: 'Конец месяца, все грузят файлы разом',
-        prompt: 'Настя: «29-го числа внешний реестр отвечает по 15 минут. Люди нервничают и жмут „Отправить“ по 3 раза. Как спасём?»',
+        ctx: 'Выдача доступов новичку — оформляем рамки',
+        prompt: 'Настя упомянула, что доступы нужны и новичкам, и при переводе в другой отдел, и при увольнении. Что записать в 5-й стикер «Рамки на сегодня»?',
         opts: [
-          { t: 'Написать крупно «Не закрывайте вкладку 15 минут!»', ok: false, fb: 'Люди всё равно закроют или обновят страницу.' },
-          { t: 'Отправлять в фоне, блокировать повторную отправку того же файла и показывать честный статус «Ждём ответ, можно закрыть вкладку — пришлём уведомление».', ok: true, fb: 'Отлично! Простыми словами закрыл и дубли, и нервы людей.', say: '«Отправка в фоне, защита от повторного клика и уведомление по готовности».' },
-          { t: 'Просто скрыть кнопку на час после нажатия.', ok: false, fb: 'Без понятного статуса человек решит, что всё зависло.' }
+          { t: '«Берём сегодня выход новичка и переводы, а увольнения оставим на потом — так охватим почти всё».', ok: false, fb: 'Два больших сценария за 40 минут всё равно слишком много — лучше глубоко и чисто разобрать ОДИН самый массовый.' },
+          { t: '«Берём сегодня только выход новичка (там главная боль — 3 дня простоя), а переводы и увольнение паркуем „на потом“. Ок?»', ok: true, fb: 'Идеально! Один чёткий фокус на сегодня + ты показал, что про остальные случаи помнишь.', say: '«Сегодня решаем только выход новичка, переводы и увольнение паркую „на потом“ — ок?»' },
+          { t: '«Просто решим задачу про доступы в целом, без разделения на случаи».', ok: false, fb: '«В целом» на вайтборде не работает — логика выдачи новичку и отзыва при увольнении совсем разная.' }
         ]
       },
       {
-        ctx: 'Согласование срочной командировки',
-        prompt: 'Руководитель уехал в отпуск, а билеты нужно купить сегодня. Что предусмотришь?',
+        ctx: 'Проверка оформленной карточки задачи',
+        prompt: 'Посмотри на оформление задачи на доске: «Суть: заявки на ремонт ноутбуков. Люди: сотрудник и мастер. Ограничение: срок 2 недели». Чего критически не хватает перед переходом к решению?',
         opts: [
-          { t: 'Пусть сотрудник ждёт, пока руководитель вернётся через 2 недели.', ok: false, fb: 'Командировка сорвётся.' },
-          { t: 'Показывать прямо в форме, что руководитель в отпуске, и автоматом отправлять заявку его заместителю.', ok: true, fb: 'Просто и жизненно! Именно такие мелочи спасают рабочие процессы.', say: '«Если согласующий в отпуске — заявка сразу уходит заместителю».' },
-          { t: 'Разрешить сотруднику самому себе одобрить командировку.', ok: false, fb: 'Нарушит финансовые правила компании.' }
+          { t: 'Не хватает названия цвета интерфейса и шрифта.', ok: false, fb: 'Визуал на вайтборде Ozon вообще не нужен.' },
+          { t: 'Не хватает 2 вещей: Главной пробки (что именно сейчас болит — теряются срочные поломки в чате!) и Рамок (чиним только срочные ноутбуки, а мышки и мониторы — на потом).', ok: true, fb: 'Глаз-алмаз! Без «главной пробки» и «рамок» ты не будешь знать, какую именно проблему твоё решение должно починить.', say: '«Зафиксирую главную пробку и рамки, чтобы дальше мы решали ровно её».' },
+          { t: 'Не хватает подробной истории компании за последние 3 года.', ok: false, fb: 'Лишняя информация, только мешает.' }
         ]
       },
       {
-        ctx: 'Офисная кофейня — наплыв заказов в 9:15',
-        prompt: 'Через предзаказ прилетело сразу 25 заказов за 3 минуты, бариста физически не успевает. Что делаем?',
+        ctx: 'Переход от «Понять» к «Придумать»',
+        prompt: 'Ты заполнил все 5 стикеров в колонке «1. ПОНЯТЬ». Какая фраза лучше всего закрывает 1-й этап?',
         opts: [
-          { t: 'Ничего, пусть все стоят у стойки и злятся.', ok: false, fb: 'Вернётся та же очередь и негатив.' },
-          { t: 'Показываем честное время ожидания до оплаты («Сейчас очередь ~12 мин») или даём выбрать ближайший свободный слот, а при перегрузе временно ставим предзаказ на паузу.', ok: true, fb: 'В точку! Честные ожидания снимают 90% конфликтов.', say: '«Честно показываем время готовности до оплаты и ограничиваем поток слотами».' },
-          { t: 'Отменяем заказы молча без предупреждения.', ok: false, fb: 'Сотрудник придёт за кофе и останется вообще без ничего.' }
+          { t: 'Молча перевести взгляд на вторую колонку и начать лепить стикеры с идеями.', ok: false, fb: 'Упускаешь шанс свериться! Вдруг Вадим или Настя хотели бы поправить 1 деталь — лучше узнать это сейчас, чем через 20 минут.' },
+          { t: '«Давайте за 20 секунд сверюсь: [пересказываешь 5 стикеров]. Всё верно зафиксировал? Если да — переходим к вариантам решения!»', ok: true, fb: 'Идеальный переход! Ты и структуру держишь, и вовлекаешь собеседников как партнёров.', say: '«Сверюсь по 5 стикерам — всё верно зафиксировал? Тогда перехожу к решениям!»' },
+          { t: '«Я правильно ответил на первый этап? Поставьте оценку, пожалуйста».', ok: false, fb: 'Не ставь себя в позицию школьника — вы на равных обсуждаете рабочую задачу!' }
         ]
       }
     ],
     own: {
-      sit: 'Твоя цепочка сдачи чеков по командировке: сотрудник грузит фото чека → система проверяет → бухгалтер подтверждает → выплата.',
-      task: 'Назови 2 вещи, которые тут могут пойти не так, и как просто их закрыть.',
-      hint: 'Подсказка из четвёрки: размытое фото / потерял бумажный чек / нажал отправить дважды / бухгалтер нашёл ошибку в одном чеке из пяти.',
+      sit: 'Ты расспросил Вадима про проходную офиса и узнал: 200 гостей в день; сотрудники шлют фамилии в чат, ошибаются, охранник долго ищет; паспорт по правилам всё равно проверяют глазами; ещё есть пропуска для курьеров и подрядчиков.',
+      task: 'Оформи задачу в 5 коротких строчек (Суть / Пробка / Люди / Ограничения / Рамки) своими словами.',
+      hint: 'Скелет:\n1. Суть: …\n2. Пробка: …\n3. Люди: …\n4. Ограничения: …\n5. Рамки: сегодня берём …, на потом …',
       checks: [
-        'Назвал минимум 2 реальные поломки',
-        'К каждой сразу предложил простое решение (1 строчка)',
-        'Простым человеческим языком'
+        'Есть короткая суть и главная пробка (ошибки в фамилиях + долгий поиск у охраны)',
+        'Названы люди (сотрудник, гость, охранник) и ограничение (200/день, паспорт глазами)',
+        'Отрезано лишнее (берём обычных гостей, а курьеров и подрядчиков — на потом)'
       ],
-      sample: '«Первое: если фото чека размытое — предупреждаем сразу при загрузке, чтобы не ждать ответа бухгалтерии 3 дня. Второе: если из пяти чеков один с ошибкой — не заворачиваем весь отчёт, а возвращаем на правку только этот один чек».'
-    }
-  },
-
-  {
-    id: 'l7',
-    block: 'Этап 3 · Проверить и закрыть (10–15 минут)',
-    tag: 'Шаг 3.2', tagCls: 'g', time: '3 мин',
-    title: 'Назвать 2–3 простые цифры пользы',
-    shortDesc: 'Как спокойно ответить Вадиму «как поймём, что решение сработало?»',
-    theory: {
-      headline: 'Для внутренних сервисов всегда работают 3 простые цифры',
-      lead: 'Не надо запоминать сложные английские метрики! В рабочих сервисах Ozon Вадим почти всегда смотрит на три обычные, понятные любому человеку вещи:',
-      formula: '<b>Золотая тройка:</b> 1) <b>Время</b> (на сколько быстрее) · 2) <b>Ошибки</b> (сдаётся с 1-й попытки) · 3) <b>Поддержка</b> (меньше обращений в чат)',
-      points: [
-        'Всегда умножай на масштаб: «Сэкономили 15 минут × 1 000 человек в месяц = куча сохранённых рабочих часов».',
-        'Добавь простую фразу про запуск: «Сначала проверим на 1–2 отделах за 2 недели, посмотрим на цифры — и только потом раскатаем на всю компанию».',
-        'Это закрывает вопрос Вадима на 10 из 10.'
-      ]
-    },
-    example: {
-      sit: 'Вадим: «Схема хорошая. А как мы через месяц поймём, что она реально принесла пользу, а не просто стала красивее?»',
-      badQ: '«Ну, людям станет приятнее пользоваться и вырастет лояльность!»',
-      badWhy: 'Слишком расплывчато — Вадим ждёт конкретные измеримые вещи.',
-      goodQ: '«По трём простым цифрам: 1) время от заявки до выдачи доступов упало с 3 дней до 1 дня; 2) доля новичков, которые вышли в первый день сразу со всеми доступами; 3) упало число сообщений в IT-поддержку „где мой доступ?“. Проверим сначала на двух отделах».',
-      goodWhy: 'Просто, конкретно, без единого сложного термина — ровно то, что любит руководитель.',
-      sticky: '📌 Цифры: срок 3 дн→1 дн · готовы в 1-й день ↑ · чат IT ↓', stickyCls: 'g'
-    },
-    quiz: [
-      {
-        ctx: 'Сервис сдачи чеков после командировки',
-        prompt: 'Как просто сформулируешь пользу в цифрах для Вадима?',
-        opts: [
-          { t: '«Количество кликов по главной странице и время, проведённое в сервисе».', ok: false, fb: 'В рабочем сервисе нам нужно, чтобы человек проводил там МЕНЬШЕ времени, а не больше!' },
-          { t: '«1) Срок возврата денег упал с 3 недель до пары дней; 2) больше отчётов бухгалтерия принимает с 1-й попытки без возвратов; 3) меньше писем с вопросом „где мои деньги?“».', ok: true, fb: 'Идеально! Все три цифры прямо попадают в исходную боль.', say: '«Срок возврата ↓, приём с 1-й попытки ↑, вопросов в бухгалтерию ↓».' },
-          { t: '«У сотрудников улучшится настроение».', ok: false, fb: 'Настроение сложно доказать бизнесу — нужны конкретные рабочие цифры.' }
-        ]
-      },
-      {
-        ctx: 'Массовая загрузка файлов с частичным приёмом',
-        prompt: 'Какие 2–3 цифры покажут, что решение сработало?',
-        opts: [
-          { t: '1) Сколько файлов сдаётся до дедлайна с 1–2 попыток; 2) на сколько упали обращения в поддержку 25–30 числа; 3) сколько минут тратится на исправление ошибок.', ok: true, fb: 'Точно в цель! Сразу видно и пользу людям, и экономию для поддержки.', say: '«Сдача в срок ↑, обращения в конце месяца ↓, время на правки ↓».' },
-          { t: 'Сколько новых пользователей зарегистрировалось.', ok: false, fb: 'Внутренние люди и так обязаны сдавать отчёты — важнее скорость и безошибочность.' },
-          { t: 'Сколько раз нажали кнопку «Скачать инструкцию».', ok: false, fb: 'Если много качают инструкцию, это скорее знак, что сервис непонятный.' }
-        ]
-      },
-      {
-        ctx: 'Как безопасно запустить новое решение на 10 000 сотрудников?',
-        prompt: 'Что лучше сказать про запуск в конце вайтборда?',
-        opts: [
-          { t: '«Включаем сразу на все 10 000 человек в понедельник утром и отключаем старый способ!»', ok: false, fb: 'Если вылезет баг — встанет вся компания.' },
-          { t: '«Запустим пробный пилот на 1–2 отделах на пару недель, соберём косяки и посмотрим на цифры, и потом раскатаем на всех».', ok: true, fb: 'Отлично! Спокойный, безопасный подход зрелого дизайнера.', say: '«Сначала проверим на 1–2 отделах, поправим шероховатости и раскатаем на всех».' },
-          { t: '«Отдадим разработчикам, а дальше они сами решат».', ok: false, fb: 'Дизайнер отвечает и за то, как решение дойдёт до людей.' }
-        ]
-      }
-    ],
-    own: {
-      sit: 'Сервис заявок на поломку ноутбуков (где срочные заявки падают наверх и есть честные статусы).',
-      task: 'Назови 2–3 простые цифры пользы своими словами + 1 фразу про пробный запуск.',
-      hint: 'Скелет: «Поймём по 3 вещам: 1) время … 2) сколько … 3) меньше обращений … Сначала проверим на …»',
-      checks: [
-        'Есть цифра про время (как быстро чинят срочные поломки)',
-        'Есть цифра про потери/ошибки или лишние сообщения в чат',
-        'Упомянул пробный запуск на части людей/отделе'
-      ],
-      sample: '«Поймём по трём вещам: 1) как быстро берут в работу срочные поломки (например, за 30 минут вместо полудня); 2) сколько потерянных заявок — должно быть 0; 3) стало меньше сообщений в общий чат „ну что там?“. Сначала проверим на одном офисе пару недель».'
-    }
-  },
-
-  {
-    id: 'l8',
-    block: 'Этап 3 · Проверить и закрыть (10–15 минут)',
-    tag: 'Шаг 3.3', tagCls: 'g', time: '3 мин',
-    title: '3 фразы-спасатели, если завис или не знаешь',
-    shortDesc: 'Что спокойно сказать, если в голове пустота или попалась незнакомая тема.',
-    theory: {
-      headline: 'Зависнуть на 10 секунд — абсолютно нормально',
-      lead: 'Самое страшное на вайтборде — не пауза, а попытка молча паниковать или выдумывать правила из головы. Запомни (или положи перед собой) 3 спокойные фразы-спасатели:',
-      formula: '<b>3 спасателя:</b> 1) <b>Пустота</b> → прочитай 2 стикера вслух · 2) <b>Не знаешь правило</b> → честно скажи и сделай допущение · 3) <b>Мало времени</b> → припаркуй лишнее',
-      points: [
-        'Если в голове звенящая пустота: «Секунду, сверюсь с тем, что мы уже записали…» → вслух читаешь 2 последних стикера → мысль сама возвращается!',
-        'Если спросили тонкий закон или внутреннее правило Ozon: «Честно — эту деталь я не знаю, в работе уточнил бы у юристов/аналитика. Сейчас для схемы давайте примем [X], ок?»',
-        'В конце всегда красиво закрой встречу за 1 минуту: перескажи 3 колонки — что решили, от чего отказались и по каким цифрам проверим.'
-      ]
-    },
-    example: {
-      sit: '25-я минута вайтборда. Ты вдруг потерял нить и не понимаешь, о чём говорить дальше.',
-      badQ: 'Молчать 40 секунд в ужасе или сказать «Ну вроде я всё рассказал…»',
-      badWhy: 'Тишина усиливает панику, а собеседники не понимают, что у тебя в голове.',
-      goodQ: '«Секунду, подведу промежуточный итог по доске: главную боль мы зафиксировали [X], цепочку шагов собрали. Теперь давайте проверим, что тут может сломаться в реальной жизни…»',
-      goodWhy: 'Даёт тебе 15 секунд передышки, переводит тебя на следующий шаг и звучит очень уверенно!',
-      sticky: '📌 Анти-ступор: прочитай 2 стикера вслух → шаг дальше', stickyCls: 'g'
-    },
-    quiz: [
-      {
-        ctx: 'Незнакомое внутреннее правило компании',
-        prompt: 'Настя спрашивает про тонкое налоговое правило при оформлении командировки за границу. Ты его не знаешь. Что скажешь?',
-        opts: [
-          { t: 'Начать уверенно выдумывать правило на ходу.', ok: false, fb: 'Выдумывать в рабочих сервисах опасно — лучше честно сказать.' },
-          { t: '«Честно — тонких правил по заграничным налогам не знаю. В работе сначала забрал бы список правил у бухгалтерии. Сейчас для логики схемы сделаю допущение, что правило проверяется на шаге 2 — ок?»', ok: true, fb: 'Безупречно! Честно, спокойно и процесс не встал.', say: '«Эту деталь в работе заберу у бухгалтерии, а сейчас сделаю допущение, чтобы достроить схему».' },
-          { t: '«Я с этим не работал, дайте другую задачу».', ok: false, fb: 'От тебя не ждут знания всех законов — проверяют твой способ рассуждать.' }
-        ]
-      },
-      {
-        ctx: 'Поймал ступор посередине разговора',
-        prompt: 'Ты дошёл до середины и вдруг забыл, что делать дальше. Какой лучший ход?',
-        opts: [
-          { t: 'Посмотреть на свой листок у экрана, прочитать вслух 2 последних стикера и спросить себя и коллег: «Мы уже поняли задачу и накидали шаги — давайте теперь проверим сбои и цифры».', ok: true, fb: 'Работает безотказно! И никто даже не заметит, что ты на секунду завис.', say: '«Сверюсь с доской: шаги собрали — давайте теперь проверим сбои и цифры».' },
-          { t: 'Начать быстро перерисовывать стикеры в другой цвет, чтобы потянуть время.', ok: false, fb: 'Не поможет вернуть логику.' },
-          { t: 'Сказать «Ой, я совсем запутался, извините…»', ok: false, fb: 'Не извиняйся за нормальную рабочую паузу — просто сверься с доской.' }
-        ]
-      },
-      {
-        ctx: 'Осталось 3 минуты до конца часа',
-        prompt: 'Как лучше всего закончить вайтборд?',
-        opts: [
-          { t: 'Просто замолчать и ждать вопросов.', ok: false, fb: 'Упустишь классную финальную точку.' },
-          { t: 'За 1 минуту коротко подвести итог: какая была главная боль, какой простой первый шаг выбрали, какие сбои закрыли и по каким 2–3 цифрам проверим успех.', ok: true, fb: 'Идеальный финал! Оставляет ощущение сильного, структурного сеньора.', say: '«Короткий итог: решали [боль], начали с [шаг], закрыли [сбои], проверим по [цифры]».' },
-          { t: 'Начать в последнюю минуту придумывать совершенно новую идею.', ok: false, fb: 'Размажет впечатление от всей проделанной работы.' }
-        ]
-      }
-    ],
-    own: {
-      sit: 'Представь, что завтра в 16:25 на звонке с Вадимом и Настей ты на секунду растерялся.',
-      task: 'Напиши свою личную короткую фразу-спасатель (1 предложение), которую тебе легко и естественно сказать вслух.',
-      hint: 'Скелет: «Секунду, сверюсь с тем, что мы уже записали на доске: … Давайте посмотрим, …»',
-      checks: [
-        'Звучит спокойно, без паники и лишних извинений',
-        'Помогает тебе вернуться к стикерам и перейти к следующему шагу',
-        'Это реально твои слова, которые легко произнести вслух'
-      ],
-      sample: '«Секунду, сверюсь с тем, что мы уже записали… Так, суть и шаги у нас есть — давайте теперь посмотрим, что тут может пойти не так».'
+      sample: '1. Суть: заказ пропуска для гостя в офис.\n2. Пробка: ошибки в фамилиях и долгий поиск заявки у охраны (очередь на входе).\n3. Люди: сотрудник, гость, охранник.\n4. Ограничения: ~200 гостей/день, паспорт проверяют глазами.\n5. Рамки: сегодня решаем обычных гостей, курьеров и подрядчиков — «на потом».'
     }
   }
 ];
 
 // ============================================================
-// TAB 2: 2 СКВОЗНЫХ СБОРКИ ДОСКИ (ПОСЛЕ 8 УРОКОВ)
+// TAB 2: ТРЕНАЖЁР ОФОРМЛЕНИЯ КАРТОЧКИ ЗАДАЧИ (5 СТИКЕРОВ)
 // ============================================================
-const BOARDS = [
+const FRAMES = [
   {
-    id: 'b-access',
-    title: 'Выдача доступов новичку (внутренний сервис Ozon)',
-    desc: 'Полный проход от пустой доски до финала: собираешь живую доску из 3 колонок.',
+    id: 'f-access',
+    title: 'Кейс 1: Оформи задачу «Доступы новичку»',
+    desc: 'Проведи мини-интервью с Вадимом и Настей и шаг за шагом собери все 5 стикеров колонки «1. ПОНЯТЬ».',
+    intro: 'Вадим: «У нас новички в первые 3 дня сидят без доступов к рабочим контурам. Руководители злятся, люди простаивают. Давай разбираться».',
     steps: [
       {
-        col: 0, speaker: 'Вадим', role: 'Ставит задачу',
-        q: '«Новички ждут доступы по 3 дня, руководители пишут в почту и чат. Придумай, как это починить». Твой первый ход?',
+        slot: 0, slotName: '1. Суть',
+        say: 'Сначала снимаем туман — уточняем, о каких вообще доступах речь.',
         opts: [
-          { t: 'Спросить: где именно теряются 3 дня (подача, одобрение или выдача IT), как делают сейчас и есть ли закрытые системы с отдельной проверкой.', ok: true, fb: 'Отличный старт — сразу находишь корень и ограничения.', sticky: { col: 0, cls: '', text: 'Пробка: 3 дня ожидания + проверка закрытых прав' } },
-          { t: 'Сразу начать рисовать экран входа с логином и паролем.', ok: false, fb: 'Сначала вопросы, потом решение!' }
+          { t: '«Правильно я понимаю: речь про рабочую почту, чаты и внутренние программы, без которых новичок не может работать с 1-го дня?»', ok: true, reply: 'Настя: «Да, именно так! Почта, мессенджер, трекер задач и программы по его должности».', val: 'Выдача почты, чатов и рабочих программ новичку' },
+          { t: '«А сколько всего программ существует внутри компании?»', ok: false, fb: 'Сначала лучше убедиться, что ты вообще правильно понял слово «контуры» (вдруг это пропуска в здание).' }
         ]
       },
       {
-        col: 0, speaker: 'Настя', role: 'Уточняет объём',
-        q: '«Чаще всего руководитель просто не знает, какие системы нужны новичку, и подаёт заявку в день выхода. Ещё есть переводы и увольнения». Как сузишь задачу?',
+        slot: 1, slotName: '2. Пробка',
+        say: 'Суть понятна. Теперь находим, где именно теряются 3 дня.',
         opts: [
-          { t: 'Возьмём на сегодня только выход новичка (самый массовый случай), переводы и увольнения — на стикер «На потом». Роли: рук-ль, новичок, IT, безопасность.', ok: true, fb: 'Чёткие рамки и все участники на месте!', sticky: { col: 0, cls: 'y', text: 'Сейчас: новичок · Роли: рук-ль/новичок/IT/безопасность' } },
-          { t: 'Попробуем разобрать все три случая сразу за 30 минут.', ok: false, fb: 'Распылишься и не успеешь дойти до проверки сбоев.' }
+          { t: '«А что именно больше всего не нравится новичкам в первые дни?»', ok: false, fb: 'Слишком общий вопрос — уведёт в эмоции вместо конкретного места задержки.' },
+          { t: '«На каком шаге чаще всего тормозит — руководитель забывает подать заявку заранее, долго идёт согласование или IT не успевает выдавать?»', ok: true, reply: 'Вадим: «Главное — руководитель подаёт заявку только в день выхода и путает список программ, поэтому IT по 3 раза всё уточняет».', val: 'Заявка в последний день + ошибки в списке → 3 дня простоя' }
         ]
       },
       {
-        col: 1, speaker: 'Вадим', role: 'Ждёт варианты и схему',
-        q: '«Договорились, берём выход новичка. Какие есть варианты и как пойдёт путь?»',
+        slot: 2, slotName: '3. Люди',
+        say: 'Фиксируем всех участников цепочки, чтобы никого не забыть.',
         opts: [
-          { t: 'Вариант А (старт): готовые пакеты доступов по ролям в 1 клик. Вариант Б (потом): автовыдача из HR за 2 дня до выхода. Путь: выбор пакета → разделение прав → выдача IT → статусы по пунктам.', ok: true, fb: 'И выбор показал, и понятную цепочку собрал без рисования UI!', sticky: { col: 1, cls: 'p', text: 'Пакет роли → разбор прав → выдача → статусы' } },
-          { t: 'Один список из 150 чекбоксов, чтобы руководитель сам отмечал каждый доступ.', ok: false, fb: 'Руководитель снова запутается и будет спрашивать в чате.' }
+          { t: '«Вижу 4 роли: руководитель (подаёт), новичок (получает), IT (выдаёт) и безопасность (проверяет закрытые системы). Никого не забыл?»', ok: true, reply: 'Настя: «Всё точно, все четверо на месте!»', val: 'Руководитель · Новичок · IT · Безопасность' },
+          { t: '«Значит, основные пользователи — руководитель и новичок, делаем для них».', ok: false, fb: 'Забыл IT (кто делает руками) и безопасность (кто одобряет закрытые права).' }
         ]
       },
       {
-        col: 2, speaker: 'Настя', role: 'Проверяет сбои и цифры',
-        q: '«А что если новичок передумал выходить в последний день? И по каким цифрам проверим успех?»',
+        slot: 3, slotName: '4. Ограничения',
+        say: 'Узнаём масштаб и жёсткие правила, которые нельзя ломать.',
         opts: [
-          { t: 'При отмене выхода в кадрах — автоотзыв всех выданных доступов. Цифры: срок 3 дня → 1 день, доля готовых в 1-й день ↑, чаты в IT ↓. Пилот на 2 отделах.', ok: true, fb: 'Идеальный финал — закрыл и сбой, и цифры, и безопасный запуск!', sticky: { col: 2, cls: 'g', text: 'Сбой: автоотзыв · Цифры: 3→1 дн, чат IT ↓ · Пилот' } },
-          { t: 'Просто попросим руководителя написать письмо в IT, если вспомнит.', ok: false, fb: 'Забудет — и у стороннего человека останутся доступы.' }
+          { t: '«Какой бюджет в рублях выделен на разработку этого сервиса?»', ok: false, fb: 'На вайтборде лучше спрашивать про масштаб (сколько людей) и жёсткие правила/сроки.' },
+          { t: '«Сколько примерно новичков в месяц? И есть ли системы, которые по правилам безопасности нельзя выдавать без ручного одобрения?»', ok: true, reply: 'Вадим: «Около 400 новичков в месяц. Закрытые базы с данными клиентов без ручного одобрения выдавать нельзя, срок на первую версию — месяц».', val: '400 новичков/мес · закрытые права только с одобрением · 1 мес' }
+        ]
+      },
+      {
+        slot: 4, slotName: '5. Рамки',
+        say: 'Настя упомянула, что ещё есть переводы между отделами и увольнения. Отрезаем лишнее и закрываем 1-й этап!',
+        opts: [
+          { t: '«Предлагаю сегодня сфокусироваться ТОЛЬКО на выходе новичка, а переводы и увольнения припарковать „на потом“. Сверюсь по 5 стикерам — всё верно? Идём к решениям?»', ok: true, reply: 'Вадим и Настя: «Да, всё чётко и понятно! Поехали придумывать решение».', val: 'Сейчас: выход новичка · На потом: переводы и увольнения' },
+          { t: '«Попробуем в одном решении сразу закрыть и новичков, и переводы, и увольнения».', ok: false, fb: 'За 40 минут распылишься и не успеешь хорошо проработать даже один сценарий.' }
         ]
       }
     ]
   },
   {
-    id: 'b-trips',
-    title: 'Командировки и проверка чеков (операционный сервис)',
-    desc: 'Второй сквозной кейс — закрепить 3 колонки на совсем другой рабочей задаче.',
+    id: 'f-tickets',
+    title: 'Кейс 2: Оформи задачу «Поломки ноутбуков»',
+    desc: 'Ещё одна тренировка сборки 5 стикеров — чтобы порядок вопросов стал полностью автоматическим.',
+    intro: 'Настя: «Сотрудники пишут про сломанные ноутбуки в общий чат, IT-поддержка завалена и пропускает срочные поломки. Разберёмся?»',
     steps: [
       {
-        col: 0, speaker: 'Вадим', role: 'Ставит задачу',
-        q: '«Сотрудники ждут возврата денег за командировки по 3 недели, всё через почту и Excel. Бухгалтерия завалена». С чего начнёшь?',
+        slot: 0, slotName: '1. Суть',
+        say: 'Снимаем туман: проверяем, что именно происходит.',
         opts: [
-          { t: 'Уточню: где теряются 3 недели (согласование или проверка чеков), как сейчас сдают отчёт и какие правила бухгалтерии нельзя менять.', ok: true, fb: 'Спокойно и точно — сразу вытаскиваешь суть.', sticky: { col: 0, cls: '', text: 'Где пробка? Как сейчас? Правила бухгалтерии?' } },
-          { t: 'Предложу выдавать всем наличные без чеков.', ok: false, fb: 'Бухгалтерия по закону обязана собирать чеки.' }
+          { t: '«Проверю, правильно ли понял: если у сотрудника сломался рабочий ноутбук, он пишет в общий чат, чтобы IT его починили или выдали подменный — верно?»', ok: true, reply: 'Настя: «Да, именно так. В этот же чат пишут и про мышки, и про пароли».', val: 'Обращения сотрудников в IT по поломке рабочей техники' },
+          { t: '«А какие модели ноутбуков чаще всего ломаются?»', ok: false, fb: 'Мелкая деталь раньше времени — сначала убедись, что понял сам процесс.' }
         ]
       },
       {
-        col: 0, speaker: 'Настя', role: 'Даёт вводные',
-        q: '«Пробка на проверке чеков: люди шлют размытые фото и ошибаются в полях, бухгалтерия возвращает отчёт по 3 раза. Ещё есть заказ билетов и отелей». Как сузишь?',
+        slot: 1, slotName: '2. Пробка',
+        say: 'Ищем, где именно главная поломка в процессе.',
         opts: [
-          { t: 'Фокус на сдаче и проверке чеков; билеты и отели — «На потом». Участники: сотрудник, руководитель и бухгалтер.', ok: true, fb: 'Отличное сужение прямо в главную боль!', sticky: { col: 0, cls: 'y', text: 'Фокус: чеки · Люди: сотрудник / рук-ль / бухгалтер' } },
-          { t: 'Делаем сразу и поиск авиабилетов, и отели, и чеки.', ok: false, fb: 'Слишком широко — утонешь в билетах.' }
+          { t: '«Почему именно теряются срочные случаи — они тонут в общем потоке мелких сообщений в чате, или просто не хватает мастеров на ремонт?»', ok: true, reply: 'Вадим: «Мастеров хватает! Но срочные поломки („ноутбук не включается, встала работа“) просто тонут среди 100 мелких вопросов про пароли и зарядки».', val: 'Срочные поломки тонут в общем чате среди мелочей' },
+          { t: '«А сотрудникам удобно писать в мессенджер?»', ok: false, fb: 'Не отвечает на главный вопрос — почему поддержка пропускает срочные случаи.' }
         ]
       },
       {
-        col: 1, speaker: 'Вадим', role: 'Ждёт схему',
-        q: '«Ок, чиним чеки. Какой простой первый шаг и какая цепочка?»',
+        slot: 2, slotName: '3. Люди',
+        say: 'Называем все стороны процесса.',
         opts: [
-          { t: 'Старт: понятная форма с автопроверкой качества фото и сумм (потом добавим чтение QR). Путь: загрузка чеков → проверка фото сразу → бухгалтер смотрит только спорные → понятный статус → выплата.', ok: true, fb: 'Чистая рабочая логика!', sticky: { col: 1, cls: 'p', text: 'Форма → проверка фото → спорные в бухг. → выплата' } },
-          { t: 'Оставить Excel, но прикрепить к нему PDF-инструкцию на 15 страниц.', ok: false, fb: 'Инструкцию никто не читает, ошибки останутся.' }
+          { t: '«Участник один — сотрудник со сломанным ноутбуком».', ok: false, fb: 'Забыл тех, кто разбирает поток обращений и чинит руками!' },
+          { t: '«По людям вижу троих: сотрудник (пишет о проблеме), диспетчер поддержки (разбирает срочность) и IT-мастер (чинит или выдаёт замену). Никого не забыл?»', ok: true, reply: 'Настя: «Точно! Всё верно».', val: 'Сотрудник · Поддержка (разбор) · IT-мастер' }
         ]
       },
       {
-        col: 2, speaker: 'Настя', role: 'Проверяет дыры и цифры',
-        q: '«Если из 5 чеков один плохой — что происходит? И по каким цифрам поймём, что стало лучше?»',
+        slot: 3, slotName: '4. Ограничения',
+        say: 'Уточняем масштаб и жёсткие рамки.',
         opts: [
-          { t: 'Не заворачиваем весь отчёт — возвращаем на правку только 1 битый чек с понятной причиной. Цифры: срок выплаты 3 нед → 3 дня, сдача с 1-й попытки ↑, писем в бухгалтерию ↓.', ok: true, fb: 'Сильнейший ответ — и дыру закрыл, и Вадиму дал ясные цифры!', sticky: { col: 2, cls: 'g', text: 'Правка 1 чека · Цифры: 3 нед→3 дн, с 1-й попытки ↑' } },
-          { t: 'Отклоняем весь отчёт целиком, пусть заполняет всё заново.', ok: false, fb: 'Это ровно то, из-за чего люди сейчас ждут 3 недели.' }
+          { t: '«Сколько примерно обращений в день? И есть ли жёсткое ограничение — например, как человек подаст заявку, если у него вообще не включается ноутбук?»', ok: true, reply: 'Вадим: «Около 120 обращений в день, из них ~15 срочных. И отличный момент: если ноутбук умер, человек должен мочь подать заявку с телефона! Срок — 3 недели».', val: '120/день (15 срочных) · подача с телефона · 3 недели' },
+          { t: '«А в каком кабинете сидят IT-мастера?»', ok: false, fb: 'Мелочь, не влияет на логику задачи.' }
+        ]
+      },
+      {
+        slot: 4, slotName: '5. Рамки',
+        say: 'Отрезаем лишнее и красиво завершаем 1-й этап.',
+        opts: [
+          { t: '«Давайте закроем сразу всё: и ремонт, и покупку новых ноутбуков, и списание старых».', ok: false, fb: 'Слишком широко — утонешь в закупках и списании.' },
+          { t: '«Берём сегодня только срочные поломки (где встала работа), а мелкие вопросы и закупки новой техники паркуем „на потом“. Сверюсь по 5 стикерам — всё верно?»', ok: true, reply: 'Настя и Вадим: «Отличное оформление задачи! Можно идти к вариантам решения».', val: 'Сейчас: срочные поломки · На потом: мелочи и закупки' }
         ]
       }
     ]
@@ -962,33 +838,32 @@ const BOARDS = [
 // STATE
 // ============================================================
 let state = {
-  tab: 'course',           // 'course' | 'cases' | 'sheet'
-  mode: null,              // null | 'lesson' | 'board'
+  tab: 'stage1', // 'stage1' | 'frame' | 'sheet'
+  mode: null,    // null | 'lesson' | 'frame'
   activeId: null,
-  phase: 0,                // 0: theory, 1: example, 2: quiz, 3: own, 4: done
-  // quiz adaptive state
+  phase: 0,      // 0: theory, 1: example, 2: quiz, 3: own, 4: done
   qQueue: [],
   qPos: 0,
   answered: null,
-  // own words state
   ownText: '',
   ownHint: false,
   ownChecked: false,
-  ownChecks: [false, false, false],
-  // board case state
-  bPos: 0,
-  bAnswered: null,
-  bStickies: [[], [], []],
+  ownChecks: [],
+  // frame builder
+  fPos: 0,
+  fAnswered: null,
+  fVals: ['', '', '', '', ''],
+  fLastReply: '',
   // persisted
-  xp: parseInt(localStorage.getItem('ozon_c3_xp') || '0', 10),
-  doneLessons: JSON.parse(localStorage.getItem('ozon_c3_lessons') || '{}'),
-  doneBoards: JSON.parse(localStorage.getItem('ozon_c3_boards') || '{}')
+  xp: parseInt(localStorage.getItem('ozon_s1_xp') || '0', 10),
+  doneLessons: JSON.parse(localStorage.getItem('ozon_s1_lessons') || '{}'),
+  doneFrames: JSON.parse(localStorage.getItem('ozon_s1_frames') || '{}')
 };
 
 function save() {
-  localStorage.setItem('ozon_c3_xp', String(state.xp));
-  localStorage.setItem('ozon_c3_lessons', JSON.stringify(state.doneLessons));
-  localStorage.setItem('ozon_c3_boards', JSON.stringify(state.doneBoards));
+  localStorage.setItem('ozon_s1_xp', String(state.xp));
+  localStorage.setItem('ozon_s1_lessons', JSON.stringify(state.doneLessons));
+  localStorage.setItem('ozon_s1_frames', JSON.stringify(state.doneFrames));
 }
 
 function goTab(tab) {
@@ -1048,31 +923,15 @@ function answerQuiz(idx) {
 function nextQuiz() {
   state.answered = null;
   state.qPos += 1;
-  if (state.qPos >= state.qQueue.length) {
-    state.phase = 3;
-  }
+  if (state.qPos >= state.qQueue.length) state.phase = 3;
   render();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-function updateOwnText(val) {
-  state.ownText = val;
-}
-
-function toggleOwnHint() {
-  state.ownHint = !state.ownHint;
-  render();
-}
-
-function checkOwn() {
-  state.ownChecked = true;
-  render();
-}
-
-function toggleOwnChk(i) {
-  state.ownChecks[i] = !state.ownChecks[i];
-  render();
-}
+function updateOwnText(v) { state.ownText = v; }
+function toggleOwnHint() { state.ownHint = !state.ownHint; render(); }
+function checkOwn() { state.ownChecked = true; render(); }
+function toggleOwnChk(i) { state.ownChecks[i] = !state.ownChecks[i]; render(); }
 
 function finishLesson() {
   if (!state.doneLessons[state.activeId]) {
@@ -1087,130 +946,119 @@ function finishLesson() {
 
 function openNextLesson() {
   const idx = LESSONS.findIndex(x => x.id === state.activeId);
-  if (idx >= 0 && idx + 1 < LESSONS.length) {
-    openLesson(LESSONS[idx + 1].id);
-  } else {
-    goTab('cases');
-  }
+  if (idx >= 0 && idx + 1 < LESSONS.length) openLesson(LESSONS[idx + 1].id);
+  else goTab('frame');
 }
 
-// Board mode (Tab 2)
-function openBoard(id) {
-  state.mode = 'board';
+// Frame builder (Tab 2)
+function openFrame(id) {
+  state.mode = 'frame';
   state.activeId = id;
-  state.bPos = 0;
-  state.bAnswered = null;
-  state.bStickies = [[], [], []];
+  state.fPos = 0;
+  state.fAnswered = null;
+  state.fVals = ['', '', '', '', ''];
+  state.fLastReply = '';
   document.getElementById('bnav').style.display = 'none';
   render();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-function answerBoard(idx) {
-  if (state.bAnswered !== null) return;
-  const b = BOARDS.find(x => x.id === state.activeId);
-  const st = b.steps[state.bPos];
+function answerFrame(idx) {
+  if (state.fAnswered !== null) return;
+  const f = FRAMES.find(x => x.id === state.activeId);
+  const st = f.steps[state.fPos];
   const opt = st.opts[idx];
-  state.bAnswered = idx;
+  state.fAnswered = idx;
   if (opt.ok) {
-    state.xp += 20;
-    if (opt.sticky) state.bStickies[opt.sticky.col].push(opt.sticky);
+    state.fVals[st.slot] = opt.val;
+    state.fLastReply = opt.reply;
+    state.xp += 15;
     save();
   }
   render();
 }
 
-function nextBoardStep() {
-  const b = BOARDS.find(x => x.id === state.activeId);
-  const st = b.steps[state.bPos];
-  const opt = st.opts[state.bAnswered];
+function nextFrameStep() {
+  const f = FRAMES.find(x => x.id === state.activeId);
+  const st = f.steps[state.fPos];
+  const opt = st.opts[state.fAnswered];
   if (!opt.ok) {
-    // Let user retry the same step so board builds cleanly
-    state.bAnswered = null;
+    state.fAnswered = null;
     render();
     return;
   }
-  state.bAnswered = null;
-  state.bPos += 1;
-  if (state.bPos >= b.steps.length) {
-    state.doneBoards[b.id] = true;
+  state.fAnswered = null;
+  state.fLastReply = '';
+  state.fPos += 1;
+  if (state.fPos >= f.steps.length) {
+    state.doneFrames[f.id] = true;
     save();
   }
   render();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-function exitToTab() {
-  goTab(state.tab);
-}
+function exitToTab() { goTab(state.tab); }
 
 // ============================================================
 // RENDER VIEWS
 // ============================================================
-function renderCourseHome() {
+function renderStage1Home() {
   const doneCount = Object.keys(state.doneLessons).length;
   const pct = Math.round((doneCount / LESSONS.length) * 100);
   const nextL = LESSONS.find(l => !state.doneLessons[l.id]) || LESSONS[0];
-  const blocks = [...new Set(LESSONS.map(l => l.block))];
 
   return `
     <header class="hdr">
       <div class="hdr-brand">
-        <div class="hdr-logo">OZ</div>
+        <div class="hdr-logo">1</div>
         <div>
-          <div class="hdr-title">Курс: Вайтборд Ozon Tech</div>
-          <div class="hdr-sub">Пройдено уроков: ${doneCount} из ${LESSONS.length}</div>
+          <div class="hdr-title">Фокус: Этап 1 · Понять задачу</div>
+          <div class="hdr-sub">Пройдено: ${doneCount} из ${LESSONS.length} микро-уроков</div>
         </div>
       </div>
       <div class="xp-pill">⚡ ${state.xp} XP</div>
     </header>
 
     <div class="hero">
+      <span class="hero-badge">Без перегруза · только 1-й этап</span>
       <div class="hero-top">
-        <h1 class="hero-h">Спокойная подготовка по шагам</h1>
+        <h1 class="hero-h">Учимся понимать и оформлять задачу</h1>
         <span class="hero-pct">${pct}%</span>
       </div>
-      <p class="hero-p">8 коротких уроков по 3 минуты простым языком — без жаргона и заумных методик. Каждый урок идёт по одной понятной схеме:</p>
-      <div class="loop-strip">
-        <div class="loop-chip"><span>Шаг 1</span>Теория</div>
-        <div class="loop-chip"><span>Шаг 2</span>Пример</div>
-        <div class="loop-chip"><span>Шаг 3</span>Тест</div>
-        <div class="loop-chip"><span>Шаг 4</span>Свои слова</div>
-      </div>
-      <div class="pbar"><i style="width:${Math.max(pct, doneCount ? 10 : 0)}%"></i></div>
-      <button class="primary-btn" onclick="${doneCount === LESSONS.length ? "goTab('cases')" : `openLesson('${nextL.id}')`}">
+      <p class="hero-p">Не хватаемся за всё сразу. Спокойно, шаг за шагом разбираем, как за 10 минут снять туман, задать нужные вопросы и красиво собрать задачу в 5 стикеров.</p>
+      <div class="pbar"><i style="width:${Math.max(pct, doneCount ? 12 : 0)}%"></i></div>
+      <button class="primary-btn" onclick="${doneCount === LESSONS.length ? "goTab('frame')" : `openLesson('${nextL.id}')`}">
         ${doneCount === LESSONS.length
-          ? '🎯 Все 8 уроков пройдены! Собрать целую доску →'
-          : (doneCount === 0 ? `▶ Начать с Урока 1 (${nextL.time})` : `▶ Продолжить: ${nextL.tag} · ${nextL.title}`)}
+          ? '🧩 Все 6 уроков пройдены! Собрать карточку задачи →'
+          : (doneCount === 0 ? '▶ Начать с Урока 1.1 (3 мин)' : `▶ Продолжить: ${nextL.tag} · ${nextL.title}`)}
       </button>
     </div>
 
-    ${blocks.map(blk => {
-      const items = LESSONS.filter(l => l.block === blk);
-      return `
-        <div class="block-hdr"><span>${blk}</span></div>
-        <div class="list">
-          ${items.map(l => {
-            const gIdx = LESSONS.findIndex(x => x.id === l.id) + 1;
-            const isDone = !!state.doneLessons[l.id];
-            const isCur = !isDone && nextL.id === l.id;
-            return `
-              <button class="lcard ${isDone ? 'done' : ''} ${isCur ? 'current' : ''}" onclick="openLesson('${l.id}')">
-                <div class="l-num">${isDone ? '✓' : gIdx}</div>
-                <div class="l-body">
-                  <div class="l-top">
-                    <span class="l-tag ${isDone ? 'g' : l.tagCls}">${isDone ? 'Пройден' : l.tag}</span>
-                    <span class="l-time">${l.time}</span>
-                  </div>
-                  <div class="l-title">${l.title}</div>
-                  <div class="l-desc">${l.shortDesc}</div>
-                </div>
-              </button>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }).join('')}
+    <div class="sec-hdr"><span>6 микро-уроков Этапа 1</span><span>~20 мин на всё</span></div>
+    <div class="list">
+      ${LESSONS.map((l, i) => {
+        const isDone = !!state.doneLessons[l.id];
+        const isCur = !isDone && nextL.id === l.id;
+        return `
+          <button class="lcard ${isDone ? 'done' : ''} ${isCur ? 'current' : ''}" onclick="openLesson('${l.id}')">
+            <div class="l-num">${isDone ? '✓' : i + 1}</div>
+            <div class="l-body">
+              <div class="l-top">
+                <span class="l-tag ${isDone ? 'g' : ''}">${isDone ? 'Закреплён' : l.tag}</span>
+                <span class="l-time">${l.time}</span>
+              </div>
+              <div class="l-title">${l.title}</div>
+              <div class="l-desc">${l.shortDesc}</div>
+            </div>
+          </button>
+        `;
+      }).join('')}
+    </div>
+
+    <div class="calm-note">
+      <b>Почему сейчас только Этап 1?</b> Когда задача понятно и чётко оформлена в 5 стикеров, 70% тревоги исчезает — и решения потом приходят сами. Как отшлифуешь этот этап, спокойно перейдём к шагам 2 и 3.
+    </div>
   `;
 }
 
@@ -1224,31 +1072,31 @@ function renderLesson() {
       <div class="lbar">
         <button class="xbtn" onclick="exitToTab()">✕</button>
         <div class="lbar-mid">
-          <div class="lbar-kicker">Урок ${gIdx} из ${LESSONS.length}</div>
+          <div class="lbar-kicker">${l.tag} из 6</div>
           <div class="lbar-name">${l.title}</div>
         </div>
       </div>
       <div class="done-box">
         <div class="done-ico">🎉</div>
-        <h2 class="done-h">Урок ${gIdx} закреплён!</h2>
-        <p class="done-p">Ты разобрал суть, посмотрел живой пример, прошёл тест и сформулировал своими словами. Так навык и оседает в голове.</p>
+        <h2 class="done-h">${l.tag} закреплён!</h2>
+        <p class="done-p">Ты разобрал суть, сравнил реальные ловушки в тесте и сформулировал своими словами. Отличная спокойная работа.</p>
         <div style="display:flex;flex-direction:column;gap:9px">
           <button class="primary-btn" onclick="openNextLesson()">
-            ${hasNext ? `Следующий: Урок ${gIdx + 1} →` : 'Перейти к сборке целой доски →'}
+            ${hasNext ? `Дальше: Урок 1.${gIdx + 1} →` : 'Собрать целую карточку задачи (5 стикеров) →'}
           </button>
-          <button class="sec-btn" onclick="exitToTab()">К списку всех 8 уроков</button>
+          <button class="sec-btn" onclick="exitToTab()">К списку 6 уроков</button>
         </div>
       </div>
     `;
   }
 
-  const tabs = ['1. Теория', '2. Пример', '3. Тест', '4. Свои слова'];
+  const tabs = ['1. Разбор', '2. Пример', '3. Тест', '4. Свои слова'];
   let body = '';
 
   if (state.phase === 0) {
     body = `
       <div class="box">
-        <span class="box-kicker">Шаг 1 · Короткая теория</span>
+        <span class="box-kicker">Шаг 1 · Разжёванный разбор</span>
         <h2>${l.theory.headline}</h2>
         <p>${l.theory.lead}</p>
         <div class="formula">${l.theory.formula}</div>
@@ -1256,26 +1104,27 @@ function renderLesson() {
           ${l.theory.points.map((pt, i) => `<li><i>${i + 1}</i><span>${pt}</span></li>`).join('')}
         </ul>
       </div>
-      <button class="primary-btn" onclick="setPhase(1)">Понятно! Посмотреть живой пример →</button>
+      <button class="primary-btn" onclick="setPhase(1)">Понятно! Посмотреть на примере →</button>
     `;
   } else if (state.phase === 1) {
     body = `
       <div class="box">
-        <span class="box-kicker p">Шаг 2 · Как это звучит вживую</span>
+        <span class="box-kicker p">Шаг 2 · Разбор живого примера</span>
         <div class="ex-sit"><b>Ситуация</b>${l.example.sit}</div>
+        <div class="ex-decode"><b>Что важно понять простыми словами</b>${l.example.decode}</div>
         <div class="cmp bad">
-          <div class="cmp-h">✕ Так лучше не делать</div>
+          <div class="cmp-h">✕ Частая ловушка (звучит нормально, но мимо)</div>
           <div class="cmp-q">${l.example.badQ}</div>
           <div class="cmp-why">${l.example.badWhy}</div>
         </div>
         <div class="cmp good">
-          <div class="cmp-h">✓ Вот как просто сказать</div>
+          <div class="cmp-h">✓ Точный и простой ход</div>
           <div class="cmp-q">${l.example.goodQ}</div>
           <div class="cmp-why">${l.example.goodWhy}</div>
           <span class="sticky-chip ${l.example.stickyCls}">${l.example.sticky}</span>
         </div>
       </div>
-      <button class="primary-btn" onclick="setPhase(2)">Закрепить на коротком тесте (${l.quiz.length} ситуации) →</button>
+      <button class="primary-btn" onclick="setPhase(2)">Потренироваться на тесте (${l.quiz.length} ситуации) →</button>
     `;
   } else if (state.phase === 2) {
     const item = state.qQueue[state.qPos];
@@ -1284,11 +1133,12 @@ function renderLesson() {
     const picked = state.answered !== null ? q.opts[state.answered] : null;
     body = `
       <div class="q-meta">
-        <span>Вопрос ${state.qPos + 1} из ${state.qQueue.length} · ${q.ctx}</span>
+        <span>Ситуация ${state.qPos + 1} из ${state.qQueue.length} · ${q.ctx}</span>
         ${item.isRepeat ? '<span class="repeat-badge">🔁 Повтор</span>' : ''}
       </div>
       <div class="box" style="margin-bottom:11px">
-        <p style="font-size:14.5px;font-weight:600;color:#fff;margin:0">${q.prompt}</p>
+        <div class="q-subnote">Внимательно: все 3 варианта звучат по-деловому — выбери самый точный для этого шага</div>
+        <p style="font-size:14.2px;font-weight:600;color:#fff;margin:0">${q.prompt}</p>
       </div>
       <div class="opts">
         ${q.opts.map((o, i) => {
@@ -1308,9 +1158,9 @@ function renderLesson() {
       </div>
       ${picked ? `
         <div class="fb ${picked.ok ? 'good' : 'bad'}">
-          <div class="fb-h">${picked.ok ? '✓ Отлично! Логика сработала' : '✕ Не совсем — вернём этот вопрос в конце урока'}</div>
+          <div class="fb-h">${picked.ok ? '✓ В точку! Ты обошёл ловушку' : '✕ Попался в частую ловушку — вернём вопрос в конце урока'}</div>
           <p class="fb-p">${picked.fb}</p>
-          ${picked.say ? `<div class="fb-say"><small>Как коротко сказать вслух</small>${picked.say}</div>` : ''}
+          ${picked.say ? `<div class="fb-say"><small>Короткая фраза вслух</small>${picked.say}</div>` : ''}
         </div>
         <button class="primary-btn" onclick="nextQuiz()">
           ${state.qPos + 1 < state.qQueue.length ? 'Следующая ситуация →' : 'Теперь пробуем своими словами →'}
@@ -1324,8 +1174,8 @@ function renderLesson() {
         <div class="ex-sit"><b>Новая ситуация</b>${l.own.sit}</div>
         <p style="font-weight:700;color:#fff;margin-bottom:8px">${l.own.task}</p>
         <button class="hint-toggle" onclick="toggleOwnHint()">💡 ${state.ownHint ? 'Скрыть подсказку' : 'Нужна подсказка-скелет?'}</button>
-        ${state.ownHint ? `<div class="hint-box">${l.own.hint}</div>` : ''}
-        <textarea class="own-ta" placeholder="Напиши 1–2 простых предложения так, как сказал бы сам вслух…" oninput="updateOwnText(this.value)">${state.ownText}</textarea>
+        ${state.ownHint ? `<div class="hint-box" style="white-space:pre-line">${l.own.hint}</div>` : ''}
+        <textarea class="own-ta" placeholder="Напиши спокойно своими словами, без идеала…" oninput="updateOwnText(this.value)">${state.ownText}</textarea>
         ${!state.ownChecked ? `
           <button class="primary-btn" onclick="checkOwn()">Проверить себя →</button>
         ` : `
@@ -1339,11 +1189,11 @@ function renderLesson() {
                 </label>
               `).join('')}
             </div>
-            <div class="fb-say" style="margin-bottom:12px">
-              <small>Один из простых вариантов, для сравнения</small>
+            <div class="fb-say" style="margin-bottom:12px;white-space:pre-line">
+              <small>Пример простого живого ответа для сравнения</small>
               ${l.own.sample}
             </div>
-            <button class="primary-btn" onclick="finishLesson()">Завершить Урок ${gIdx} ✓</button>
+            <button class="primary-btn" onclick="finishLesson()">Завершить ${l.tag} ✓</button>
           </div>
         `}
       </div>
@@ -1354,7 +1204,7 @@ function renderLesson() {
     <div class="lbar">
       <button class="xbtn" onclick="exitToTab()">✕</button>
       <div class="lbar-mid">
-        <div class="lbar-kicker">Урок ${gIdx} из ${LESSONS.length} · ${l.tag}</div>
+        <div class="lbar-kicker">${l.tag} из 6 · Этап 1</div>
         <div class="lbar-name">${l.title}</div>
       </div>
     </div>
@@ -1367,35 +1217,35 @@ function renderLesson() {
   `;
 }
 
-function renderCasesTab() {
-  const doneCnt = Object.keys(state.doneBoards).length;
+function renderFrameTab() {
+  const doneCnt = Object.keys(state.doneFrames).length;
   return `
     <header class="hdr">
       <div class="hdr-brand">
-        <div class="hdr-logo">🎯</div>
+        <div class="hdr-logo">🧩</div>
         <div>
-          <div class="hdr-title">Сборка целой доски</div>
-          <div class="hdr-sub">Пройдено: ${doneCnt} из ${BOARDS.length}</div>
+          <div class="hdr-title">Оформить задачу (5 стикеров)</div>
+          <div class="hdr-sub">Собрано карточек: ${doneCnt} из ${FRAMES.length}</div>
         </div>
       </div>
       <div class="xp-pill">⚡ ${state.xp} XP</div>
     </header>
     <div class="box" style="padding:13px 14px;margin-bottom:14px">
-      <p style="font-size:13px;margin:0;color:#CBD5E1"><b>Когда открывать:</b> после того как пройдёшь 8 коротких уроков. Тут ты за 4 хода собираешь целую доску стикеров из 3 колонок — как завтра на созвоне.</p>
+      <p style="font-size:13px;margin:0;color:#CBD5E1"><b>Тренировка оформления:</b> после 6 микро-уроков собери здесь целиком колонку «1. ПОНЯТЬ» — от первого вопроса «что это вообще такое?» до 5-го стикера «Рамки на сегодня».</p>
     </div>
     <div class="list">
-      ${BOARDS.map((b, i) => {
-        const isDone = !!state.doneBoards[b.id];
+      ${FRAMES.map((f, i) => {
+        const isDone = !!state.doneFrames[f.id];
         return `
-          <button class="lcard ${isDone ? 'done' : ''}" onclick="openBoard('${b.id}')">
+          <button class="lcard ${isDone ? 'done' : ''}" onclick="openFrame('${f.id}')">
             <div class="l-num">${isDone ? '✓' : i + 1}</div>
             <div class="l-body">
               <div class="l-top">
-                <span class="l-tag ${isDone ? 'g' : 'p'}">${isDone ? 'Собран' : '4 шага · с доской'}</span>
+                <span class="l-tag ${isDone ? 'g' : ''}">${isDone ? 'Оформлена' : '5 шагов · карточка'}</span>
                 <span class="l-time">~4 мин</span>
               </div>
-              <div class="l-title">${b.title}</div>
-              <div class="l-desc">${b.desc}</div>
+              <div class="l-title">${f.title}</div>
+              <div class="l-desc">${f.desc}</div>
             </div>
           </button>
         `;
@@ -1404,69 +1254,69 @@ function renderCasesTab() {
   `;
 }
 
-function renderBoardPlay() {
-  const b = BOARDS.find(x => x.id === state.activeId);
-  const cols = ['1. ПОНЯТЬ', '2. ПРИДУМАТЬ', '3. ПРОВЕРИТЬ'];
-  const activeCol = state.bPos < b.steps.length ? b.steps[state.bPos].col : -1;
-
-  const boardHtml = `
-    <div class="wb-box">
-      <div class="wb-head"><div class="wb-title"><span class="wb-dot"></span>Твоя доска стикеров</div></div>
-      <div class="wb-cols">
-        ${cols.map((c, i) => `
-          <div class="wb-col ${activeCol === i ? 'active' : ''}">
-            <div class="wb-col-h">${c}</div>
-            ${state.bStickies[i].length
-              ? state.bStickies[i].map(s => `<div class="wb-st ${s.cls}">${s.text}</div>`).join('')
-              : `<div class="wb-empty">${activeCol === i ? 'Ждёт хода…' : '—'}</div>`}
-          </div>
-        `).join('')}
+function renderFramePlay() {
+  const f = FRAMES.find(x => x.id === state.activeId);
+  const labels = ['1. Суть', '2. Пробка', '3. Люди', '4. Ограничения', '5. Рамки'];
+  const cardHtml = `
+    <div class="card5">
+      <div class="card5-h">📌 Карточка задачи на доске («1. ПОНЯТЬ»)</div>
+      <div class="st5-grid">
+        ${labels.map((lbl, i) => {
+          const val = state.fVals[i];
+          const isAct = state.fPos === i && state.fPos < f.steps.length;
+          return `
+            <div class="st5-row ${val ? 'filled' : ''} ${isAct ? 'active' : ''}">
+              <span class="st5-lbl">${lbl}</span>
+              <span class="${val ? 'st5-val' : 'st5-empty'}">${val || (isAct ? 'Заполняем сейчас…' : '—')}</span>
+            </div>
+          `;
+        }).join('')}
       </div>
     </div>
   `;
 
-  if (state.bPos >= b.steps.length) {
+  if (state.fPos >= f.steps.length) {
     return `
       <div class="lbar">
         <button class="xbtn" onclick="exitToTab()">✕</button>
-        <div class="lbar-mid"><div class="lbar-kicker">Готово</div><div class="lbar-name">${b.title}</div></div>
+        <div class="lbar-mid"><div class="lbar-kicker">Задача оформлена!</div><div class="lbar-name">${f.title}</div></div>
       </div>
-      ${boardHtml}
+      ${cardHtml}
       <div class="done-box">
         <div class="done-ico">🏆</div>
-        <h2 class="done-h">Доска собрана от старта до финала!</h2>
-        <p class="done-p">Видишь, как просто складываются все 3 колонки? Ровно так же ты пройдёшь завтрашний созвон.</p>
-        <button class="primary-btn" onclick="goTab('cases')">К списку кейсов</button>
+        <h2 class="done-h">Задача оформлена идеально!</h2>
+        <p class="done-p">Посмотри на эти 5 строчек сверху — никакой каши и тумана, всё ясно и тебе, и Вадиму, и Насте. Вот с такой опорой переходить к решению вообще не страшно!</p>
+        <button class="primary-btn" onclick="goTab('frame')">К списку кейсов</button>
       </div>
     `;
   }
 
-  const st = b.steps[state.bPos];
-  const picked = state.bAnswered !== null ? st.opts[state.bAnswered] : null;
+  const st = f.steps[state.fPos];
+  const picked = state.fAnswered !== null ? st.opts[state.fAnswered] : null;
   const letters = ['А', 'Б'];
 
   return `
     <div class="lbar">
       <button class="xbtn" onclick="exitToTab()">✕</button>
       <div class="lbar-mid">
-        <div class="lbar-kicker">Шаг ${state.bPos + 1} из ${b.steps.length} · ${cols[st.col]}</div>
-        <div class="lbar-name">${b.title}</div>
+        <div class="lbar-kicker">Стикер ${state.fPos + 1} из 5 · ${st.slotName}</div>
+        <div class="lbar-name">${f.title}</div>
       </div>
     </div>
-    ${boardHtml}
+    ${cardHtml}
+    ${state.fPos === 0 ? `<div class="ex-sit"><b>Вводная</b>${f.intro}</div>` : ''}
     <div class="box" style="margin-bottom:11px">
-      <span class="box-kicker ${st.speaker === 'Настя' ? 'p' : ''}">${st.speaker} · ${st.role}</span>
-      <p style="font-size:14.5px;font-weight:600;color:#fff;margin:0">${st.q}</p>
+      <p style="font-size:14px;font-weight:700;color:#fff;margin:0">${st.say}</p>
     </div>
     <div class="opts">
       ${st.opts.map((o, i) => {
         let cls = '';
-        if (state.bAnswered !== null) {
-          if (i === state.bAnswered) cls = o.ok ? 'good' : 'bad';
+        if (state.fAnswered !== null) {
+          if (i === state.fAnswered) cls = o.ok ? 'good' : 'bad';
           else if (o.ok) cls = 'good';
         }
         return `
-          <button class="opt ${cls}" ${state.bAnswered !== null ? 'disabled' : ''} onclick="answerBoard(${i})">
+          <button class="opt ${cls}" ${state.fAnswered !== null ? 'disabled' : ''} onclick="answerFrame(${i})">
             <span class="opt-k">${letters[i]}</span><span>${o.t}</span>
           </button>
         `;
@@ -1474,10 +1324,10 @@ function renderBoardPlay() {
     </div>
     ${picked ? `
       <div class="fb ${picked.ok ? 'good' : 'bad'}">
-        <div class="fb-h">${picked.ok ? '✓ Стикер добавлен на доску!' : '✕ Попробуй другой ход'}</div>
-        <p class="fb-p">${picked.fb}</p>
+        <div class="fb-h">${picked.ok ? '✓ Стикер записан на доску!' : '✕ Тут была ловушка'}</div>
+        <p class="fb-p">${picked.ok ? state.fLastReply : picked.fb}</p>
       </div>
-      <button class="primary-btn" onclick="nextBoardStep()">${picked.ok ? 'Дальше →' : 'Выбрать заново'}</button>
+      <button class="primary-btn" onclick="nextFrameStep()">${picked.ok ? 'Следующий стикер →' : 'Выбрать заново'}</button>
     ` : ''}
   `;
 }
@@ -1488,37 +1338,24 @@ function renderSheetTab() {
       <div class="hdr-brand">
         <div class="hdr-logo">📋</div>
         <div>
-          <div class="hdr-title">Лист перед экраном</div>
-          <div class="hdr-sub">Завтра в 16:00 — можно спокойно подглядывать</div>
+          <div class="hdr-title">Шпаргалка Этапа 1</div>
+          <div class="hdr-sub">Как за 10 минут понять и оформить любую задачу</div>
         </div>
       </div>
     </header>
 
     <div class="sheet-card">
-      <h3>1️⃣ ПОНЯТЬ (первые 10–15 мин)</h3>
-      <div class="sheet-q"><b>1. Где болит?</b> «На каком шаге сейчас главная пробка?»</div>
-      <div class="sheet-q"><b>2. Как сейчас?</b> «Как люди справляются прямо сейчас?»</div>
-      <div class="sheet-q"><b>3. Масштаб и рамки:</b> «Сколько людей? Что нельзя нарушать по срокам/правилам?»</div>
-      <div class="sheet-q"><b>4. Отрезать лишнее:</b> «Берём сегодня [X], а [Y] паркую на потом — ок?»</div>
-      <div class="sheet-q"><b>5. Все люди:</b> «Вижу роли: кто подаёт, кто одобряет, кто делает руками. Никого не забыл?»</div>
-    </div>
-
-    <div class="sheet-card">
-      <h3>2️⃣ ПРИДУМАТЬ (15–20 мин, без UI!)</h3>
-      <div class="sheet-q"><b>Два варианта:</b> А (совсем простой быстрый старт) и Б (удобнее, на 2-й этап).</div>
-      <div class="sheet-q"><b>Цепочка из 5 стикеров:</b> Старт → Проверка → Выполнение → Понятный статус → Готово.</div>
-    </div>
-
-    <div class="sheet-card">
-      <h3>3️⃣ ПРОВЕРИТЬ (10–15 мин)</h3>
-      <div class="sheet-q"><b>4 поломки:</b> ошибся в данных · нажал дважды/закрыл вкладку · согласующий в отпуске · сервер тормозит в пик.</div>
-      <div class="sheet-q"><b>3 цифры для Вадима:</b> время ↓ · сдача с 1-й попытки ↑ · обращения в поддержку ↓.</div>
-      <div class="sheet-q"><b>Запуск:</b> сначала пилот на 1–2 отделах, потом на всех.</div>
+      <h3>5 стикеров колонки «1. ПОНЯТЬ»</h3>
+      <div class="sheet-q"><b>1. Суть (снять туман):</b> «Правильно я понял, как это работает в жизни: … — верно?»</div>
+      <div class="sheet-q"><b>2. Главная пробка:</b> «На каком именно шаге теряется больше всего времени или случаются ошибки?»</div>
+      <div class="sheet-q"><b>3. Как делают сейчас:</b> «Как человек проходит это прямо сейчас, по шагам?»</div>
+      <div class="sheet-q"><b>4. Масштаб и ограничения:</b> «Сколько примерно людей/случаев? И что нам точно нельзя менять (сроки, правила, техника)?»</div>
+      <div class="sheet-q"><b>5. Люди + Рамки:</b> «Вижу роли: кто начинает / одобряет / делает / проверяет — никого не забыл? Давайте сегодня возьмём только [X], а [Y] — на потом, ок?»</div>
     </div>
 
     <div class="sheet-card" style="border-color: rgba(34,197,94,.45)">
-      <h3>🛟 Если вдруг словил пустоту в голове</h3>
-      <div class="sheet-q">«Секунду, сверюсь с тем, что мы уже записали на доске…» → прочитай вслух 2 последних стикера → переходи к следующему блоку.</div>
+      <h3>✅ Финальная фраза, чтобы закрыть Этап 1</h3>
+      <div class="sheet-q">«Давайте за 20 секунд сверюсь по этим 5 стикерам — всё верно зафиксировал? Ничего важного не упустил? Если да — переходим к вариантам решения!»</div>
     </div>
   `;
 }
@@ -1526,18 +1363,15 @@ function renderSheetTab() {
 function render() {
   const el = document.getElementById('app');
   if (state.mode === 'lesson') { el.innerHTML = renderLesson(); return; }
-  if (state.mode === 'board') { el.innerHTML = renderBoardPlay(); return; }
-  if (state.tab === 'course') el.innerHTML = renderCourseHome();
-  else if (state.tab === 'cases') el.innerHTML = renderCasesTab();
+  if (state.mode === 'frame') { el.innerHTML = renderFramePlay(); return; }
+  if (state.tab === 'stage1') el.innerHTML = renderStage1Home();
+  else if (state.tab === 'frame') el.innerHTML = renderFrameTab();
   else el.innerHTML = renderSheetTab();
 }
 
-// Preview query support for screenshot checks
 const _qp = new URLSearchParams(location.search);
-if (_qp.get('preview') === 'theory') { openLesson('l1', 0); }
-else if (_qp.get('preview') === 'example') { openLesson('l1', 1); }
-else if (_qp.get('preview') === 'quiz') { openLesson('l1', 2); answerQuiz(0); }
-else if (_qp.get('preview') === 'own') { openLesson('l1', 3); state.ownHint = true; render(); }
+if (_qp.get('preview') === 'quiz') { openLesson('s1', 2); }
+else if (_qp.get('preview') === 'frame') { openFrame('f-access'); answerFrame(0); }
 else { render(); }
 </script>
 </body>
