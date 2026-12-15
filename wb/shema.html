@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Универсальная схема Whiteboard · A4</title>
+<style>
+  @page { size: A4 landscape; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px 24px;
+    background: #F8FAFC; color: #0F172A;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.38;
+  }
+  .sheet {
+    max-width: 1240px; margin: 0 auto;
+    background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 18px;
+    padding: 16px 20px 16px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .sheet { border: none; box-shadow: none; padding: 0; max-width: none; }
+    .no-print { display: none !important; }
+  }
+
+  /* Header */
+  .top {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+    border-bottom: 2px solid #E2E8F0; padding-bottom: 12px; margin-bottom: 16px;
+  }
+  .top h1 { margin: 0 0 3px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: #0F172A; }
+  .top p { margin: 0; font-size: 13px; color: #475569; }
+  .top-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .rule-pill {
+    background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E40AF;
+    padding: 6px 12px; border-radius: 10px; font-size: 12px; font-weight: 700;
+  }
+  .print-btn {
+    background: #005BFF; color: #fff; border: none; border-radius: 10px;
+    padding: 8px 14px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+
+  /* Main 5-column visual flow */
+  .flow {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;
+    margin-bottom: 14px; position: relative;
+  }
+  .col {
+    border-radius: 16px; padding: 14px 13px; border: 2px solid;
+    display: flex; flex-direction: column; position: relative;
+  }
+  .c1 { background: #F0F7FF; border-color: #93C5FD; }
+  .c2 { background: #FFFBEB; border-color: #FCD34D; }
+  .c3 { background: #F5F3FF; border-color: #C4B5FD; }
+  .c4 { background: #EEF2FF; border-color: #818CF8; }
+  .c5 { background: #F0FDF4; border-color: #86EFAC; }
+
+  .col-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .num {
+    width: 28px; height: 28px; border-radius: 9px; font-weight: 900; font-size: 15px;
+    display: flex; align-items: center; justify-content: center; color: #fff;
+  }
+  .c1 .num { background: #2563EB; }
+  .c2 .num { background: #D97706; }
+  .c3 .num { background: #7C3AED; }
+  .c4 .num { background: #4F46E5; }
+  .c5 .num { background: #16A34A; }
+
+  .mins {
+    font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+    background: rgba(255,255,255,0.85); color: #334155; border: 1px solid rgba(15,23,42,0.08);
+  }
+  .col-title { font-size: 15px; font-weight: 800; margin: 0 0 2px; color: #0F172A; letter-spacing: -0.01em; }
+  .col-sub { font-size: 11.5px; font-weight: 700; color: #64748B; margin-bottom: 10px; }
+
+  .qs { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .qs li {
+    background: #FFFFFF; border-radius: 10px; padding: 8px 9px;
+    font-size: 12.2px; color: #1E293B; border: 1px solid rgba(15, 23, 42, 0.08);
+    line-height: 1.35;
+  }
+  .qs li b { display: block; font-size: 11.5px; color: #0F172A; margin-bottom: 1px; }
+
+  .col-foot {
+    margin-top: 9px; padding-top: 7px; border-top: 1px dashed rgba(15, 23, 42, 0.16);
+    font-size: 11px; font-weight: 700; color: #334155;
+  }
+
+  /* Rescue bar */
+  .rescue {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+    margin-bottom: 12px;
+  }
+  .r-box {
+    background: #0F172A; color: #E2E8F0; border-radius: 12px; padding: 9px 12px;
+    font-size: 11.8px; line-height: 1.38;
+  }
+  .r-box .rh { color: #93C5FD; display: block; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 3px; }
+  .r-box strong { color: #FFFFFF; }
+
+  /* Proof table: 3 different tasks mapped to the EXACT same 5 columns */
+  .ex-title {
+    font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
+    color: #475569; margin: 0 0 7px;
+  }
+  .ex-grid {
+    display: grid; grid-template-columns: 140px repeat(5, minmax(0, 1fr)); gap: 6px;
+    font-size: 11.3px; align-items: stretch;
+  }
+  .ex-lbl {
+    background: #F1F5F9; border: 1px solid #CBD5E1; border-radius: 9px;
+    padding: 7px 9px; font-weight: 800; color: #0F172A; display: flex; flex-direction: column; justify-content: center;
+  }
+  .ex-lbl small { font-weight: 600; color: #64748B; font-size: 10px; margin-top: 2px; }
+  .ex-cell {
+    background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 9px;
+    padding: 7px 8px; color: #334155; line-height: 1.32;
+  }
+
+  @media (max-width: 900px) {
+    .flow { grid-template-columns: 1fr; }
+    .rescue { grid-template-columns: 1fr; }
+    .ex-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="top">
+    <div>
+      <h1>Универсальная карта Whiteboard (работает для ЛЮБОЙ задачи)</h1>
+      <p>Просто двигай взгляд слева направо: <b>1 → 2 → 3 → 4 → 5</b>. В блоках 1 и 2 ты НЕ придумываешь сам — ты спрашиваешь у заказчика.</p>
+    </div>
+    <div class="top-right">
+      <div class="rule-pill">⏱ 1 час · Рисовать UI не нужно · Только стикеры</div>
+      <button class="print-btn no-print" onclick="window.print()">🖨 Распечатать A4</button>
+    </div>
+  </div>
+
+  <div class="flow">
+    <!-- 1 -->
+    <div class="col c1">
+      <div class="col-head"><span class="num">1</span><span class="mins">5–7 мин</span></div>
+      <h2 class="col-title">СУТЬ И ЛЮДИ</h2>
+      <div class="col-sub">Спрашиваешь заказчика</div>
+      <ul class="qs">
+        <li><b>Что за процесс?</b>«Правильно я понял, что происходит в жизни: …?»</li>
+        <li><b>Кто участвует?</b>Назови 2–4 роли (кто делает, кто проверяет, кто клиент).</li>
+        <li><b>Ограничения?</b>Сроки, правила, техника, сколько людей/случаев?</li>
+      </ul>
+      <div class="col-foot">→ Итог: понятна картина</div>
+    </div>
+
+    <!-- 2 -->
+    <div class="col c2">
+      <div class="col-head"><span class="num">2</span><span class="mins">5–7 мин</span></div>
+      <h2 class="col-title">КАК СЕЙЧАС?</h2>
+      <div class="col-sub">Ищешь главную пробку</div>
+      <ul class="qs">
+        <li><b>Шаги сегодня</b>«Как человек проходит это прямо сейчас по шагам?»</li>
+        <li><b>Где ломается?</b>«На каком именно шаге теряется время / деньги / случаются ошибки?»</li>
+        <li><b>Зачем чинить?</b>Что будет лучше для бизнеса и людей?</li>
+      </ul>
+      <div class="col-foot">→ Итог: найдена 1 главная боль</div>
+    </div>
+
+    <!-- 3 -->
+    <div class="col c3">
+      <div class="col-head"><span class="num">3</span><span class="mins">3 мин</span></div>
+      <h2 class="col-title">РАМКИ</h2>
+      <div class="col-sub">Отрезаешь лишнее</div>
+      <ul class="qs">
+        <li><b>Берём сегодня</b>Выбери 1 самый частый и болезненный сценарий.</li>
+        <li><b>На потом</b>Всё остальное честно запиши на стикер «На потом».</li>
+        <li><b>Сверка вслух</b>«Я всё верно зафиксировал? Идём к решениям?»</li>
+      </ul>
+      <div class="col-foot">→ Итог: чёткое ТЗ перед глазами</div>
+    </div>
+
+    <!-- 4 -->
+    <div class="col c4">
+      <div class="col-head"><span class="num">4</span><span class="mins">20–25 мин</span></div>
+      <h2 class="col-title">РЕШЕНИЕ</h2>
+      <div class="col-sub">Варианты + цепочка шагов</div>
+      <ul class="qs">
+        <li><b>2–3 идеи</b>От «совсем простого старта» к «покруче». Плюсы / минусы.</li>
+        <li><b>Выбор старта</b>«Начнём с варианта А, потому что быстрее и проще».</li>
+        <li><b>5–6 стикеров</b>Путь слева направо: Старт → Проверка → Действие → Статус → Готово.</li>
+      </ul>
+      <div class="col-foot">→ Итог: понятная схема без UI</div>
+    </div>
+
+    <!-- 5 -->
+    <div class="col c5">
+      <div class="col-head"><span class="num">5</span><span class="mins">10–15 мин</span></div>
+      <h2 class="col-title">ПРОВЕРКА</h2>
+      <div class="col-sub">Дыры + простые цифры</div>
+      <ul class="qs">
+        <li><b>Что сломается?</b>Ошибся в данных · не пришло / зависло · отмена · перегруз.</li>
+        <li><b>2–3 цифры пользы</b>Время ↓ · ошибки ↓ · обращения в поддержку ↓ (или конверсия ↑).</li>
+        <li><b>Запуск</b>Пилот на 1 группе/отделе → смотрим цифры → на всех.</li>
+      </ul>
+      <div class="col-foot">→ Итог: финал за 1 минуту</div>
+    </div>
+  </div>
+
+  <div class="rescue">
+    <div class="r-box"><span class="rh">🧭 Главная роль</span>В блоках <strong>1 и 2</strong> ты НЕ обязан знать ответы — ты просто спокойно спрашиваешь у Вадима и Насти, как у заказчика.</div>
+    <div class="r-box"><span class="rh">🛟 Если поймал пустоту</span>Скажи: «Секунду, сверюсь с доской…» → прочитай 2 последних стикера → посмотри на номер следующего блока выше.</div>
+    <div class="r-box"><span class="rh">🎯 На что смотрят в Ozon</span><strong>Вадим:</strong> простой старт + цифры (время/ошибки). <strong>Настя:</strong> все роли + статусы + что делать, если сломалось.</div>
+  </div>
+
+  <div class="ex-title">Как ЛЮБАЯ задача из твоего списка раскладывается по этим же 5 блокам:</div>
+  <div class="ex-grid">
+    <div class="ex-lbl">ПВЗ Ozon<small>Обустройство пункта</small></div>
+    <div class="ex-cell">Владелец ИП открывает ПВЗ по приложению; участвуют владелец, менеджер Ozon, приёмщик.</div>
+    <div class="ex-cell">Сейчас: строит сам по PDF → присылает фото в конце → брак мебели/вывески → переделка и срыв открытия.</div>
+    <div class="ex-cell">Берём: приёмка ремонта и бренда до открытия. На потом: поиск помещения.</div>
+    <div class="ex-cell">Идеи: пошаговый чек-лист с фото каждого этапа vs закуп готового комплекта. Схема: заказ комплекта → фото по этапам → автопроверка → одобрение.</div>
+    <div class="ex-cell">Сбои: плохое фото, нет интернета на стройке (офлайн). Цифры: открытий с 1-й попытки ↑, срок открытия ↓.</div>
+
+    <div class="ex-lbl">Сделка ипотеки<small>Домклик</small></div>
+    <div class="ex-cell">Покупатель, продавец, 2 риелтора, менеджер банка. Без всех документов сделку не назначат.</div>
+    <div class="ex-cell">Сейчас: все шлют сканы вразнобой, не видно, кого ждём и почему документ отклонили.</div>
+    <div class="ex-cell">Берём: сбор и проверку обязательных документов. На потом: запись в отделение.</div>
+    <div class="ex-cell">Общий экран-трекер со статусом по каждой роли + мгновенная проверка качества скана + кнопка «Напомнить».</div>
+    <div class="ex-cell">Сбои: просрочилась справка, продавец без смартфона (загрузит риелтор). Цифры: срок до сделки ↓, отказов банка ↓.</div>
+
+    <div class="ex-lbl">Random Coffee<small>Внутренний веб</small></div>
+    <div class="ex-cell">Сотрудник, новичок, коллега из другого отдела, HR. Цель — знакомства между командами.</div>
+    <div class="ex-cell">Сейчас: люди стесняются писать первыми или пары подбираются и никто не доходит до встречи.</div>
+    <div class="ex-cell">Берём: запись и назначение 1 встречи в неделю. На потом: групповые встречи и статистика HR.</div>
+    <div class="ex-cell">1-клик участие + выбор тем/отделов → автоподбор пары → готовые слоты из календаря → 3 темы-ледокола.</div>
+    <div class="ex-cell">Сбои: коллега в отпуске/заболел (авто-переподбор), пропустил встречу. Цифры: % состоявшихся встреч ↑, повторное участие ↑.</div>
+  </div>
+</div>
+</body>
+</html>
