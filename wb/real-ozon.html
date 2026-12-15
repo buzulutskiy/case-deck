@@ -467,6 +467,35 @@
     color: #14532D; border-radius: 8px; padding: 4px 8px; font-size: 11.4px; font-weight: 700; line-height: 1.25;
   }
 
+  /* Speak-aloud cue, 60-min Timer, 60-sec Opening Ritual & Step 6 Feedback Curveball */
+  .say-box {
+    background: #F0F9FF; border: 1px dashed #7DD3FC; border-radius: 10px; padding: 8px 11px;
+    margin: 10px 0 8px; font-size: 12.2px; color: #0C4A6E; line-height: 1.42;
+  }
+  .say-box b { color: #0369A1; }
+  .timer-btn {
+    border: 1px solid var(--border); background: #fff; color: var(--text); border-radius: 9px;
+    padding: 7px 10px; font-size: 12.2px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .timer-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .timer-btn.run { background: #FEF2F2; border-color: #FCA5A5; color: #991B1B; }
+  .timer-btn.ritual-on { background: #EEF2FF; border-color: #818CF8; color: #3730A3; }
+  .ritual-card {
+    background: linear-gradient(135deg, #EEF2FF 0%, #F0FDF4 100%);
+    border: 1.5px solid #A5B4FC; border-radius: 14px; padding: 13px 15px; margin-bottom: 12px;
+    font-size: 12.7px; line-height: 1.48; color: var(--text);
+  }
+  .ritual-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 8px; }
+  .ritual-item { background: rgba(255,255,255,0.88); border: 1px solid #C7D2FE; border-radius: 10px; padding: 9px 11px; }
+  .ritual-item b.rh { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #3730A3; margin-bottom: 4px; }
+  .curve-box {
+    background: linear-gradient(135deg, #FFF7ED 0%, #FEF2F2 100%);
+    border: 1.5px solid #FDBA74; border-radius: 12px; padding: 11px 13px; margin-bottom: 11px;
+    font-size: 13px; color: #7C2D12; line-height: 1.46;
+  }
+  .curve-box b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #C2410C; margin-bottom: 4px; }
+
   @media (max-width: 1020px) {
     .ws-grid { grid-template-columns: 1fr; }
     .board-wrap { position: static; max-height: none; }
@@ -475,7 +504,7 @@
   @media (max-width: 720px) {
     .wrap { padding: 10px 10px 60px; }
     .step-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .board-cols, .modal-body, .t-pick-grid, .q-fbar, .brick-grid { grid-template-columns: 1fr; }
+    .board-cols, .modal-body, .t-pick-grid, .q-fbar, .brick-grid, .ritual-grid { grid-template-columns: 1fr; }
     .dr-sum-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
@@ -626,6 +655,92 @@ function renderModal() {
   `;
 }
 
+let showRitual = false;
+let tmSec = 3600;
+let tmOn = false;
+let tmInt = null;
+
+function fmtTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+function toggleTimer() {
+  tmOn = !tmOn;
+  if (tmOn) {
+    tmInt = setInterval(() => {
+      if (tmSec > 0) tmSec--;
+      else { tmOn = false; clearInterval(tmInt); }
+      const el = document.getElementById('tmDisp');
+      if (el) el.textContent = fmtTime(tmSec);
+    }, 1000);
+  } else if (tmInt) {
+    clearInterval(tmInt); tmInt = null;
+  }
+  render();
+}
+function resetTimer() {
+  if (tmInt) { clearInterval(tmInt); tmInt = null; }
+  tmOn = false; tmSec = 3600;
+  render();
+}
+function toggleRitual() { showRitual = !showRitual; render(); }
+
+const SAY_ALOUD = {
+  1: '«Я вижу в задаче три главных сигнала — выношу их в Колонку 1. Прежде чем предлагать решения, задам по ним пару уточняющих вопросов.»',
+  2: '«Спасибо, картина стала яснее! Не буду закапываться в детали — сейчас сожму ответы в главную пробку и рамки, и мы сверимся.»',
+  3: '«Правильно ли я понял: главная пробка здесь, а на этот час берём этот кусок и остальное откладываем? Если да — переходим к решениям.»',
+  4: '«Не хочу влюбляться в первую мысль: вот простая заплатка (не вылечит), вот стартовое решение из 3 кирпичиков, а вот что отложим на 2-й этап.»',
+  5: '«Вот путь человека по 5 шагам на стикерах от входа до результата. Подскажите, ничего важного не упустил по процессу?»',
+  6: '«У нас подходит время — подведу итог: выбрали это решение, учли сбои и померим по 3 простым цифрам. Есть ли у вас вопросы ко мне?»',
+};
+function renderSay(stepNum) {
+  return `<div class="say-box"><b>🗣 Проговори вслух перед переходом:</b> ${SAY_ALOUD[stepNum]}</div>`;
+}
+
+function splitEdge(edge) {
+  for (const sep of [' → ', ' — ', ': ']) {
+    const idx = edge.indexOf(sep);
+    if (idx > 0) return { prob: edge.slice(0, idx).trim(), fix: edge.slice(idx + sep.length).trim() };
+  }
+  return { prob: edge, fix: 'добавим отдельный запасной сценарий, чтобы человек не застрял' };
+}
+
+function buildCurveball(c) {
+  const e = splitEdge(c.edges[0] || '');
+  const b0 = (c.bricks && c.bricks.good && c.bricks.good[0]) ? c.bricks.good[0].t : 'главный шаг старта';
+  const probLow = (e.prob.charAt(0).toLowerCase() + e.prob.slice(1)).replace(/[.?!]+$/, '');
+  const fixLow = (e.fix.charAt(0).toLowerCase() + e.fix.slice(1)).replace(/[.?!]+$/, '');
+  const prompts = [
+    `Настя перебивает: «Стоп, звучит логично, но у разработки есть всего 3 недели, а не 3 месяца — всё сразу мы не успеем. Плюс что будет, если случится: ${probLow}?»`,
+    `Вадим проверяет на прочность: «Давай представим, что бизнес просит запуститься вдвое быстрее, а на практике обязательно всплывёт: ${probLow}. Как перестроишься?»`,
+    `Настя даёт фидбэк: «Ход мысли нравится, но кажется, мы берём слишком много за раз. Давай урежем до самого главного и отдельно закроем риск: ${probLow}. Что предложишь?»`,
+  ];
+  return {
+    prompt: prompts[c.num % 3],
+    opts: shuffle([
+      {
+        key: 'pivot',
+        ok: true,
+        t: `«Отличное замечание, спасибо! Тогда на 1-й запуск оставляем главное — «${b0}», а этот сбой закрываем так: ${fixLow}. Остальное честно выносим на 2-й этап.»`,
+        why: 'Точно! Интервьюер проверяет, как с тобой будет работаться в команде: ты услышал ограничение, не ушёл в глухую защиту и спокойно перестроил решение на ходу.',
+      },
+      {
+        key: 'rigid',
+        ok: false,
+        t: `«Нет, если урезать или менять схему — вся задумка потеряет смысл. Давайте не упрощать, а делать всё целиком, иначе пользователи всё равно будут жаловаться.»`,
+        why: 'Красный флаг лида (из интервью дизайн-лида Т-Банка): упрямо гнуть свою линию и не слышать фидбэк — главный повод для отказа, даже если сама идея неплохая.',
+      },
+      {
+        key: 'freeze',
+        ok: false,
+        t: `«Ой, я про этот случай совсем не подумал… Похоже, моя схема вообще не подходит. Давайте сотрём все стикеры и попробуем придумать что-то другое с нуля.»`,
+        why: 'Нельзя ломать всё решение на 50-й минуте! На вайтборде не ждут идеального ответа — ждут спокойную докрутку уже собранной схемы под новое ограничение.',
+      },
+    ]),
+  };
+}
+
 const Q_FORMULAS = {
   how:   { icon: '🔍', short: 'Как сейчас / 80% поломок', hint: 'Как делают руками и что ломается чаще всего?' },
   who:   { icon: '👤', short: 'Кто и в какой момент?',    hint: 'Кто отвечает за шаг и когда узнаёт о беде?' },
@@ -682,6 +797,7 @@ function initDrill(c) {
     { role: 'later', t: c.ideas.later },
   ]);
   const stickyOpts = shuffle(c.stickies.map((s, i) => ({ idx: i, text: stripNum(s), full: s })));
+  const s6Curve = buildCurveball(c);
 
   dr = {
     caseId: c.id,
@@ -696,6 +812,7 @@ function initDrill(c) {
     s4Phase: brickOpts.length ? 'bricks' : 'ideas',
     s4Opts: ideaOpts, s4Map: {},
     s5Opts: stickyOpts, s5Order: [],
+    s6Curve, s6Sel: null,
   };
 }
 
@@ -864,10 +981,18 @@ function checkS5() {
   render();
 }
 
-function finishS6() {
+function pickS6Curve(key) { if (!dr.checked[6]) { dr.s6Sel = key; render(); } }
+function checkS6Curve() {
+  if (!dr.s6Sel || dr.checked[6]) return;
+  const ok = dr.s6Curve.opts.find(o => o.key === dr.s6Sel)?.ok;
   dr.checked[6] = true;
-  dr.passed[6] = true;
-  const score = [1,2,3,4,5].filter(n => dr.passed[n]).length;
+  dr.passed[6] = !!ok;
+  render();
+}
+
+function finishS6() {
+  if (!dr.checked[6]) { dr.checked[6] = true; dr.passed[6] = true; }
+  const score = [1,2,3,4,5,6].filter(n => dr.passed[n]).length;
   const prev = scoreMap[dr.caseId];
   scoreMap[dr.caseId] = prev != null ? Math.max(prev, score) : score;
   readMap[dr.caseId] = true;
@@ -947,7 +1072,7 @@ function renderRightBoard(c) {
   const r3 = caseView === 'walk' ? walkStep >= 3 : !!dr.checked[3];
   const r4 = caseView === 'walk' ? walkStep >= 4 : !!dr.checked[4];
   const r5 = caseView === 'walk' ? walkStep >= 5 : !!dr.checked[5];
-  const r6 = caseView === 'walk' ? walkStep >= 6 : (dr.step >= 6 || !!dr.checked[6]);
+  const r6 = caseView === 'walk' ? walkStep >= 6 : !!dr.checked[6];
   const curS = caseView === 'walk' ? walkStep : dr.step;
 
   return `
@@ -1263,6 +1388,7 @@ function renderLeftDrill(c) {
               </div>
             `).join('')}
           </div>
+          ${renderSay(1)}
           <div class="btn-bar">
             <span></span>
             <button class="btn pri" onclick="nextDrillStep()">Шаг 2: Выбрать 3 вопроса Вадиму и Насте →</button>
@@ -1313,15 +1439,17 @@ function renderLeftDrill(c) {
         </div>
 
         <details style="margin-bottom:10px;background:#F8FAFC;border:1px solid var(--border);border-radius:10px;padding:7px 11px;font-size:12.2px">
-          <summary style="font-weight:800;color:var(--text2);cursor:pointer">🛟 Ступор? 4 универсальных вопроса (на любую задачу)</summary>
+          <summary style="font-weight:800;color:var(--text2);cursor:pointer">🛟 Правило 5–7 вопросов: 3 из зацепок + 2 универсальных (и стоп анализу на 10-й минуте!)</summary>
           <div style="margin-top:5px;color:var(--text2);line-height:1.48">
             • 🔍 «Как люди сейчас это делают руками — шаг за шагом, и из-за чего 80% поломок?»<br>
             • 👤 «Кто именно отвечает за этот шаг и в какой момент узнаёт о проблеме?»<br>
             • 🧱 «Какие тут жёсткие стены: что точно нельзя менять (закон, сроки, железо)?»<br>
-            • ⚙️ «Что система уже знает сама и может подставить без ручного ввода?»
+            • ⚙️ «Что система уже знает сама и может подставить без ручного ввода?»<br>
+            <b style="color:#B45309">⏱ Важно:</b> на 10-й минуте сам останови вопросы и переходи к Шагу 3 — главная ловушка на вайтборде это закопаться в анализ!
           </div>
         </details>
 
+        ${allDone ? renderSay(2) : ''}
         <div class="btn-bar">
           <button class="btn" onclick="goDrillStep(1)">← Шаг 1</button>
           ${!hObj.checked
@@ -1368,6 +1496,7 @@ function renderLeftDrill(c) {
           }).join('')}
         </div>
 
+        ${done ? renderSay(3) : ''}
         <div class="btn-bar">
           <button class="btn" onclick="goDrillStep(2)">← Шаг 2</button>
           ${!done
@@ -1468,6 +1597,7 @@ function renderLeftDrill(c) {
               </div>`;
             }).join('')}
           </div>
+          ${done ? renderSay(4) : ''}
           <div class="btn-bar">
             <button class="btn" onclick="${hasBricks ? "setS4Phase('bricks')" : "goDrillStep(3)"}">${hasBricks ? '← К кирпичикам 4А' : '← Шаг 3'}</button>
             ${!done
@@ -1498,6 +1628,7 @@ function renderLeftDrill(c) {
             </button>`;
           }).join('')}
         </div>
+        ${done ? renderSay(5) : ''}
         <div class="btn-bar">
           <div style="display:flex;gap:6px">
             <button class="btn" onclick="goDrillStep(4)">← Шаг 4</button>
@@ -1510,34 +1641,59 @@ function renderLeftDrill(c) {
       </div>
     `;
   } else if (dr.step === 6) {
+    const done = !!dr.checked[6];
     body = `
       <div class="card active-step">
         <div class="step-hdr">
-          <span class="step-kicker">Шаг 6 из 6 · Финальная защита: сбои и цифры для Вадима</span>
-          <span class="pill g">Последний штрих</span>
+          <span class="step-kicker">Шаг 6 из 6 · ⚡ Вброс от лида (проверка на фидбэк) и финал</span>
+          <span class="pill ${done ? (dr.passed[6] ? 'g' : 'a') : 'a'}">${done ? (dr.passed[6] ? '✓ Гибкость показана' : 'Разобрали вброс') : 'Самый частый тест лидов'}</span>
         </div>
-        <div class="coach-box"><b>🧭 Посмотри на Колонку 6 справа:</b> Проговори вслух 2 крайних случая («что может пойти не так») и 3 простые цифры пользы — и нажимай «Завершить проверку», чтобы сохранить результат!</div>
-        <div class="kv-stack">
-          <div class="kv" style="background:var(--amber-bg);border-color:var(--amber-bd);color:#78350F"><b>⚠️ Что сломается и как лечим</b>${c.edges.map(e => '• ' + linkTerms(e)).join('<br>')}</div>
-          <div class="kv green"><b>📊 3 простые цифры пользы</b>${c.metrics.map(m => '✓ ' + linkTerms(m)).join('<br>')}</div>
+
+        <div class="curve-box">
+          <b>⚡ Живой вброс на 48-й минуте (проверка, слышишь ли фидбэк):</b>
+          ${linkTerms(dr.s6Curve.prompt)}
         </div>
+
+        <p class="step-sub">Как лучше ответить Вадиму и Насте прямо сейчас? (1 сильная реакция + 2 частых красных флага):</p>
+        <div class="dr-opts">
+          ${dr.s6Curve.opts.map(o => {
+            const isSel = dr.s6Sel === o.key;
+            let cls = isSel ? 'sel' : '';
+            if (done) cls = o.ok ? 'good' : (isSel ? 'bad' : '');
+            return `<button class="dr-opt ${cls}" ${done ? 'disabled' : ''} onclick="pickS6Curve('${o.key}')">
+              <span class="dr-chk">${done ? (o.ok ? '✓' : (isSel ? '✕' : '')) : (isSel ? '●' : '')}</span>
+              <span>${o.t}${done ? `<span class="dr-why">${o.ok ? '✓ Почему это заходит лидам: ' : '✕ Почему это красный флаг: '}${o.why}</span>` : ''}</span>
+            </button>`;
+          }).join('')}
+        </div>
+
+        ${done ? `
+          <div class="kv-stack">
+            <div class="kv" style="background:var(--amber-bg);border-color:var(--amber-bd);color:#78350F"><b>⚠️ Что сломается и как лечим (Колонка 6)</b>${c.edges.map(e => '• ' + linkTerms(e)).join('<br>')}</div>
+            <div class="kv green"><b>📊 3 простые цифры пользы для Вадима</b>${c.metrics.map(m => '✓ ' + linkTerms(m)).join('<br>')}</div>
+          </div>
+          ${renderSay(6)}
+        ` : ''}
+
         <div class="btn-bar">
           <button class="btn" onclick="goDrillStep(5)">← Шаг 5</button>
-          <button class="btn pri" onclick="finishS6()">✓ Завершить проверку и сохранить счёт</button>
+          ${!done
+            ? `<button class="btn pri" ${!dr.s6Sel ? 'disabled' : ''} onclick="checkS6Curve()">Ответить на вброс и открыть итог →</button>`
+            : `<button class="btn pri" onclick="finishS6()">✓ Завершить кейс и сохранить счёт</button>`}
         </div>
       </div>
     `;
   } else {
-    const score = [1,2,3,4,5].filter(n => dr.passed[n]).length;
+    const score = [1,2,3,4,5,6].filter(n => dr.passed[n]).length;
     body = `
       <div class="dr-summary">
         <div class="pills">
           <span class="pill g">✓ Вся доска собрана!</span>
-          <span class="pill">Результат: ${score} из 5 шагов с первой попытки</span>
+          <span class="pill">Результат: ${score} из 6 шагов с первой попытки</span>
         </div>
-        <h3 style="margin:4px 0 6px;font-size:18px">${score >= 4 ? 'Отличный проход! Логика этого кейса уже твоя.' : 'Хорошая тренировка — разбор ошибок выше и полная доска справа всё закрепили.'}</h3>
+        <h3 style="margin:4px 0 6px;font-size:18px">${score >= 5 ? 'Отличный проход! Логика и реакция на фидбэк уже на автомате.' : 'Хорошая тренировка — разбор ошибок выше и полная доска справа всё закрепили.'}</h3>
         <div class="dr-sum-grid">
-          ${steps.slice(0, 5).map((lbl, i) => {
+          ${steps.map((lbl, i) => {
             const ok = !!dr.passed[i + 1];
             return `<div class="dr-sum-item ${ok ? 'ok' : 'miss'}">${ok ? '✓' : '↺'} ${lbl}</div>`;
           }).join('')}
@@ -1594,7 +1750,7 @@ function renderStudy() {
               <optgroup label="${t.icon} ${t.short}">
                 ${list.filter(x => x.trId === t.id).map(x => {
                   const tag = x.origin === 'b2e' ? '🏢' : x.origin === 'ord' ? '⚖️' : x.origin === 'real' ? '🔥' : '🎯';
-                  const st = scoreMap[x.id] != null ? ` ✓ (${scoreMap[x.id]}/5)` : readMap[x.id] ? ' ✓' : '';
+                  const st = scoreMap[x.id] != null ? ` ✓ (${scoreMap[x.id]}/6)` : readMap[x.id] ? ' ✓' : '';
                   return `<option value="${x.id}" ${x.id === c.id ? 'selected' : ''}>${x.num}. ${tag} ${x.title}${st}</option>`;
                 }).join('')}
               </optgroup>
@@ -1602,9 +1758,35 @@ function renderStudy() {
           </select>
           <button class="nav-btn" ${idx <= 0 ? 'disabled' : ''} onclick="stepCase(-1)">← Пред.</button>
           <button class="nav-btn" ${idx >= list.length - 1 ? 'disabled' : ''} onclick="stepCase(1)">След. →</button>
+          <button class="timer-btn ${showRitual ? 'ritual-on' : ''}" onclick="toggleRitual()">🚀 Старт (60 сек)</button>
+          <button class="timer-btn ${tmOn ? 'run' : ''}" onclick="toggleTimer()" title="Запустить или поставить на паузу таймер созвона на 60 минут">${tmOn ? '⏸' : '⏱'} <span id="tmDisp">${fmtTime(tmSec)}</span></button>
+          ${tmSec < 3600 ? `<button class="nav-btn" style="padding:7px 8px" onclick="resetTimer()" title="Сбросить таймер на 60:00">↺</button>` : ''}
         </div>
       </div>
     </div>
+
+    ${showRitual ? `
+      <div class="ritual-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+          <b style="font-size:13.8px;color:#312E81">🚀 Первые 60 секунд созвона — скажи это вслух до начала разбора</b>
+          <button class="nav-btn" style="padding:4px 9px;font-size:11.5px" onclick="toggleRitual()">Скрыть ✕</button>
+        </div>
+        <div class="ritual-grid">
+          <div class="ritual-item">
+            <b class="rh">1. Настрой (антистресс)</b>
+            «Это не экзамен, где на меня смотрят сверху — мы <strong>одна команда</strong> на рабочей планёрке и вместе чиним задачу.»
+          </div>
+          <div class="ritual-item">
+            <b class="rh">2. План и тайминг вслух</b>
+            «Давайте договоримся на час: <strong>10 мин</strong> — разберу задачу и задам вопросы, <strong>10 мин</strong> — зафиксируем пробку и рамки, <strong>25 мин</strong> — соберём решение и 5 стикеров, <strong>10 мин</strong> — сбои, цифры и итог. Окей?»
+          </div>
+          <div class="ritual-item">
+            <b class="rh">3. Если словил паузу</b>
+            Не молчи впустую — просто скажи спокойно: <i>«Дайте мне 20 секунд молча собрать мысль — и я сразу озвучу»</i>. Лиды сами так делают, это абсолютно ок!
+          </div>
+        </div>
+      </div>
+    ` : ''}
 
     <div class="ws-grid">
       <div class="left-col">
@@ -1614,7 +1796,7 @@ function renderStudy() {
             <span class="pill ${c.origin === 'b2e' ? 'b2e' : c.origin === 'ord' ? 'ord' : c.origin === 'real' ? 'real' : 'p'}">${c.origin === 'b2e' ? '🏢 B2E · Сотрудники' : c.origin === 'ord' ? '⚖️ Ozon ОРД' : c.origin === 'real' ? '🔥 Релиз Ozon' : '🎯 Вайтборд'}</span>
             <span class="pill p">${c.product}</span>
             <span class="pill a">🎭 ${c.briefStyle}</span>
-            ${scoreMap[c.id] != null ? `<span class="pill g">✓ Проверен: ${scoreMap[c.id]}/5</span>` : ''}
+            ${scoreMap[c.id] != null ? `<span class="pill g">✓ Проверен: ${scoreMap[c.id]}/6</span>` : ''}
           </div>
           <h2 class="case-title">${c.title}</h2>
           ${(caseView === 'walk' && walkStep > 1) || (caseView === 'drill' && dr && dr.step > 1 && dr.step <= 6) ? `
@@ -1730,6 +1912,7 @@ if (_qp.get('bricks') && dr.step === 4 && dr.s4Bricks.length) {
     dr.s4BricksDone = true; dr.s4BricksPassed = true; dr.s4Phase = 'ideas';
   }
 }
+if (_qp.get('ritual') === '1') { showRitual = true; }
 if (_qp.get('glossary') === '1') { glOpen = true; }
 render();
 if (glOpen) renderModal();
