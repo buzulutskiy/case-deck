@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0F1117" />
-  <title>Ozon B2E · Тренажёр Вайтборда</title>
+  <meta name="theme-color" content="#0D0F14" />
+  <title>Тренажёр Вайтборда · 6 навыков</title>
   <style>
     :root {
       --bg: #0D0F14;
@@ -31,46 +31,35 @@
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0; padding: 0;
-      width: 100%;
-      overflow-x: hidden;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 15px;
-      line-height: 1.48;
+      margin: 0; padding: 0; width: 100%; overflow-x: hidden;
+      background: var(--bg); color: var(--ink);
+      font-family: var(--sans); font-size: 15px; line-height: 1.46;
       min-height: 100dvh;
     }
     button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
 
     .app {
-      width: 100%;
-      max-width: 560px;
-      margin: 0 auto;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      padding: 0 16px calc(84px + env(safe-area-inset-bottom));
+      width: 100%; max-width: 560px; margin: 0 auto; min-height: 100dvh;
+      display: flex; flex-direction: column;
+      padding: 0 16px calc(86px + env(safe-area-inset-bottom));
     }
 
-    /* Top App Header */
+    /* Top Header */
     .hdr {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(13, 15, 20, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      padding: calc(12px + env(safe-area-inset-top)) 0 12px;
+      background: rgba(13, 15, 20, 0.9);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
       border-bottom: 1px solid var(--line);
-      margin: 0 -16px 16px;
-      padding-left: 16px; padding-right: 16px;
+      margin: 0 -16px 14px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    .hdr-brand { display: flex; align-items: center; gap: 10px; }
+    .hdr-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .hdr-logo {
-      width: 34px; height: 34px; border-radius: 10px;
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
       background: linear-gradient(135deg, #005BFF 0%, #6D28D9 100%);
       display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 15px; color: #fff; flex-shrink: 0;
+      font-weight: 700; font-size: 14px; color: #fff;
     }
     .hdr-title { font-weight: 600; font-size: 15px; line-height: 1.2; }
     .hdr-sub { font-size: 12px; color: var(--muted); }
@@ -78,85 +67,93 @@
       display: inline-flex; align-items: center; gap: 5px;
       background: var(--surface-2); border: 1px solid var(--line);
       padding: 5px 11px; border-radius: 999px;
-      font-size: 12.5px; font-weight: 600; color: #FDE68A;
-      white-space: nowrap;
+      font-size: 12.5px; font-weight: 600; color: #FDE68A; white-space: nowrap;
     }
 
-    /* Hero banner */
-    .hero-card {
-      background: linear-gradient(145deg, rgba(0, 91, 255, 0.16) 0%, rgba(139, 92, 246, 0.12) 100%);
+    /* Skill Map Dashboard */
+    .dash {
+      background: linear-gradient(145deg, rgba(0, 91, 255, 0.14) 0%, rgba(139, 92, 246, 0.11) 100%);
       border: 1px solid rgba(99, 132, 255, 0.28);
       border-radius: var(--radius);
-      padding: 16px 18px;
-      margin-bottom: 18px;
+      padding: 15px 16px;
+      margin-bottom: 16px;
     }
-    .hero-tag {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
-      color: #93C5FD; margin-bottom: 6px;
+    .dash-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .dash-h { font-size: 17px; font-weight: 700; margin: 0; letter-spacing: -0.015em; }
+    .dash-pct { font-size: 13px; font-weight: 700; color: #93C5FD; }
+    .dash-p { font-size: 13px; color: var(--sub); margin: 0 0 12px; }
+    .radar-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px;
     }
-    .hero-h { font-size: 19px; font-weight: 700; line-height: 1.25; margin: 0 0 6px; letter-spacing: -0.02em; }
-    .hero-p { font-size: 13.5px; color: var(--sub); margin: 0 0 12px; }
-    .formula-row {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-    }
-    .f-chip {
+    .r-pill {
       min-width: 0;
       background: rgba(13, 15, 20, 0.65);
       border: 1px solid var(--line);
-      border-radius: 10px; padding: 8px 6px; text-align: center;
+      border-radius: 10px;
+      padding: 7px 8px;
+      text-align: left;
     }
-    .f-chip b { display: block; font-size: 12.5px; color: #fff; }
-    .f-chip span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .r-pill.st-ok { border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.1); }
+    .r-pill.st-mid { border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.1); }
+    .r-pill.st-weak { border-color: rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.1); }
+    .r-pill-top { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+    .r-pill b { display: block; font-size: 11.8px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .smart-btn {
+      width: 100%; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, #005BFF 0%, #5B21B6 100%);
+      color: #fff; font-size: 14px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
 
-    /* Lesson path cards */
+    /* Section title & Cards */
     .sec-label {
-      font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
-      color: var(--muted); margin: 18px 0 10px;
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin: 14px 0 9px;
+      display: flex; align-items: center; justify-content: space-between;
     }
-    .lesson-list { display: flex; flex-direction: column; gap: 11px; }
-    .l-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 15px 16px;
-      text-align: left; width: 100%;
-      display: flex; align-items: flex-start; gap: 14px;
-      transition: border-color .15s, transform .1s, background .15s;
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 14px 15px; text-align: left; width: 100%;
+      display: flex; align-items: flex-start; gap: 13px;
+      transition: border-color .15s, background .15s, transform .1s;
     }
-    .l-card:active { transform: scale(0.99); }
-    .l-card:hover { border-color: var(--line-hi); background: var(--surface-2); }
-    .l-card.done { border-color: rgba(34, 197, 94, 0.35); }
-    .l-num {
-      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+    .card:active { transform: scale(0.99); }
+    .card:hover { border-color: var(--line-hi); background: var(--surface-2); }
+    .card.st-ok { border-color: rgba(34, 197, 94, 0.38); }
+    .card.st-weak { border-color: rgba(239, 68, 68, 0.42); }
+    .c-num {
+      width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
       font-weight: 700; font-size: 15px;
-      background: var(--surface-2); border: 1px solid var(--line); color: var(--ink);
+      background: var(--surface-2); border: 1px solid var(--line);
     }
-    .l-card.done .l-num { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.4); color: #86EFAC; }
-    .l-body { flex: 1; min-width: 0; }
-    .l-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-    .l-lvl {
+    .card.st-ok .c-num { background: var(--green-soft); border-color: rgba(34, 197, 94, 0.45); color: #86EFAC; }
+    .card.st-mid .c-num { background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.45); color: #FCD34D; }
+    .card.st-weak .c-num { background: var(--red-soft); border-color: rgba(239, 68, 68, 0.45); color: #FCA5A5; }
+    .c-body { flex: 1; min-width: 0; }
+    .c-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .tag {
       font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
       background: var(--ozon-soft); color: #93C5FD;
     }
-    .l-lvl.ord { background: var(--purple-soft); color: #C4B5FD; }
-    .l-lvl.blitz { background: var(--amber-soft); color: #FCD34D; }
-    .l-time { font-size: 11.5px; color: var(--muted); }
-    .l-title { font-size: 15.5px; font-weight: 600; color: var(--ink); line-height: 1.3; margin-bottom: 4px; }
-    .l-desc { font-size: 13px; color: var(--sub); line-height: 1.4; }
-    .l-prog {
-      margin-top: 9px; height: 4px; border-radius: 99px; background: var(--surface-3); overflow: hidden;
-    }
-    .l-prog > i { display: block; height: 100%; background: var(--green); border-radius: 99px; transition: width .3s; }
+    .tag.p { background: var(--purple-soft); color: #C4B5FD; }
+    .tag.g { background: var(--green-soft); color: #86EFAC; }
+    .tag.a { background: var(--amber-soft); color: #FCD34D; }
+    .tag.r { background: var(--red-soft); color: #FCA5A5; }
+    .c-meta { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+    .c-title { font-size: 15.2px; font-weight: 600; color: var(--ink); line-height: 1.3; margin-bottom: 3px; }
+    .c-desc { font-size: 13px; color: var(--sub); line-height: 1.38; }
+    .c-bar { margin-top: 8px; height: 4px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+    .c-bar > i { display: block; height: 100%; border-radius: 99px; transition: width .3s; }
 
-    /* Lesson View */
+    /* Active Drill / Lesson View */
     .quiz-top {
-      display: flex; align-items: center; gap: 12px;
-      padding: calc(12px + env(safe-area-inset-top)) 0 12px;
+      display: flex; align-items: center; gap: 11px;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
       position: sticky; top: 0; z-index: 25;
-      background: rgba(13, 15, 20, 0.92); backdrop-filter: blur(12px);
-      margin: 0 -16px 12px; padding-left: 16px; padding-right: 16px;
+      background: rgba(13, 15, 20, 0.94); backdrop-filter: blur(12px);
+      margin: 0 -16px 12px;
       border-bottom: 1px solid var(--line);
     }
     .icon-btn {
@@ -168,107 +165,94 @@
     .bar-fill { height: 100%; background: linear-gradient(90deg, #005BFF, #8B5CF6); border-radius: 999px; transition: width .3s ease; }
     .step-cnt { font-size: 12.5px; font-weight: 600; color: var(--sub); white-space: nowrap; }
 
-    /* Live FigJam-style Mini Whiteboard */
+    /* Adaptive Repeat Banner */
+    .rep-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--amber-soft); color: #FCD34D; margin-bottom: 9px; margin-right: 6px;
+    }
+    .stage-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 9px;
+      background: var(--ozon-soft); color: #93C5FD;
+    }
+    .stage-pill.s2 { background: var(--purple-soft); color: #DDD6FE; }
+    .stage-pill.s3 { background: var(--green-soft); color: #86EFAC; }
+
+    /* Rule micro-banner inside Skill Drill */
+    .rule-strip {
+      background: rgba(0, 91, 255, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.25);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 13px; color: #DBEAFE; line-height: 1.4;
+    }
+    .rule-strip b { color: #fff; }
+
+    /* Live FigJam Mini Board */
     .wb-box {
       background: #12151E;
       background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
       background-size: 16px 16px;
       border: 1px solid var(--line-hi);
       border-radius: var(--radius);
-      padding: 12px;
-      margin-bottom: 14px;
+      padding: 11px;
+      margin-bottom: 12px;
     }
-    .wb-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 10px;
-    }
+    .wb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
     .wb-title {
-      font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
       color: var(--sub); display: flex; align-items: center; gap: 6px;
     }
-    .wb-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
-    .wb-toggle {
-      font-size: 12px; color: #93C5FD; padding: 3px 9px; border-radius: 99px;
-      background: rgba(0, 91, 255, 0.14);
-    }
-    .wb-cols {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-    }
+    .wb-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .wb-toggle { font-size: 11.5px; color: #93C5FD; padding: 3px 9px; border-radius: 99px; background: rgba(0, 91, 255, 0.14); }
+    .wb-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .wb-col {
-      min-width: 0;
-      background: rgba(21, 25, 34, 0.85);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 8px;
-      min-height: 76px;
-      display: flex; flex-direction: column; gap: 6px;
+      min-width: 0; background: rgba(21, 25, 34, 0.85); border: 1px solid var(--line);
+      border-radius: 9px; padding: 6px; min-height: 64px; display: flex; flex-direction: column; gap: 5px;
     }
-    .wb-col.active { border-color: rgba(139, 92, 246, 0.6); background: rgba(139, 92, 246, 0.08); }
-    .wb-col-h {
-      font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
-      color: var(--muted); padding-bottom: 4px; border-bottom: 1px dashed var(--line);
-    }
+    .wb-col.active { border-color: rgba(139, 92, 246, 0.65); background: rgba(139, 92, 246, 0.09); }
+    .wb-col-h { font-size: 9.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); padding-bottom: 3px; border-bottom: 1px dashed var(--line); }
     .wb-col.active .wb-col-h { color: #C4B5FD; }
     .sticky {
-      font-size: 11.2px; line-height: 1.32; font-weight: 500;
-      padding: 6px 7px; border-radius: 6px;
-      animation: pop .28s ease;
-      word-break: break-word;
+      font-size: 10.5px; line-height: 1.3; font-weight: 500;
+      padding: 5px 6px; border-radius: 6px; animation: pop .25s ease; word-break: break-word;
     }
     .sticky.y { background: #FEF08A; color: #1F2430; }
     .sticky.b { background: #BFDBFE; color: #172554; }
     .sticky.p { background: #DDD6FE; color: #2E1065; }
     .sticky.g { background: #BBF7D0; color: #052E16; }
     .sticky.r { background: #FECACA; color: #450A0A; }
-    .wb-empty { font-size: 11px; color: #525B6E; font-style: italic; padding-top: 4px; }
-    @keyframes pop { from { opacity: 0; transform: scale(0.92) translateY(4px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .wb-empty { font-size: 10.5px; color: #525B6E; font-style: italic; }
+    @keyframes pop { from { opacity: 0; transform: scale(0.94) translateY(4px); } to { opacity: 1; transform: scale(1) translateY(0); } }
 
-    /* Step badge + Prompt card */
-    .stage-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
-      padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
-      background: var(--purple-soft); color: #DDD6FE;
+    /* Prompt Card */
+    .prompt-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 15px 16px; margin-bottom: 13px;
     }
-    .stage-pill.s1 { background: var(--ozon-soft); color: #93C5FD; }
-    .stage-pill.s2 { background: var(--purple-soft); color: #DDD6FE; }
-    .stage-pill.s3 { background: var(--green-soft); color: #86EFAC; }
-
-    .speaker-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 15px 16px;
-      margin-bottom: 14px;
-    }
-    .speaker-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .sp-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
     .sp-ava {
-      width: 30px; height: 30px; border-radius: 50%;
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 13px; color: #fff; flex-shrink: 0;
+      font-weight: 700; font-size: 12.5px; color: #fff; background: #005BFF;
     }
-    .sp-ava.vadim { background: #005BFF; }
     .sp-ava.nastya { background: #7C3AED; }
-    .sp-ava.coach { background: #059669; }
+    .sp-ava.sit { background: #059669; }
     .sp-name { font-weight: 600; font-size: 13.5px; }
     .sp-role { font-size: 11.5px; color: var(--muted); }
-    .sp-quote { font-size: 15px; color: var(--ink); line-height: 1.48; margin: 0; }
-    .sp-q {
-      margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line);
-      font-size: 14px; font-weight: 600; color: #E2E8F0;
-    }
+    .pr-txt { font-size: 14.8px; color: var(--ink); line-height: 1.46; margin: 0; }
+    .pr-q { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 600; color: #E2E8F0; }
 
     /* Options */
-    .opts { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .opts { display: flex; flex-direction: column; gap: 9px; margin-bottom: 13px; }
     .opt {
       width: 100%; text-align: left;
-      background: var(--surface);
-      border: 1.5px solid var(--line);
-      border-radius: 14px;
-      padding: 13px 15px;
-      font-size: 14px; line-height: 1.42; color: var(--ink);
-      display: flex; align-items: flex-start; gap: 11px;
-      transition: all .15s;
+      background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px;
+      padding: 12px 14px; font-size: 14px; line-height: 1.42; color: var(--ink);
+      display: flex; align-items: flex-start; gap: 10px; transition: all .15s;
     }
     .opt:hover:not(:disabled) { border-color: var(--line-hi); background: var(--surface-2); }
     .opt-ltr {
@@ -285,129 +269,439 @@
     .opt.mid .opt-ltr { background: var(--amber); color: #1F2430; }
     .opt.dim { opacity: 0.45; }
 
-    /* Feedback panel */
+    /* Feedback */
     .fb {
-      border-radius: var(--radius);
-      padding: 15px 16px;
-      margin-bottom: 16px;
-      border: 1px solid var(--line);
-      animation: pop .22s ease;
+      border-radius: var(--radius); padding: 14px 15px; margin-bottom: 14px;
+      border: 1px solid var(--line); animation: pop .2s ease;
     }
     .fb.good { background: rgba(34, 197, 94, 0.11); border-color: rgba(34, 197, 94, 0.38); }
     .fb.warn { background: rgba(245, 158, 11, 0.11); border-color: rgba(245, 158, 11, 0.38); }
     .fb.bad { background: rgba(239, 68, 68, 0.11); border-color: rgba(239, 68, 68, 0.38); }
-    .fb-h { font-size: 15px; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .fb-h { font-size: 14.5px; font-weight: 700; margin-bottom: 5px; }
     .fb.good .fb-h { color: #86EFAC; }
     .fb.warn .fb-h { color: #FCD34D; }
     .fb.bad .fb-h { color: #FCA5A5; }
-    .fb-txt { font-size: 13.8px; color: var(--ink); line-height: 1.48; margin: 0 0 10px; }
+    .fb-txt { font-size: 13.5px; color: var(--ink); line-height: 1.46; margin: 0 0 9px; }
     .say-box {
-      background: rgba(13, 15, 20, 0.55);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13.2px; color: #E2E8F0; line-height: 1.44;
+      background: rgba(13, 15, 20, 0.58); border: 1px solid var(--line); border-radius: 10px;
+      padding: 9px 11px; font-size: 13px; color: #E2E8F0; line-height: 1.42;
     }
     .say-box b {
-      display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
-      color: #93C5FD; margin-bottom: 4px;
+      display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em;
+      color: #93C5FD; margin-bottom: 3px;
+    }
+    .sticky-preview {
+      margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px;
     }
     .cta-btn {
       width: 100%; height: 48px; border-radius: 14px;
       background: linear-gradient(135deg, #005BFF 0%, #5B21B6 100%);
       color: #fff; font-size: 15px; font-weight: 600;
       display: flex; align-items: center; justify-content: center; gap: 8px;
-      box-shadow: 0 8px 22px rgba(0, 91, 255, 0.25);
     }
-    .cta-btn.sec {
-      background: var(--surface-2); border: 1px solid var(--line-hi); box-shadow: none; margin-top: 10px;
-    }
+    .cta-btn.sec { background: var(--surface-2); border: 1px solid var(--line-hi); margin-top: 9px; }
 
-    /* Summary card */
+    /* Summary */
     .sum-hero {
       text-align: center;
-      background: linear-gradient(155deg, rgba(34, 197, 94, 0.16), rgba(0, 91, 255, 0.14));
+      background: linear-gradient(155deg, rgba(34, 197, 94, 0.15), rgba(0, 91, 255, 0.14));
       border: 1px solid rgba(34, 197, 94, 0.35);
-      border-radius: var(--radius);
-      padding: 22px 18px;
-      margin-bottom: 16px;
+      border-radius: var(--radius); padding: 20px 16px; margin-bottom: 14px;
     }
-    .sum-ico { font-size: 34px; margin-bottom: 6px; }
-    .sum-h { font-size: 20px; font-weight: 700; margin: 0 0 6px; }
+    .sum-h { font-size: 19px; font-weight: 700; margin: 6px 0 5px; }
     .sum-p { font-size: 13.5px; color: var(--sub); margin: 0; }
     .takeaways {
       background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 14px 16px; margin-bottom: 16px;
+      padding: 14px 15px; margin-bottom: 14px;
     }
-    .takeaways h4 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
-    .takeaways ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 13.8px; color: var(--ink); }
+    .takeaways h4 { margin: 0 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .takeaways ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13.6px; }
 
-    /* Cheat-sheet view */
+    /* Cheat-sheet */
     .cs-card {
       background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 15px 16px; margin-bottom: 12px;
+      padding: 14px 15px; margin-bottom: 11px;
     }
-    .cs-card h3 { margin: 0 0 8px; font-size: 15.5px; display: flex; align-items: center; gap: 8px; }
-    .cs-card ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13.8px; color: var(--sub); }
+    .cs-card h3 { margin: 0 0 7px; font-size: 15px; }
+    .cs-card ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; font-size: 13.6px; color: var(--sub); }
     .cs-card b { color: var(--ink); }
     .cs-quote {
-      margin-top: 10px; padding: 9px 12px; border-radius: 10px;
+      margin-top: 9px; padding: 9px 11px; border-radius: 10px;
       background: var(--surface-2); border-left: 3px solid var(--ozon);
-      font-size: 13.3px; color: var(--ink); font-style: italic;
+      font-size: 13.2px; color: var(--ink); font-style: italic;
     }
 
     /* Bottom Navigation */
     .bnav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-      background: rgba(13, 15, 20, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(13, 15, 20, 0.95);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--line);
       padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
     }
-    .bnav-in {
-      max-width: 560px; margin: 0 auto;
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-    }
+    .bnav-in { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .bn-btn {
       display: flex; flex-direction: column; align-items: center; gap: 3px;
-      padding: 6px 8px; border-radius: 12px; color: var(--muted);
-      font-size: 11.5px; font-weight: 600;
+      padding: 6px 8px; border-radius: 12px; color: var(--muted); font-size: 11.5px; font-weight: 600;
     }
     .bn-btn.on { color: #fff; background: var(--surface-2); }
     .bn-btn span { font-size: 17px; line-height: 1; }
-
-    @media (max-width: 440px) {
-      .wb-cols { grid-template-columns: repeat(3, 1fr); gap: 6px; }
-      .wb-col { padding: 6px; min-height: 68px; }
-      .wb-col-h { font-size: 9.5px; }
-      .sticky { font-size: 10.3px; padding: 5px 6px; }
-    }
   </style>
 </head>
 <body>
   <div class="app" id="app"></div>
   <nav class="bnav" id="bnav">
     <div class="bnav-in">
-      <button class="bn-btn on" data-tab="home" onclick="goTab('home')"><span>🎯</span>Уроки</button>
-      <button class="bn-btn" data-tab="sheet" onclick="goTab('sheet')"><span>📋</span>3 шага</button>
-      <button class="bn-btn" data-tab="ozon" onclick="goTab('ozon')"><span>🧭</span>Про Ozon</button>
+      <button class="bn-btn on" data-tab="skills" onclick="goTab('skills')"><span>🧩</span>6 навыков</button>
+      <button class="bn-btn" data-tab="cases" onclick="goTab('cases')"><span>🎯</span>Кейсы Ozon</button>
+      <button class="bn-btn" data-tab="sheet" onclick="goTab('sheet')"><span>📋</span>Шпаргалка</button>
     </div>
   </nav>
 
 <script>
-const LESSONS = [
+// ============================================================
+// PART 1: 6 ADAPTIVE SKILL-BY-SKILL MICRO-LEARNING MODULES
+// Plain everyday Russian, ZERO jargon, repeat-on-mistake!
+// ============================================================
+const SKILLS = [
+  {
+    id: 'sk-1-questions',
+    short: '1. Вопросы',
+    stepLabel: 'Этап 1 · Понять',
+    title: 'Задавать вопросы на старте',
+    desc: 'Учимся не прыгать сразу в решение, а вытаскивать суть, узкое место и ограничения.',
+    rule: '<b>Правило этапа:</b> первые 8–10 минут ты НЕ придумываешь решение. Ты вытаскиваешь 3 вещи: <b>что болит → как делают сейчас → какие ограничения</b>.',
+    col: 0, stageClass: 's1',
+    questions: [
+      {
+        ctx: 'Кофейня в офисе',
+        text: 'Утром в офисной кофейне очередь на 20 минут. Сотрудники опаздывают на встречи, кофейня теряет заказы.',
+        q: 'Какой вопрос поможет быстрее всего найти корень проблемы?',
+        options: [
+          { t: '«Давайте сразу сделаем мобильное приложение для заказа кофе!»', grade: 'bad', fb: 'Ты прыгнул в решение, не узнав, почему именно копится очередь. Вдруг дело вообще не в заказе, а сломалась кофемашина?' },
+          { t: '«На каком именно шаге теряется больше всего времени — при выборе, оплате на кассе или пока варят кофе? И как люди выкручиваются сейчас?»', grade: 'best', fb: 'В точку! Этот вопрос сразу находит узкое место (оплата и выбор на кассе), и решение становится очевидным.', say: '«Где именно главная пробка и как люди справляются сейчас?»', sticky: { color: 'b', text: 'Пробка: оплата и выбор на кассе' } },
+          { t: '«Какой логотип и фирменные цвета у вашей кофейни?»', grade: 'bad', fb: 'Про внешний вид спрашиваем в самую последнюю очередь — на вайтборде без рисования он вообще не нужен.' }
+        ]
+      },
+      {
+        ctx: 'Командировки в компании',
+        text: 'Сотрудники ездят в командировки. Всё в чатах и почте, билеты дорожают, чеки теряются, бухгалтерия злится.',
+        q: 'Что спросишь у заказчика в первую очередь?',
+        options: [
+          { t: '«Что для компании сейчас больнее всего — переплата за дорогие билеты, потерянные чеки или время сотрудников на согласование?»', grade: 'best', fb: 'Отлично! В одной задаче сразу 3 проблемы — этим вопросом ты заставляешь заказчика назвать главную, чтобы не делать всё сразу.', say: '«Какая из этих болей сейчас самая дорогая для компании?»', sticky: { color: 'b', text: 'Главная боль: переплата из-за долгого одобрения' } },
+          { t: '«Сколько страниц должно быть в новом сервисе командировок?»', grade: 'bad', fb: 'Количество страниц — это следствие, а не старт. Сначала нужно понять, что именно мы чиним.' },
+          { t: '«Можно ли купить готовый сервис у другой компании?»', grade: 'mid', fb: 'В реальной жизни хороший вопрос, но на вайтборде задача — показать, как ты сам раскладываешь проблему.' }
+        ]
+      },
+      {
+        ctx: 'Заявки на доступы новичкам',
+        text: 'Новые сотрудники первые 3–5 дней сидят без доступов к рабочим программам, пока начальник и IT переписываются в чатах.',
+        q: 'Какой вопрос про текущие процессы даст тебе главный козырь?',
+        options: [
+          { t: '«А какие кнопки сейчас нажимает IT-специалист?»', grade: 'mid', fb: 'Полезно чуть позже, но сначала важно узнать, откуда вообще стартует процесс и когда компания узнаёт о новом сотруднике.' },
+          { t: '«Почему новички сами не могут зарегистрироваться везде?»', grade: 'bad', fb: 'Звучит как спор, а не вопрос. Лучше спокойно спросить про правила безопасности.' },
+          { t: '«Когда и в какой системе мы заранее узнаём, что выходит новичок? И какие доступы обязательно нужно одобрять вручную по правилам безопасности?»', grade: 'best', fb: 'Супер! Ты сразу находишь, откуда брать данные заранее (за 2 недели до выхода) и какие есть жёсткие запреты.', say: '«Откуда мы заранее узнаём о выходе человека и что нельзя выдавать без ручной проверки?»', sticky: { color: 'y', text: 'Данные в кадрах за 14 дней · нужны одобрения' } }
+        ]
+      },
+      {
+        ctx: 'Сломанная техника в офисе и дома',
+        text: 'У 10 000 сотрудников ломаются ноутбуки, мышки, мониторы. Они пишут в общий чат IT, и замена тянется 2 недели.',
+        q: 'Какой вопрос про ограничения важно задать на старте?',
+        options: [
+          { t: '«Нужно ли чинить сразу и офис, и удалёнщиков по всей стране? И какие сроки на первую версию?»', grade: 'best', fb: 'Сильный ход! Доставка ноутбука курьером в другой город и выдача в офисе — два разных по сложности процесса. Сразу выясняешь границы.', say: '«Берём сразу всю страну или сначала офис? И сколько времени есть на первую версию?»', sticky: { color: 'y', text: 'Ограничение: сроки 1–2 мес, старт с офисов' } },
+          { t: '«Какой марки ноутбуки вы покупаете сотрудникам?»', grade: 'bad', fb: 'Марка ноутбука почти не влияет на логику подачи и отслеживания заявок.' },
+          { t: '«Давайте сделаем карту всех складов страны!»', grade: 'bad', fb: 'Снова прыжок в решение без вопросов про границы задачи.' }
+        ]
+      },
+      {
+        ctx: 'Загрузка отчётных файлов (в духе Ozon ОРД)',
+        text: 'Партнёры каждый месяц загружают таблицы с актами. Если в одной строке ошибка — весь файл отклоняется, люди в панике пишут в поддержку.',
+        q: 'Что спросишь, чтобы понять рамки решения?',
+        options: [
+          { t: '«Давайте сделаем красивую анимацию загрузки файла!»', grade: 'bad', fb: 'Анимация не спасёт от отклонения всего файла и паники перед дедлайном.' },
+          { t: '«Какие ошибки встречаются чаще всего? И умеет ли сервер принимать правильные строки отдельно от ошибочных?»', grade: 'best', fb: 'Идеально простым языком! Ты узнал и частые ошибки людей, и что реально умеет разработка.', say: '«Какие топ-3 ошибки случаются чаще всего и можно ли принимать файл частями?»', sticky: { color: 'b', text: 'Топ ошибок: даты и суммы · сервер умеет частями' } },
+          { t: '«А сколько человек работает в поддержке?»', grade: 'mid', fb: 'Цифра любопытная, но важнее понять сами причины ошибок и возможности сервера.' }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: 'sk-2-scope',
+    short: '2. Рамки',
+    stepLabel: 'Этап 1 · Сузить',
+    title: 'Отрезать лишнее (выбрать главное)',
+    desc: 'Учимся не делать «комбайн на год», а чётко говорить: «Это берём сейчас, это — на потом».',
+    rule: '<b>Правило этапа:</b> за 1 час нельзя решить всё. Выбери <b>1–2 самые острые проблемы</b> в первую версию, а всё остальное честно отложи на стикер <b>«На потом»</b>.',
+    col: 0, stageClass: 's1',
+    questions: [
+      {
+        ctx: 'Гибридный офис',
+        text: 'В офисе проблемы сразу с 4 вещами: столами, переговорками, парковкой и заказом еды. Но сильнее всего болит: люди приезжают и не могут найти стол.',
+        q: 'Как правильно зафиксировать рамки на доске?',
+        options: [
+          { t: '«Сделаем одно супер-приложение сразу для столов, переговорок, парковки и еды!»', grade: 'bad', fb: 'На вайтборде это главная ошибка — пытаться объять всё. За час ты ничего нормально не проработаешь.' },
+          { t: '«В первую версию берём только бронь столов — там самая острая боль. Переговорки, парковку и еду кладём на стикер „На потом“. Договорились?»', grade: 'best', fb: 'Чётко и по-взрослому! Ты выбрал самое болезненное, ничего не забыл (отложил на потом) и сверился с заказчиком.', say: '«Берём в старт только столы, остальное паркуем на второй этап. Ок?»', sticky: { color: 'g', text: 'Старт: только столы · Потом: переговорки, парковка' } },
+          { t: '«Начнём с заказа еды — это проще и веселее!»', grade: 'bad', fb: 'Выбирать нужно не то, что веселее, а то, где главная боль бизнеса и людей.' }
+        ]
+      },
+      {
+        ctx: 'Командировки',
+        text: 'Заказчик сказал: «Больше всего денег теряем из-за долгого согласования и покупки билетов. Авансовые чеки после поездки тоже неудобные, но терпят».',
+        q: 'Что берёшь в первую версию?',
+        options: [
+          { t: '«Берём заявку, быстрое одобрение начальником и покупку билетов/отеля — это сразу сэкономит деньги. Удобную сдачу чеков переносим во второй этап».', grade: 'best', fb: 'Бинго! Решаешь сначала то, где компания теряет деньги прямо сейчас.', say: '«Сначала чиним согласование и покупку билетов, а чеки после поездки — вторым шагом».', sticky: { color: 'g', text: 'Старт: заявка + билеты · Потом: чеки' } },
+          { t: '«Сначала сделаем сканер бумажных чеков с распознаванием текста!»', grade: 'bad', fb: 'Заказчик прямо сказал, что главная потеря денег — в билетах, а не в чеках. Не игнорируй слова заказчика.' },
+          { t: '«Нельзя разделять, надо делать всё одновременно, иначе никто не будет пользоваться».', grade: 'mid', fb: 'В больших компаниях почти всегда запускают кусками — полезная первая часть уже экономит миллионы.' }
+        ]
+      },
+      {
+        ctx: 'Заявки на доступы новичкам',
+        text: 'В компании 3 сценария: выход новичка, перевод сотрудника в другой отдел и увольнение. Самый большой завал — выход 250 новичков каждый месяц.',
+        q: 'Как сузишь задачу на вайтборде?',
+        options: [
+          { t: '«Разберём все 3 сценария подробно по очереди, пусть займёт 2 часа».', grade: 'bad', fb: 'У тебя всего 1 час — если пойдёшь во все 3, не успеешь дойти до решения и цифр.' },
+          { t: '«Сфокусируемся на выходе новичка — там 80% боли. А перевод и увольнение запишем на потом, но заложим в логику, чтобы права можно было так же просто отзывать».', grade: 'best', fb: 'Мастерский ход! И время спас, и показал, что думаешь наперёд про архитектуру.', say: '«Берём в фокус выход новичка, а перевод и увольнение — в следующую очередь».', sticky: { color: 'g', text: 'Фокус: выход новичка · Потом: перевод, увольнение' } },
+          { t: '«Будем делать только увольнение, потому что это важно для безопасности».', grade: 'bad', fb: 'Если заказчик пришёл с болью про новичков — нельзя молча поменять ему задачу.' }
+        ]
+      },
+      {
+        ctx: 'Техника сотрудникам',
+        text: '50% сотрудников сидят в главном офисе, 50% работают из дома в 80 городах России. Главная боль — 2 недели ждут замену сломанного ноутбука.',
+        q: 'Как разумно ограничить первую версию на 1 месяц?',
+        options: [
+          { t: '«Запустим первую версию для сотрудников в главном офисе (заявка + выдача на месте) — это сразу закроет половину компании без сложной доставки курьерами по 80 городам. Удалёнщиков подключим вторым шагом».', grade: 'best', fb: 'Очень прагматично! 50% результата за 20% усилий — именно так мыслят продуктовые лиды.', say: '«Первую версию обкатаем на главном офисе (это уже половина людей), потом добавим курьеров для удалёнки».', sticky: { color: 'g', text: 'Старт: офис (50% людей) · Потом: доставка по РФ' } },
+          { t: '«Сразу подключим 5 курьерских служб по всей России и закупку новой техники у поставщиков».', grade: 'bad', fb: 'За 1 месяц это физически невозможно запустить — проект застрянет на полгода.' },
+          { t: '«Оставим всё как есть в чатах, только поменяем название чата».', grade: 'bad', fb: 'Это вообще не решает проблему потерянных заявок и 2 недель ожидания.' }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: 'sk-3-roles',
+    short: '3. Люди',
+    stepLabel: 'Этап 1 · Участники',
+    title: 'Видеть всех людей и их боли',
+    desc: 'В рабочих сервисах всегда участвуют 2–4 стороны. Учимся не забывать про проверяющих и тех, кто делает руками.',
+    rule: '<b>Правило этапа:</b> назови <b>всех участников</b> (кто просит / кто одобряет / кто выполняет) и по 1 главной боли каждого.',
+    col: 0, stageClass: 's1',
+    questions: [
+      {
+        ctx: 'Кофейня в офисе',
+        text: 'Мы делаем предзаказ кофе с телефона, чтобы убрать утреннюю очередь.',
+        q: 'Про кого дизайнеры чаще всего ЗАБЫВАЮТ в этой задаче?',
+        options: [
+          { t: 'Про самого сотрудника, который пьёт кофе.', grade: 'bad', fb: 'Про покупателя помнят все — с него обычно и начинают.' },
+          { t: 'Про бариста за стойкой! Если ему посыплется 40 заказов разом без понятного экрана очереди и кнопки «Готово», очередь просто станет невидимой, а кофе остынет.', grade: 'best', fb: 'Точно! В любом сервисе есть вторая сторона — тот, кто выполняет заказ. Упомянешь его — сразу +10 очков.', say: '«У нас две стороны: Сотрудник (боится опоздать) и Бариста (захлёбывается от наплыва)».', sticky: { color: 'p', text: 'Роли: Сотрудник ↔ Бариста' } },
+          { t: 'Про поставщика бумажных стаканчиков.', grade: 'bad', fb: 'Поставщик стаканов никак не участвует в утренней очереди за кофе.' }
+        ]
+      },
+      {
+        ctx: 'Согласование командировок',
+        text: 'Сотрудник собирается в командировку на 3 дня в Казань.',
+        q: 'Какой список участников самый полный и точный?',
+        options: [
+          { t: 'Только сам сотрудник.', grade: 'bad', fb: 'Сотрудник не может сам себе одобрить бюджет и купить билеты со счёта компании.' },
+          { t: '1) Сотрудник (хочет быстро оформить и улететь); 2) Начальник (хочет за 10 секунд понять, зачем поездка и сколько стоит, и одобрить); 3) Трэвел-менеджер / Бухгалтерия (нужны правильные билеты и закрывающие документы без беготни).', grade: 'best', fb: 'Идеально! Ты увидел все 3 стороны процесса и понял, что у каждой — своя задача.', say: '«Здесь три участника: сотрудник, руководитель и бухгалтерия — каждому важно своё».', sticky: { color: 'p', text: 'Роли: Сотрудник → Начальник → Бухгалтерия' } },
+          { t: 'Сотрудник и пилот самолёта.', grade: 'bad', fb: 'Пилот самолёта не пользуется внутренним сервисом компании.' }
+        ]
+      },
+      {
+        ctx: 'Проверка фотоотчётов в магазине',
+        text: 'Сотрудники точек присылают фото выкладки товара. Их много — 300 штук в день.',
+        q: 'Как роли распределяются в крупной сети, чтобы никто не захлебнулся?',
+        options: [
+          { t: '1) Сотрудник на точке (быстро сфоткать с телефона); 2) Руководитель точки (проверить первую линию с телефона); 3) Центральный администратор (выборочно перепроверить спорные и вернуть на доработку).', grade: 'best', fb: 'Твоя родная стихия из Эквио! Разделение на 3 роли сразу объясняет, зачем нужны статусы и история проверок.', say: '«Три роли: исполнитель на точке, руководитель на первой проверке и админ для контроля качества».', sticky: { color: 'p', text: 'Роли: Сотрудник → Руководитель → Админ' } },
+          { t: 'Всё проверяет один генеральный директор компании.', grade: 'bad', fb: 'Один человек никогда не проверит 300 фотоотчётов в день.' },
+          { t: 'Сотрудники сами себе ставят статус «Принято» без проверок.', grade: 'bad', fb: 'Без проверки теряется весь смысл контроля выкладки.' }
+        ]
+      },
+      {
+        ctx: 'Выдача доступов новичкам',
+        text: 'Новичок выходит в понедельник, ему нужны почта, рабочие чаты, Jira и доступ к базе клиентов.',
+        q: 'Кого обязательно выписать в участники, кроме новичка и начальника?',
+        options: [
+          { t: 'Никого, начальник сам всем выдаст пароли.', grade: 'bad', fb: 'Начальник не имеет прав создавать аккаунты и выдавать доступ к базам данных.' },
+          { t: 'Отдел кадров (заводит выход новичка), IT-поддержка (выдаёт доступы) и Служба безопасности (проверяет выдачу важных прав к базе клиентов).', grade: 'best', fb: 'Полная картина! Сразу видно, кто запускает процесс, кто выдаёт и кто контролирует риски.', say: '«Кроме новичка и начальника в цепочке есть кадры (старт), IT (выдача) и безопасность (проверка важных прав)».', sticky: { color: 'p', text: 'Цепочка: Кадры → Начальник → Безопасность → IT' } },
+          { t: 'Уборщицу и охрану на парковке.', grade: 'bad', fb: 'К доступам в Jira и базе клиентов они отношения не имеют.' }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: 'sk-4-ideas',
+    short: '4. Варианты',
+    stepLabel: 'Этап 2 · Придумать',
+    title: 'Придумать 2–3 варианта и выбрать старт',
+    desc: 'Не влюбляемся в первую идею — всегда сравниваем «совсем просто» и «нормальный удобный старт».',
+    rule: '<b>Правило этапа:</b> назови <b>2–3 варианта</b> (простой / золотая середина / идеал на потом), выбери один и простыми словами объясни, <b>почему именно его</b>.',
+    col: 1, stageClass: 's2',
+    questions: [
+      {
+        ctx: 'Бронь столов в офисе',
+        text: 'Надо убрать 30% пустых броней («призраков»), когда стол занят в системе, а человек не пришёл.',
+        q: 'Как подать варианты так, чтобы лид сразу сказал «круто думает»?',
+        options: [
+          { t: '«У меня одна идея — подключить умные датчики движения под каждый стол!»', grade: 'bad', fb: 'Одна дорогая идея без простых альтернатив — риск, что бизнес сразу скажет «слишком дорого и долго».' },
+          { t: '«Есть 3 пути: 1) Просто напоминать в чате „придёшь?“ (дёшево, но люди забьют); 2) За 30 минут просить нажать „Я на месте“ или сканировать QR на столе, иначе стол освобождается (быстро и решает боль); 3) Привязать к турникету на входе (идеал, но долго). Берём №2 на старт!»', grade: 'best', fb: 'Идеальная подача! Показал 3 уровня сложности, трезво оценил плюсы и минусы и выбрал разумный старт.', say: '«Есть простой, средний и идеальный путь. Для быстрого запуска берём средний, а турникет — во вторую версию».', sticky: { color: 'p', text: 'Выбор: подтвердить за 30 мин (быстро + работает)' } },
+          { t: '«Не знаю, какие варианты, скажите мне, какой вы хотите».', grade: 'bad', fb: 'На вайтборде ждут твоих предложений и аргументов, а не перекладывания выбора на заказчика.' }
+        ]
+      },
+      {
+        ctx: 'Массовая загрузка актов (Ozon ОРД)',
+        text: 'Агентства грузят файлы на 500 строк. Из-за 10 ошибочных строк сейчас падает весь файл.',
+        q: 'Какой выбор между 3 вариантами самый здравый для первой версии?',
+        options: [
+          { t: 'Заставить всё вбивать руками по 1 строке — зато без ошибок.', grade: 'bad', fb: 'Убьёт скорость работы агентств — 500 строк руками никто вбивать не будет.' },
+          { t: '1) Просто писать номера плохих строк (мало помогает); 2) Проверить файл → принять 490 хороших строк, а 10 плохих отдать файлом с понятной причиной ошибки (золотая середина!); 3) Полный онлайн-редактор таблиц прямо в браузере (круто, но долго делать). Берём №2!', grade: 'best', fb: 'Блестяще! Ты не пошёл делать «свой Excel в браузере» за полгода, а за месяц решил 90% боли людей.', say: '«Свой Excel в браузере — долго. В первую версию даём частичный приём 490 строк + выгрузку 10 битых с понятной причиной».', sticky: { color: 'p', text: 'Старт: принять 490 ок + скачать 10 с ошибками' } },
+          { t: 'Подключить нейросеть, чтобы сама исправляла суммы в актах без спроса.', grade: 'bad', fb: 'В финансовых документах со штрафами нельзя молча менять суммы без подтверждения человека!' }
+        ]
+      },
+      {
+        ctx: 'Заявки на доступы новичкам',
+        text: 'Руководители забывают заказать доступы и в первый день пишут в чат «дайте ему как у Пети».',
+        q: 'Какой вариант лучше всего сработает как первая версия?',
+        options: [
+          { t: '1) Просто памятка для начальника в PDF (никто не читает); 2) Готовые наборы доступов под каждую должность + автонапоминание начальнику за 7 дней (подтвердить в 1 клик); 3) Полностью автоматическая выдача без участия людей (запретит служба безопасности). Берём №2!', grade: 'best', fb: 'Чёткая логика! И безопасность довольна, и начальник тратит 10 секунд вместо переписки в чатах.', say: '«Готовые наборы под должность + напоминание за 7 дней: быстро, безопасно и без хаоса в чатах».', sticky: { color: 'p', text: 'Старт: готовые наборы + 1-клик за 7 дней' } },
+          { t: 'Сделать отдельный чат-канал для каждого новичка.', grade: 'bad', fb: '250 новых чатов в месяц только умножат хаос.' },
+          { t: 'Запретить начальникам писать в чат IT.', grade: 'bad', fb: 'Запрет без удобного инструмента просто остановит работу.' }
+        ]
+      },
+      {
+        ctx: 'Командировки',
+        text: 'Сотрудники долго ждут одобрения начальника, за это время билеты дорожают в 2 раза.',
+        q: 'Как разложишь 2–3 варианта и какой выберешь?',
+        options: [
+          { t: '«Разрешим покупать любые билеты бизнес-класса без одобрения!»', grade: 'bad', fb: 'Бюджет компании улетит в космос — бизнес такое не пропустит.' },
+          { t: '«1) Форма заявки на почту (не ускорит ответ начальника); 2) Единая заявка с лимитом бюджета: если билет в рамках лимита — одобряется сразу (или в 1 клик начальнику в мессенджер); выше лимита — идёт на проверку; 3) Свой сервис покупки авиабилетов (дорого). Берём №2!»', grade: 'best', fb: 'Огонь! Авто-одобрение в рамках лимита мгновенно убирает задержку и переплату, не требуя строить свой Aviasales.', say: '«В рамках лимита — быстрое одобрение без волокиты; выше лимита — к начальнику в 1 клик».', sticky: { color: 'p', text: 'Старт: лимиты + одобрение в 1 клик' } },
+          { t: '«Пусть все ездят только на поезде».', grade: 'bad', fb: 'Это не решает проблему долгого согласования и хаоса в заявках.' }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: 'sk-5-edges',
+    short: '5. Дыры',
+    stepLabel: 'Этап 3 · Проверить',
+    title: 'Ловить дыры «А что если сломалось?»',
+    desc: 'Твой главный козырь! Учимся на автомате проверять 4 типовых сбоя: ошибка, наплыв, отпуск, зависание.',
+    rule: '<b>Правило этапа:</b> когда путь готов, прогони его через 4 вопроса: <b>1) Ошибся/отменил? 2) Пришло 100 штук сразу? 3) Начальник в отпуске? 4) Сервер тормозит/нет сети?</b>',
+    col: 2, stageClass: 's3',
+    questions: [
+      {
+        ctx: 'Офисная кофейня',
+        text: 'В 9:45 одновременно заказали 35 чашек кофе. Бариста физически успевает варить по 1 чашке в минуту.',
+        q: 'Как сервис должен отреагировать на наплыв?',
+        options: [
+          { t: 'Ничего не менять — пусть люди приходят через 5 минут и ругаются у стойки.', grade: 'bad', fb: 'Мы просто переместим злость из очереди в толпу у выдачи.' },
+          { t: 'Сразу до оплаты честно показывать расчётное время («сейчас очередь ~18 мин») — человек сам решает, успеет ли к встрече или зайдёт позже.', grade: 'best', fb: 'Отличное управление ожиданиями! Часть людей сама перенесёт заказ на 10:15, и пик сгладится.', say: '«Показываем реальное время готовности до оплаты, чтобы люди не злились и сами разгружали пик».', sticky: { color: 'r', text: 'Наплыв → честно пишем время готовности' } },
+          { t: 'Отключать сервис каждое утро с 9:30 до 10:15.', grade: 'bad', fb: 'Сервис перестанет работать ровно тогда, когда он больше всего нужен!' }
+        ]
+      },
+      {
+        ctx: 'Одобрение заявки руководителем',
+        text: 'Сотрудник отправил срочную заявку на доступ (или командировку), а его начальник ушёл в отпуск на 2 недели.',
+        q: 'Как система должна спасти заявку?',
+        options: [
+          { t: 'Заявка висит 2 недели, пока начальник не вернётся с моря.', grade: 'bad', fb: 'Процесс встаёт колом, человек не может работать.' },
+          { t: 'Если начальник в отпуске (или не ответил за 1–2 дня) — заявка автоматически переходит его заместителю или руководителю выше, с пометкой «замещает».', grade: 'best', fb: 'Идеально! Работает в любом корпоративном сервисе (доступы, отпуска, командировки, закупки).', say: '«Нет ответа за 2 дня или отпуск — заявка сама уходит заместителю или на уровень выше».', sticky: { color: 'r', text: 'Отпуск / тишина 2 дня → к замещающему' } },
+          { t: 'Автоматически отклонять заявку, пусть сотрудник подаст через 2 недели.', grade: 'bad', fb: 'Сотрудник в бешенстве пойдёт решать вопрос в обход сервиса через чаты.' }
+        ]
+      },
+      {
+        ctx: 'Долгая отправка файла (15 минут)',
+        text: 'В последний день месяца внешний госреестр тормозит и отвечает по 10–15 минут. Человек жмёт «Отправить» снова и снова.',
+        q: 'Как защититься от зависания и дублей?',
+        options: [
+          { t: 'Показать крутилку на весь экран с надписью «Ждите, не закрывайте окно».', grade: 'bad', fb: 'Через 3 минуты вкладка закроется или сядет ноут — человек потеряет статус и отправит файл повторно.' },
+          { t: 'Увести отправку в фон, заблокировать повторную отправку того же файла, показать понятный статус «Отправлено, ждём ответ» и прислать уведомление, когда придёт ответ.', grade: 'best', fb: 'Твой сильный опыт из Эквио! Человек может спокойно работать дальше, а дублей не будет.', say: '«Отправка в фоне + защита от повторного клика + статус ожидания и уведомление по итогу».', sticky: { color: 'r', text: 'Тормозит сервер → фон + защита от дублей' } },
+          { t: 'Спрятать кнопку «Отправить» на весь последний день месяца.', grade: 'bad', fb: 'Сорвём сдачу отчётности клиентам.' }
+        ]
+      },
+      {
+        ctx: 'Человек ошибся после отправки',
+        text: 'Сотрудник заказал не тот кофе (или указал не ту дату командировки) и понял это через 20 секунд.',
+        q: 'Какое правило отмены самое правильное?',
+        options: [
+          { t: 'Никогда ничего нельзя отменять — сам виноват.', grade: 'bad', fb: 'Люди ошибаются всегда. Без права на быструю правку они пойдут в поддержку.' },
+          { t: 'Привязать к статусу: пока заявка «Новая» (бариста ещё не варит / билет ещё не выкуплен) — можно отменить или поправить в 1 клик. Как только «В работе» — отмена уже через запрос/возврат.', grade: 'best', fb: 'Чёткая и честная логика статусов! Защищает и человека от мелких опечаток, и бизнес от потерь.', say: '«Пока статус „Новая“ — отмена в 1 клик; как только взяли в работу — через стандартный возврат».', sticky: { color: 'r', text: 'Ошибка → отмена в 1 клик до статуса «В работе»' } },
+          { t: 'Разрешить отменять в любой момент, даже когда кофе уже сварили и выпили.', grade: 'bad', fb: 'Прямой убыток для бизнеса.' }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: 'sk-6-metrics',
+    short: '6. Цифры',
+    stepLabel: 'Этап 3 · Результат',
+    title: 'Переводить пользу в простые цифры',
+    desc: 'То, что больше всего любит Вадим! Учимся заменять «станет удобнее» на 2–3 понятные рабочие цифры.',
+    rule: '<b>Правило этапа:</b> для внутренних сервисов всегда работают <b>3 простые цифры</b>: <b>1) Время на задачу</b> (было → стало), <b>2) Число ошибок / возвратов</b>, <b>3) Обращения в поддержку / чаты</b>. + Запуск начинаем с <b>пробного отдела</b>!',
+    col: 2, stageClass: 's3',
+    questions: [
+      {
+        ctx: 'Сервис выдачи доступов новичкам',
+        text: 'Вадим спрашивает: «Как через 2 месяца поймём, что наш сервис реально сработал?»',
+        q: 'Какой ответ прозвучит сильнее всего?',
+        options: [
+          { t: '«Новичкам понравится, и интерфейс станет современнее!»', grade: 'bad', fb: '«Понравится» нельзя измерить и показать бизнесу. Вадим сразу спросит: «А в цифрах?»' },
+          { t: '«Посмотрим, сколько минут в день люди проводят на нашем сайте!»', grade: 'bad', fb: 'Во внутренних сервисах нам НЕ надо, чтобы люди сидели на сайте — наоборот, чем быстрее закрыли задачу и ушли работать, тем лучше!' },
+          { t: '«По 3 цифрам: 1) Сколько % новичков получили доступы уже к 1-му дню (было 50% → хотим 95%); 2) Сколько дней простоя убрали; 3) Насколько упали обращения в IT-чаты».', grade: 'best', fb: 'Идеально! Простыми словами — время, готовность и разгрузка поддержки. Вадим на таком ответе точно кивнёт.', say: '«Смотрим % готовых к 1-му дню, сокращение дней простоя и падение обращений в IT».', sticky: { color: 'g', text: 'Цифры: готовы к 1-му дню ↑, простой ↓, чаты IT ↓' } }
+        ]
+      },
+      {
+        ctx: 'Командировки',
+        text: 'Мы запустили быстрые заявки с лимитом и одобрением начальником в 1 клик.',
+        q: 'Какие цифры покажут бизнесу реальную пользу?',
+        options: [
+          { t: '1) Среднее время одобрения (было 3 дня → стало 2 часа); 2) Средняя цена билета / экономия бюджета (покупаем заранее, пока не подорожало); 3) Доля заявок без возвратов на доработку.', grade: 'best', fb: 'Прямое попадание в деньги и скорость! Сразу видно, зачем компания платила за разработку.', say: '«Время одобрения, экономия на ранней покупке билетов и доля заявок с 1-й попытки».', sticky: { color: 'g', text: 'Цифры: одобрение 2ч, экономия на билетах, 0 возвратов' } },
+          { t: 'Количество красивых иконок самолётиков на экране.', grade: 'bad', fb: 'Это не имеет отношения к пользе для бизнеса.' },
+          { t: 'Сколько раз сотрудники нажали на календарь.', grade: 'bad', fb: 'Клики сами по себе ничего не говорят — может, человек просто запутался и тыкал 10 раз.' }
+        ]
+      },
+      {
+        ctx: 'Массовая загрузка актов (Ozon ОРД)',
+        text: 'Мы сделали фоновую проверку и частичный приём файла (480 ок + 20 скачать на правку).',
+        q: 'Какие цифры проверим в конце следующего месяца (25–30 числа)?',
+        options: [
+          { t: 'Количество лайков на новости об обновлении.', grade: 'bad', fb: 'Лайки не показывают, перестали ли люди мучиться перед дедлайном.' },
+          { t: '1) Насколько упали обращения в поддержку в пик 25–30 числа; 2) Сколько % файлов успешно сдано до дедлайна; 3) Сколько минут занимает исправление ошибок.', grade: 'best', fb: 'Чистое золото для операционного сервиса! Прямо отражает снятие боли в горячие дни.', say: '«Падение тикетов в конце месяца, % сданных в срок файлов и время на правку ошибок».', sticky: { color: 'g', text: 'Цифры: тикеты 25–30 числа ↓, сдача в срок ↑' } },
+          { t: 'Средний возраст менеджеров рекламных агентств.', grade: 'bad', fb: 'Это никак не связано с качеством нашего решения.' }
+        ]
+      },
+      {
+        ctx: 'Как безопасно запустить новый сервис',
+        text: 'Настя спрашивает: «Сервис готов. Как будем запускать его на все 10 000 сотрудников?»',
+        q: 'Какой план запуска покажет твой реальный опыт?',
+        options: [
+          { t: '«Выкатим сразу на все 10 000 человек в понедельник утром и отключим старый способ!»', grade: 'bad', fb: 'Опасно! Если всплывёт неучтённый сбой, встанет работа всей компании (помнишь свой урок с редизайном веба в Эквио!).' },
+          { t: '«Запустим сначала пробно на 1–2 отделах на 2 недели, посмотрим живые ошибки и отзывы, поправим острые углы — и только потом включим на всю компанию с мягким переходом».', grade: 'best', fb: '10 из 10! И это идеально бьётся с твоим реальным опытом мягкого запуска главной админки в Эквио.', say: '«Пробный запуск на 1–2 отделах → сбор реальных ошибок → мягкое раскатывание на всех».', sticky: { color: 'y', text: 'Запуск: пробно на 1 отделе → правки → на всех' } },
+          { t: '«Никому не будем говорить — кто сам найдёт, тот и попользуется».', grade: 'bad', fb: 'Без понятного запуска люди останутся в старых чатах и Excel.' }
+        ]
+      }
+    ]
+  }
+];
+
+// ============================================================
+// PART 2: 4 FULL END-TO-END OZON CASES (for Tab 2 after skills)
+// ============================================================
+const CASES = [
   {
     id: 'office-desks',
-    level: 'Уровень 1 · Разминка',
-    lvlClass: '',
+    level: 'Кейс 1 · Разминка',
+    tagCls: '',
     time: '4 мин',
     title: 'Гибридный офис: столы и «брони-призраки»',
-    desc: 'Простая жизненная B2E-задача, чтобы на автомате запомнить 3 шага: Понять → Придумать → Проверить.',
+    desc: 'Собери полную доску из 3 колонок на простой понятной задаче.',
     takeaways: [
-      'Первые 8–10 минут никогда не предлагай решение — вытаскивай боль, узкое место и ограничения.',
-      'Всегда сужай задачу: фиксируй 1 стикер «Берём в MVP» и 1 стикер «На потом».',
-      'На доске без рисования достаточно 3 колонок со стикерами: Контекст → Путь → Крайние случаи и метрики.'
+      'Сначала 3 вопроса про боль, людей и ограничения — потом рамки.',
+      'Сравни 2–3 варианта и выбери самый быстрый рабочий старт.',
+      'Обязательно проверь 1–2 сбоя («опоздал в пробке») и назови 2–3 цифры.'
     ],
     steps: [
       {
@@ -416,604 +710,328 @@ const LESSONS = [
         quote: '«В офисе 10 000 человек, гибрид. Сотрудники жалуются: приезжают, а столов нет, при этом треть броней — „призраки“ (никто не пришёл). Придумай решение. Рисовать интерфейс не надо».',
         question: 'Твои первые слова в первую минуту?',
         options: [
-          {
-            t: '«Давайте сразу сделаем карту офиса на телефоне с кнопкой Забронировать стол!»',
-            grade: 'bad',
-            fb: 'Слишком ранний прыжок в UI! Ты ещё не спросил про ограничения, масштаб и как устроен офис сейчас — Вадим сразу отметит «нет декомпозиции».',
-            say: 'Лучше начать с плана и 3 вопросов про боль, людей и ограничения.'
-          },
-          {
-            t: '«Давайте пойдём в 3 шага: сначала поймём задачу и рамки, потом придумаем решение стикерами, в конце проверим ошибки и метрики. Можно задать 3 вопроса?»',
-            grade: 'best',
-            fb: 'Идеальный Senior-старт! Ты снял страх чистого листа, взял управление встречей и показал системный подход с первой секунды.',
-            say: '«Чтобы не утонуть, пойдём в 3 шага: Понять → Придумать → Проверить. Сначала задам 3 вопроса, чтобы сузить рамки».',
-            stickies: [{ col: 0, color: 'b', text: 'Боль: нет столов, 30% «призраков»' }]
-          },
-          {
-            t: '«Хм… а какой цвет кнопок в вашей дизайн-системе и на чём написан бэкенд?»',
-            grade: 'bad',
-            fb: 'Рано уходить в UI и стек разработки — сначала нужно понять бизнес-боль и сценарий людей.',
-            say: 'Сфокусируйся на вопросах «что болит», «кто люди» и «как справляются сейчас».'
-          }
+          { t: '«Давайте сразу сделаем карту офиса на телефоне с кнопкой Забронировать!»', grade: 'bad', fb: 'Рано в решение! Сначала нужно вытащить детали и ограничения.' },
+          { t: '«Давайте пойдём в 3 шага: сначала поймём задачу и рамки, потом придумаем решение стикерами, в конце проверим ошибки и цифры. Можно задать 3 вопроса?»', grade: 'best', fb: 'Идеальный спокойный старт! Ты сразу взял управление встречей.', say: '«Пойдём в 3 шага: Понять → Придумать → Проверить. Сначала задам 3 вопроса».', stickies: [{ col: 0, color: 'b', text: 'Боль: нет столов, 30% пустых броней' }] },
+          { t: '«Какой цвет кнопок у вас в дизайн-системе?»', grade: 'bad', fb: 'Внешний вид сейчас не важен — тем более рисовать не нужно.' }
         ]
       },
       {
-        col: 0, stage: '1. ПОНЯТЬ · Сужение скоупа', stageClass: 's1',
-        speaker: 'Вадим', role: 'Отвечает на твои вопросы', ava: 'vadim',
-        quote: '«Переговорки уже живут в рабочем календаре, а столы никак не бронируются. Турникеты с пропусками на входе в офис есть. Сделать хотим быстро за 1–2 месяца. Главная боль — 30% „призраков“ и люди не могут сесть рядом со своей командой».',
-        question: 'Как правильно закрыть этап «Понять»?',
+        col: 0, stage: '1. ПОНЯТЬ · Сузить задачу', stageClass: 's1',
+        speaker: 'Вадим', role: 'Отвечает на вопросы', ava: 'vadim',
+        quote: '«Переговорки уже в рабочем календаре, а столы никак не бронируются. Турникеты на входе есть. Сделать хотим быстро за 1–2 месяца. Главная боль — 30% пустых броней и нельзя сесть рядом с командой».',
+        question: 'Как закроешь первый этап?',
         options: [
-          {
-            t: '«Тогда переделаем заодно Outlook-переговорки, парковку и сделаем аналитику аренды для директора!»',
-            grade: 'bad',
-            fb: 'Классическая ловушка — раздул скоуп до «комбайна на год». Лиды ждут, что ты умеешь отрезать лишнее.',
-            say: 'В MVP бери только самое острое, остальное клади на стикер «На 2-ю фазу».'
-          },
-          {
-            t: '«Договоримся о рамках: в MVP берём бронь столов рядом с командой + борьбу с „призраками“. Переговорки и аналитику площадей оставляем на потом. Ок?»',
-            grade: 'best',
-            fb: 'Точное попадание! Ты чётко сузил скоуп и сверился с заказчиком. Вадим и Настя здесь сразу кивают.',
-            say: '«Фиксирую на доске: в MVP — столы + отмена „призраков“; переговорки и отчёты — во 2-ю фазу».',
-            stickies: [
-              { col: 0, color: 'g', text: 'MVP: столы + борьба с призраками' },
-              { col: 0, color: 'y', text: 'Потом: переговорки, аналитика' }
-            ]
-          },
-          {
-            t: 'Молча нарисовать 10 стикеров и сразу перейти к метрикам.',
-            grade: 'bad',
-            fb: 'Молчание — главный враг на вайтборде. Интервьюеры не видят ход мысли и не могут тебе подсказать.',
-            say: 'Обязательно озвучивай рамки вслух и спрашивай «Договорились?».'
-          }
+          { t: '«Переделаем заодно переговорки, парковку и аналитику аренды!»', grade: 'bad', fb: 'Слишком широко — не успеешь за час.' },
+          { t: '«Договоримся о рамках: в первую версию берём только бронь столов рядом с командой и отмену пустых броней. Переговорки и отчёты — на потом. Ок?»', grade: 'best', fb: 'Чётко сузил задачу и сверился с заказчиком!', say: '«Берём в старт только столы и пустые брони, остальное — на потом».', stickies: [{ col: 0, color: 'g', text: 'Старт: столы + отмена пустых броней' }, { col: 0, color: 'y', text: 'Потом: переговорки, отчёты' }] },
+          { t: 'Молча наклеить 10 стикеров и перейти к цифрам.', grade: 'bad', fb: 'Не молчи — проговаривай рамки вслух.' }
         ]
       },
       {
-        col: 1, stage: '2. ПРИДУМАТЬ · Выбор решения', stageClass: 's2',
+        col: 1, stage: '2. ПРИДУМАТЬ', stageClass: 's2',
         speaker: 'Настя', role: 'Дизайн-лид операционных сервисов', ava: 'nastya',
-        quote: '«Ок, рамки супер. Какие варианты решения видишь, чтобы убрать „брони-призраки“ без лишней боли для сотрудников?»',
+        quote: '«Ок, рамки супер. Какие варианты решения видишь, чтобы убрать пустые брони быстро?»',
         question: 'Как подать идеи на доске?',
         options: [
-          {
-            t: 'Предложить 2–3 варианта: (1) просто бронь без подтверждения; (2) бронь + подтверждение пушем или по QR на столе за 30 мин, иначе стол освобождается; (3) авто-подтверждение по пропуску на турникете при входе. Выбрать (2) как быструю первую версию, а (3) — на потом.',
-            grade: 'best',
-            fb: 'Отлично! Ты не привязался к первой идее, показал сравнение вариантов и объяснил выбор: скорость запуска против сложной автоматизации.',
-            say: '«Вариант 2 быстро запускается без сложной привязки к турникетам и сразу убирает пустые брони. А турникеты подключим вторым шагом».',
-            stickies: [
-              { col: 1, color: 'p', text: 'Старт: бронь + подтвердить (пуш/QR)' },
-              { col: 1, color: 'b', text: 'Путь: День → Команда → Стол → Пришёл' }
-            ]
-          },
-          {
-            t: '«Только привязка к турникетам на входе! Иначе сотрудники будут забывать нажимать кнопку».',
-            grade: 'mid',
-            fb: 'Идея с турникетами хорошая, но важно показать и вариант попроще — подключение к турникетам может занять полгода и сорвать сроки.',
-            say: 'Скажи: «Идеал — турникеты, но для быстрого старта начнём с подтверждения в 1 клик, чтобы проверить, как работает».'
-          },
-          {
-            t: '«Штрафовать сотрудников, если не пришли за забронированный стол!»',
-            grade: 'bad',
-            fb: 'Карательные меры без удобного инструмента (например, быстрой отмены в 1 клик) вызовут негатив и саботаж.',
-            say: 'Сначала сделай правильное действие максимально простым (отмена в 1 клик из пуша).'
-          }
+          { t: '3 варианта: (1) просто бронь без подтверждения; (2) бронь + подтвердить пушем или по QR за 30 мин, иначе стол освобождается; (3) авто-отметка по пропуску на турникете. Берём (2) на старт, а (3) — потом.', grade: 'best', fb: 'Отлично: показал выбор и объяснил, почему вариант 2 быстрее запустить.', say: '«Вариант 2 быстро запускается без сложной привязки к турникетам и сразу убирает пустые брони».', stickies: [{ col: 1, color: 'p', text: 'Старт: бронь + подтвердить (пуш/QR)' }, { col: 1, color: 'b', text: 'Путь: День → Команда → Стол → Пришёл' }] },
+          { t: '«Только привязка к турникетам на входе!»', grade: 'mid', fb: 'Хорошая идея на будущее, но подключать турникеты долго — лучше дать простой первый шаг.' },
+          { t: '«Штрафовать людей, если не пришли!»', grade: 'bad', fb: 'Сначала дай удобную отмену в 1 клик, а не штрафы.' }
         ]
       },
       {
-        col: 2, stage: '3. ПРОВЕРИТЬ · Крайние случаи и цифры', stageClass: 's3',
-        speaker: 'Вадим', role: 'Проверяет глубину и B2E-метрики', ava: 'vadim',
-        quote: '«А что если человек едет в офис, но застрял в пробке на 40 минут — его бронь сгорит? И как мы вообще поймём, что сервис помог?»',
-        question: 'Твой ответ на крайний случай + метрики?',
+        col: 2, stage: '3. ПРОВЕРИТЬ', stageClass: 's3',
+        speaker: 'Вадим', role: 'Проверяет крайние случаи и цифры', ava: 'vadim',
+        quote: '«А если человек застрял в пробке на 40 минут — стол сгорит? И как поймём, что сервис помог?»',
+        question: 'Твой ответ?',
         options: [
-          {
-            t: '«Ну если опоздал — сам виноват, перебронирует. А метрика — люди станут довольнее».',
-            grade: 'bad',
-            fb: '«Станут довольнее» — не метрика для Вадима! А сгоревший стол из-за пробки моментально убьёт доверие к сервису.',
-            say: 'Всегда давай решение крайнего случая + 2–3 конкретные измеряемые цифры.'
-          },
-          {
-            t: '«В пуше добавим кнопку „Задерживаюсь на час“ (1 раз) + быстрый QR-захват свободного стола на месте. Метрики: доля „призраков“ (с 30% до <5%), доля чек-инов и снижение жалоб офис-менеджерам. Запустим пилотом на 1 этаже».',
-            grade: 'best',
-            fb: '10 из 10!! Ты закрыл крайний случай человечно, назвал чёткие B2E-метрики и предложил безопасный пилот вместо запуска «рубильником».',
-            say: '«Добавляем кнопку „Задерживаюсь“, катим пилотом на 1 этаже и смотрим долю „призраков“ и жалобы».',
-            stickies: [
-              { col: 2, color: 'r', text: 'Крайний случай: кнопка «Задерживаюсь»' },
-              { col: 2, color: 'g', text: 'Метрики: призраки <5%, жалобы ↓' },
-              { col: 2, color: 'y', text: 'Запуск: пилот на 1 этаже (2 нед)' }
-            ]
-          },
-          {
-            t: '«Дадим 5 часов на подтверждение, чтобы точно никто не опоздал».',
-            grade: 'mid',
-            fb: 'Если дать 5 часов — стол полдня будет висеть «призраком», и мы не решим главную боль.',
-            say: 'Баланс: 30 минут по умолчанию + 1 клик «Задерживаюсь на час».'
-          }
+          { t: '«Опоздал — сам виноват. А метрика — люди станут довольнее».', grade: 'bad', fb: '«Довольнее» — не цифра, а сгоревший стол убьёт доверие.' },
+          { t: '«В пуше кнопка „Задерживаюсь на час“ (1 раз) + быстрый QR на свободном столе. Цифры: пустые брони с 30% до <5%, доля подтверждений и меньше жалоб офис-менеджерам. Запустим пробно на 1 этаже».', grade: 'best', fb: '10 из 10! Человечное решение сбоя + чёткие цифры + безопасный пробный запуск.', say: '«Кнопка „Задерживаюсь“, пробный запуск на 1 этаже, смотрим долю пустых броней и жалобы».', stickies: [{ col: 2, color: 'r', text: 'Пробка → кнопка «Задерживаюсь на час»' }, { col: 2, color: 'g', text: 'Цифры: пустые <5%, жалобы ↓' }, { col: 2, color: 'y', text: 'Запуск: пробно на 1 этаже' }] },
+          { t: '«Дадим 5 часов на подтверждение».', grade: 'mid', fb: 'Тогда стол полдня провисит пустым.' }
         ]
       }
     ]
   },
-
   {
     id: 'idm-onboarding',
-    level: 'Уровень 2 · B2E (мир Насти и Вадима)',
-    lvlClass: '',
+    level: 'Кейс 2 · Внутренние сервисы',
+    tagCls: '',
     time: '5 мин',
-    title: 'Выдача доступов 250 новичкам в месяц',
-    desc: 'Роли, права, служба безопасности, отпуск руководителя — типичная задача отдела внутренних сервисов Ozon.',
+    title: 'Доступы для 250 новичков в месяц',
+    desc: 'Роли, правила безопасности, отпуск начальника и реальные цифры для Вадима.',
     takeaways: [
-      'Всегда выписывай ВСЕХ участников: не только новичка, но и руководителя, HR, IT и службу безопасности.',
-      'Готовые наборы доступов под профессию («пакет дизайнера», «пакет аналитика») убирают 80% хаоса «дайте как у Пети».',
-      'Обязательно проверяй кейс «руководитель в отпуске / уволился» — в большой компании это случается каждый день.'
+      'Выписывай всех участников: новичок, начальник, кадры, IT и безопасность.',
+      'Готовые наборы под профессию убирают хаос «дайте как у Пети».',
+      'Всегда проверяй отпуск согласующего и считай сэкономленные дни простоя.'
     ],
     steps: [
       {
-        col: 0, stage: '1. ПОНЯТЬ · Вытаскиваем роли и узкое место', stageClass: 's1',
+        col: 0, stage: '1. ПОНЯТЬ', stageClass: 's1',
         speaker: 'Настя', role: 'Дизайн-лид внутренних сервисов', ava: 'nastya',
-        quote: '«Каждый месяц выходит 250 новичков. Руководители, HR и IT переписываются в чатах, в итоге половина новичков первые 3–5 дней сидит без доступов к Jira, Git и админкам. Что спросишь в первую очередь?»',
-        question: 'Какой набор вопросов даст максимум пользы за 5 минут?',
+        quote: '«Каждый месяц выходит 250 новичков. Начальники, кадры и IT переписываются в чатах, в итоге половина новичков 3–5 дней сидит без доступов. С чего начнёшь?»',
+        question: 'Какие вопросы задашь первыми?',
         options: [
-          {
-            t: '«1) Откуда стартует процесс (есть ли кадровая система с датой выхода заранее)? 2) Какие доступы задерживаются дольше всего? 3) Где обязательно ручное одобрение безопасности или руководителя?»',
-            grade: 'best',
-            fb: 'Отлично! Эти 3 вопроса сразу вскрывают, откуда брать данные заранее (за 2 недели до выхода), где главная пробка и какие есть строгие правила безопасности.',
-            say: '«Хочу понять, откуда мы заранее узнаём о новичке, где главная задержка и что обязательно надо согласовывать вручную».',
-            stickies: [
-              { col: 0, color: 'b', text: 'Боль: 3–5 дней простоя × 250 чел/мес' },
-              { col: 0, color: 'y', text: 'Триггер: карточка в HR за 14 дней' }
-            ]
-          },
-          {
-            t: '«Сколько цветов у нас в статусах и какой шрифт в таблицах?»',
-            grade: 'bad',
-            fb: 'Визуал на этом этапе вообще не важен — тем более в Ozon есть готовый OZI.',
-            say: 'Сначала вытащи процесс, триггеры и ограничения ИБ.'
-          },
-          {
-            t: '«А почему IT просто не выдаёт всем админ-права сразу при приёме?»',
-            grade: 'mid',
-            fb: 'Хорошо, что подумал про упрощение, но в крупной компании ИБ никогда не даст «всем всё» — лучше сразу спросить, какие доступы базовые, а какие критичные.',
-            say: 'Сформулируй мягче: «Какие доступы можно выдавать автоматически, а какие требуют аппрува ИБ?».'
-          }
+          { t: '«1) Когда и откуда мы заранее узнаём о выходе новичка? 2) Какие доступы задерживаются дольше всего? 3) Что нельзя выдавать без ручного одобрения безопасности?»', grade: 'best', fb: 'Сразу вытащил источник данных, главное узкое место и строгие правила!', say: '«Хочу понять, откуда мы заранее узнаём о новичке, где главная задержка и что нужно одобрять вручную».', stickies: [{ col: 0, color: 'b', text: 'Боль: 3–5 дней простоя × 250 чел/мес' }, { col: 0, color: 'y', text: 'Данные в кадрах за 14 дней' }] },
+          { t: '«Какой шрифт и цвета у таблиц?»', grade: 'bad', fb: 'Внешний вид сейчас вообще не нужен.' },
+          { t: '«Почему просто не выдать всем всё сразу?»', grade: 'mid', fb: 'Служба безопасности не разрешит — лучше спросить, что можно автоматически, а что через проверку.' }
         ]
       },
       {
-        col: 1, stage: '2. ПРИДУМАТЬ · Как убрать «дайте как у Пети»', stageClass: 's2',
-        speaker: 'Настя', role: 'Вводная от заказчика', ava: 'nastya',
-        quote: '«HR заводит карточку новичка за 14 дней до выхода. Но руководитель забывает про доступы до первого дня, а потом пишет в чат IT: „Дайте всё то же, что у Пети“. Безопасность запрещает выдавать важные права без одобрения».',
-        question: 'Какое простое и рабочее решение ты предложишь для старта?',
+        col: 1, stage: '2. ПРИДУМАТЬ', stageClass: 's2',
+        speaker: 'Настя', role: 'Отвечает на вопросы', ava: 'nastya',
+        quote: '«Кадры заводят новичка за 14 дней. Но начальник забывает до первого дня и пишет в чат IT: „Дайте как у Пети“. Безопасность требует одобрения на важные доступы».',
+        question: 'Какое решение предложишь для старта?',
         options: [
-          {
-            t: 'Дать руководителю пустую форму с поиском по 500 внутренним системам — пусть сам галочками отмечает.',
-            grade: 'bad',
-            fb: 'Руководитель не знает названия 500 систем и снова будет ошибаться или откладывать до последнего дня.',
-            say: 'Сними с него лишний выбор — используй готовые наборы доступов по профессиям.'
-          },
-          {
-            t: 'За 7 дней до выхода система сама собирает черновик заявки из «готового набора под должность» (например, «Дизайнер» = базовые доступы сразу, важные — на одобрение руководителю и безопасности в 1 клик) + по каждому доступу виден свой статус.',
-            grade: 'best',
-            fb: 'Очень сильное и понятное решение! Заранее пинаем руководителя, убираем ручной подбор из 500 систем, и один долгий доступ не тормозит почту и рабочие чаты.',
-            say: '«За 7 дней система сама собирает набор под должность и шлёт руководителю на подтверждение в 1 клик. Обычные доступы даются сразу, важные идут на проверку параллельно».',
-            stickies: [
-              { col: 1, color: 'p', text: 'Готовые наборы под должности' },
-              { col: 1, color: 'b', text: 'За 7 дней → Одобрение лида → Выдача' }
-            ]
-          },
-          {
-            t: 'Сделать отдельный чат-бот, чтобы IT быстрее отвечало на «дайте как у Пети».',
-            grade: 'mid',
-            fb: 'Чат-бот лишь чуть ускорит старый хаос, но не уберёт ручную работу IT и ошибки с лишними правами «как у Пети» (у Пети могли быть старые лишние доступы!).',
-            say: 'Заменяй неструктурированный чат на ролевые пакеты и прозрачные статусы.'
-          }
+          { t: 'Пустая форма с поиском по 500 системам — пусть начальник сам ищет галочками.', grade: 'bad', fb: 'Он не знает 500 систем и снова всё отложит.' },
+          { t: 'За 7 дней система сама собирает черновик из «готового набора под должность» и шлёт начальнику на подтверждение в 1 клик. Обычные доступы даются сразу, важные идут в безопасность параллельно.', grade: 'best', fb: 'Очень чётко и просто! Убрали ручной подбор и не тормозим базовую почту из-за долгой проверки.', say: '«Готовые наборы под профессию + напоминание за 7 дней на 1 клик. Обычные доступы сразу, важные — параллельно».', stickies: [{ col: 1, color: 'p', text: 'Готовые наборы под должности' }, { col: 1, color: 'b', text: 'За 7 дней → 1 клик лида → Выдача' }] },
+          { t: 'Сделать отдельный чат-бот для «дайте как у Пети».', grade: 'mid', fb: 'Не убирает лишние права «как у Пети» и ручную работу IT.' }
         ]
       },
       {
-        col: 2, stage: '3. ПРОВЕРИТЬ · Крайний случай от Насти', stageClass: 's3',
-        speaker: 'Настя', role: 'Вбрасывает реальную боль Ozon', ava: 'nastya',
-        quote: '«А что если за 7 дней до выхода новичка его руководитель ушёл в отпуск или сам уволился — и заявка просто зависла без аппрува?»',
-        question: 'Как обработаешь этот крайний случай?',
+        col: 2, stage: '3. ПРОВЕРИТЬ · Сбой', stageClass: 's3',
+        speaker: 'Настя', role: 'Реальный сбой', ava: 'nastya',
+        quote: '«А если за 7 дней до выхода начальник ушёл в отпуск или сам уволился — заявка зависнет?»',
+        question: 'Как обработаешь?',
         options: [
-          {
-            t: '«Ну пусть HR тогда звонит руководителю в отпуск и просит зайти с телефона».',
-            grade: 'bad',
-            fb: 'Ручной костыль, который не масштабируется на 10 000 человек.',
-            say: 'В больших системах всегда должна быть автоматическая эскалация или замещающий.'
-          },
-          {
-            t: '«Если нет ответа за 2 дня (или руководитель в отпуске) → заявка сама переходит его заместителю или начальнику выше + за 2 дня до выхода приходит сигнал HR, если что-то ещё не готово».',
-            grade: 'best',
-            fb: 'Сильный ход простым языком! Есть срок ожидания (2 дня), учтён отпуск и есть подстраховка, чтобы заявка никогда не зависла намертво.',
-            say: '«Ставим срок 2 дня: нет ответа или человек в отпуске — заявка сама уходит заместителю или на уровень выше».',
-            stickies: [
-              { col: 2, color: 'r', text: 'Отпуск / нет ответа 2 дня → к замещающему' },
-              { col: 2, color: 'r', text: 'Новичок передумал → всё само отменяется' }
-            ]
-          },
-          {
-            t: '«Выдадим тогда все доступы автоматически без согласования».',
-            grade: 'bad',
-            fb: 'Нарушает жёсткое ограничение ИБ, которое мы сами зафиксировали на Шаге 1!',
-            say: 'Всегда держи в голове ограничения безопасности с Шага 1.'
-          }
+          { t: '«Пусть кадры звонят начальнику в отпуск».', grade: 'bad', fb: 'Ручной костыль на 10 000 человек не работает.' },
+          { t: '«Если нет ответа за 2 дня или стоит статус „Отпуск“ — заявка сама переходит заместителю или начальнику выше, плюс за 2 дня до выхода сигнал кадрам».', grade: 'best', fb: 'Отличная подстраховка простым языком!', say: '«Срок 2 дня или отпуск — заявка сама уходит замещающему или на уровень выше».', stickies: [{ col: 2, color: 'r', text: 'Отпуск / 2 дня тишины → к замещающему' }] },
+          { t: '«Выдадим всё без одобрения».', grade: 'bad', fb: 'Нарушает запрет безопасности с первого этапа.' }
         ]
       },
       {
-        col: 2, stage: '3. ПРОВЕРИТЬ · Метрики Вадима', stageClass: 's3',
-        speaker: 'Вадим', role: 'Смотрит на бизнес-эффект', ava: 'vadim',
-        quote: '«Красиво. А как через квартал ты придёшь ко мне и докажешь на цифрах, что мы не зря потратили 2 месяца разработки?»',
-        question: 'Какие 3 метрики назовёшь Вадиму?',
+        col: 2, stage: '3. ПРОВЕРИТЬ · Цифры', stageClass: 's3',
+        speaker: 'Вадим', role: 'Смотрит на результат', ava: 'vadim',
+        quote: '«По каким цифрам через квартал поймём, что не зря потратили 2 месяца разработки?»',
+        question: 'Какие 3 цифры назовёшь?',
         options: [
-          {
-            t: '«1) Сколько % новичков выходят в 1-й день уже со всеми базовыми доступами (было 50% → хотим 95%); 2) Сколько дней простоя убрали (было 3–5 дней → стало меньше полудня); 3) Насколько упали обращения в IT-поддержку по доступам».',
-            grade: 'best',
-            fb: '100% попадание в язык Вадима! Простыми словами перевёл работу сервиса в реальную экономию времени, денег и нагрузки на IT.',
-            say: '«Главные цифры: % готовых к 1-му дню, сколько дней простоя убрали и насколько упали обращения в IT. Запускаем пробно на 1 отделе».',
-            stickies: [
-              { col: 2, color: 'g', text: 'Цифры: готовы к 1-му дню 95%, тикеты IT ↓' },
-              { col: 2, color: 'y', text: 'Пробный запуск: 1 отдел (1 мес)' }
-            ]
-          },
-          {
-            t: '«Сколько человек заходит на сайт каждый день и сколько минут там сидят!»',
-            grade: 'bad',
-            fb: 'Ловушка из обычных клиентских сайтов! Во внутреннем сервисе НЕ нужно, чтобы люди «сидели на сайте» — наоборот, чем быстрее закрыли задачу и ушли работать, тем лучше.',
-            say: 'Во внутренних сервисах меряй скорость, число ошибок, обращения в поддержку и экономию времени.'
-          },
-          {
-            t: '«Проведём опрос, нравится ли новый дизайн руководителям».',
-            grade: 'mid',
-            fb: 'Оценки сотрудников — полезно, но одного «нравится» мало, чтобы доказать бизнесу пользу.',
-            say: 'Всегда ставь на первое место твёрдые цифры (дни простоя, обращения в IT), а оценки — дополнением.'
-          }
+          { t: '«1) % новичков с готовыми доступами в 1-й день (с 50% до 95%); 2) Сколько дней простоя убрали; 3) Насколько упали обращения в IT-чаты. Запустим пробно на 1 отделе».', grade: 'best', fb: 'Идеально для Вадима: время, деньги и разгрузка IT!', say: '«% готовых в 1-й день, сокращение простоя и падение обращений в IT».', stickies: [{ col: 2, color: 'g', text: 'Цифры: готовы к 1-му дню 95%, чаты IT ↓' }, { col: 2, color: 'y', text: 'Пробный запуск: 1 отдел' }] },
+          { t: '«Сколько минут новички сидят на нашем сайте!»', grade: 'bad', fb: 'Во внутреннем сервисе сидеть долго — это плохо, не хорошо.' },
+          { t: '«Спросим, красивый ли получился дизайн».', grade: 'mid', fb: 'Одних мнений мало — бизнесу нужны цифры по времени и обращениям.' }
         ]
       }
     ]
   },
-
   {
     id: 'ord-bulk-acts',
-    level: 'Уровень 3 · Ozon ОРД (высокая цена ошибки)',
-    lvlClass: 'ord',
-    time: '5 мин',
-    title: 'Массовая загрузка отчётности (актов) с ошибками и штрафами',
-    desc: 'Сценарий прямо в духе Ozon ОРД: тысячи строк, жёсткий дедлайн до 30-го числа, частичные ошибки и защита от штрафов.',
+    level: 'Кейс 3 · Ozon ОРД',
+    tagCls: 'p',
+    time: '4 мин',
+    title: 'Массовая загрузка актов с ошибками',
+    desc: 'Сценарий в духе Ozon ОРД: 500 строк, дедлайн 30-го числа, частичный приём и фоновая отправка.',
     takeaways: [
-      'В системах с высокой ценой ошибки (ОРД, биллинг, финансы) главный UX — превалидация ДО отправки и частичный успех (не выбрасывать 480 хороших строк из-за 20 битых!).',
-      'Асинхронная обработка + скачивание отчёта по ошибкам — твой реальный козырь из Эквио, смело опирайся на этот опыт.',
-      'В B2B с жёсткими сроками критично показывать прогресс по дедлайну: сколько уже принято, сколько требует правки.'
+      'Не отклонять 480 хороших строк из-за 20 ошибочных — принимать частями.',
+      'Выгружать только проблемные строки с понятной причиной в соседней колонке.',
+      'Долгую отправку в госреестр уводить в фон с защитой от повторного клика.'
     ],
     steps: [
       {
-        col: 0, stage: '1. ПОНЯТЬ · Цена ошибки и дедлайны', stageClass: 's1',
+        col: 0, stage: '1. ПОНЯТЬ', stageClass: 's1',
         speaker: 'Настя', role: 'Дизайн-лид Ozon ОРД', ava: 'nastya',
-        quote: '«Рекламные агентства до 30-го числа каждого месяца загружают сотни актов и статистику по креативам для передачи в госреестр (ЕРИР). Сейчас при малейшей ошибке в одной строке весь файл отклоняется с сухой ошибкой сервера, люди паникуют, боятся штрафов и заваливают поддержку. С чего начнём?»',
-        question: 'Что уточнишь у Насти на первом шаге?',
+        quote: '«Агентства до 30-го числа грузят сотни актов. Сейчас из-за одной битой строки отклоняется весь файл с сухой ошибкой, люди боятся штрафов и заваливают поддержку. Что спросишь?»',
+        question: 'Какие вопросы задашь первыми?',
         options: [
-          {
-            t: '«Давайте сделаем пошаговый визард, чтобы они вбивали каждый из 500 актов вручную в форме!»',
-            grade: 'bad',
-            fb: 'Агентство с 500 актами возненавидит ручную форму — им критичен массовый импорт из Excel/CSV.',
-            say: 'Никогда не отбирай массовую загрузку у B2B-пользователей — улучшай проверку и исправление ошибок.'
-          },
-          {
-            t: '«1) Какие ошибки встречаются чаще всего (формат ИНН/дат, несовпадение сумм или битые связи договоров)? 2) Можно ли принимать файл частично на уровне API? 3) Кто именно загружает — бухгалтер, трафик-менеджер или 1С по API?»',
-            grade: 'best',
-            fb: 'Сразу видно Senior-дизайнера сложных систем! Ты спросил про топ частых ошибок, техническое ограничение API (частичная приёмка) и роли пользователей.',
-            say: '«Сначала разберёмся в топ-3 частых ошибках, возможностях API по частичной загрузке и ролях пользователей».',
-            stickies: [
-              { col: 0, color: 'b', text: 'Боль: 1 битая строка валит весь файл' },
-              { col: 0, color: 'r', text: 'Риск: дедлайн 30-е + штрафы ЕРИР' }
-            ]
-          },
-          {
-            t: '«Давайте просто уберём валидацию, чтобы файлы всегда загружались с первого раза!»',
-            grade: 'bad',
-            fb: 'В ОРД за битые данные прилетит штраф от регулятора. Убирать проверки нельзя — нужно делать их понятными и локальными.',
-            say: 'Проверки оставляем жёсткими, но делаем их предсказуемыми ДО отправки в ЕРИР.'
-          }
+          { t: '«Пусть вбивают 500 актов руками по одному!»', grade: 'bad', fb: 'Массовую загрузку отбирать нельзя — люди работают с сотнями строк.' },
+          { t: '«1) Какие 2–3 ошибки случаются чаще всего? 2) Умеет ли сервер принимать правильные строки отдельно от битых? 3) Кто именно грузит файлы?»', grade: 'best', fb: 'Точно в цель! Сразу ясны и ошибки людей, и возможности сервера.', say: '«Разберёмся в частых ошибках, возможностях частичного приёма и ролях».', stickies: [{ col: 0, color: 'b', text: 'Боль: 1 битая строка валит весь файл' }, { col: 0, color: 'r', text: 'Дедлайн 30-е + риск штрафов' }] },
+          { t: '«Давайте просто отключим проверку ошибок!»', grade: 'bad', fb: 'За неверные данные в госреестре прилетит штраф.' }
         ]
       },
       {
-        col: 1, stage: '2. ПРИДУМАТЬ · Архитектура загрузки', stageClass: 's2',
-        speaker: 'Настя', role: 'Отвечает на вопросы', ava: 'nastya',
-        quote: '«Топ ошибок — неверный формат даты/ИНН и расхождение суммы акта с разаллокацией. Загружают в основном менеджеры агентств через Excel/CSV. Бэкенд готов принимать валидные строки отдельно, а битые возвращать списком».',
-        question: 'Какую логику решения предложишь стикерами?',
+        col: 1, stage: '2. ПРИДУМАТЬ', stageClass: 's2',
+        speaker: 'Настя', role: 'Отвечает', ava: 'nastya',
+        quote: '«Чаще всего путают формат дат и суммы. Сервер готов принимать хорошие строки отдельно, а битые возвращать списком».',
+        question: 'Какую схему соберёшь стикерами?',
         options: [
-          {
-            t: 'Двухшаговый импорт с превалидацией: Загрузка файла → Асинхронная проверка (фоновый прогресс) → Экран-сводка «480 готово к отправке / 20 с ошибками» → Кнопка «Принять 480 валидных» + «Скачать только 20 ошибочных строк с понятной причиной в последней колонке» (или поправить 2–3 прямо в таблице).',
-            grade: 'best',
-            fb: 'ВОТ ОНО!! Это прямо золотой стандарт B2B-импорта (и твой родной опыт из Эквио!). Человек спокойно отправляет 480 строк до дедлайна, а 20 чинит прицельно без паники.',
-            say: '«Разделяем загрузку и отправку: сначала фоновая проверка, потом честная сводка 480/20, частичное принятие и выгрузка только битых строк с текстом ошибки».',
-            stickies: [
-              { col: 1, color: 'p', text: 'Превалидация + частичный импорт' },
-              { col: 1, color: 'b', text: 'Файл → Проверка → 480 ок / 20 исправить → Отправка' }
-            ]
-          },
-          {
-            t: 'Показывать одну длинную красную строку «Ошибка в строке 14, 28, 91, 102…» в модальном окне.',
-            grade: 'mid',
-            fb: 'Лучше, чем «ошибка сервера», но выискивать 20 строк в Excel на 500 строк вручную — всё равно мучение.',
-            say: 'Давай выгрузку только проблемных строк с причиной прямо в соседней колонке (или inline-правку).'
-          },
-          {
-            t: 'Заставить пользователя сначала пройти обучающий тест перед загрузкой Excel.',
-            grade: 'bad',
-            fb: '29-го числа в 23:00 перед дедлайном никто не будет проходить тесты — нужно помогать прямо в момент ошибки.',
-            say: 'Подсказки и шаблон Excel должны быть встроены прямо в шаг загрузки.'
-          }
+          { t: 'Загрузка → Проверка в фоне → Сводка «480 готово / 20 с ошибками» → Принять 480 сразу + скачать только 20 плохих строк с понятной причиной ошибки в последней колонке.', grade: 'best', fb: 'Золотой стандарт! Человек успевает сдать 480 строк до дедлайна и спокойно чинит 20 битых.', say: '«Фоновая проверка → сводка 480/20 → частичный приём + выгрузка только битых строк с причиной».', stickies: [{ col: 1, color: 'p', text: 'Проверка → 480 принять / 20 скачать с причиной' }] },
+          { t: 'Одна длинная красная строка «Ошибка в строках 14, 28, 91…».', grade: 'mid', fb: 'Искать 20 строк руками в огромной таблице всё равно мучительно.' },
+          { t: 'Обязательный учебный тест перед загрузкой файла.', grade: 'bad', fb: 'Перед дедлайном это только разозлит людей.' }
         ]
       },
       {
-        col: 2, stage: '3. ПРОВЕРИТЬ · Крайние случаи в пик 29–30 числа', stageClass: 's3',
-        speaker: 'Вадим', role: 'Подкидывает нагрузку и риски', ava: 'vadim',
-        quote: '«29-го числа все агентства одновременно грузят файлы, госреестр ЕРИР отвечает с задержкой по 15 минут. Человек жмёт „Отправить“ три раза подряд. Что делаем?»',
-        question: 'Как защитишь систему и нервы пользователя?',
+        col: 2, stage: '3. ПРОВЕРИТЬ', stageClass: 's3',
+        speaker: 'Вадим', role: 'Нагрузка в конце месяца', ava: 'vadim',
+        quote: '«29-го числа все грузят файлы разом, внешний реестр отвечает по 15 минут. Люди жмут „Отправить“ по 3 раза. Что делаем?»',
+        question: 'Как спасёшь ситуацию?',
         options: [
-          {
-            t: '«Повесим крутящийся лоадер на весь экран на 15 минут с текстом „Не закрывайте вкладку!“».',
-            grade: 'bad',
-            fb: 'Если вкладка упадёт или интернет моргнёт — пользователь потеряет статус и задублирует акты.',
-            say: 'Любую операцию дольше 5–10 секунд уводим в фоновый процесс.'
-          },
-          {
-            t: '«Ограничим размер файла до 10 строк, чтобы быстрее отправлялось».',
-            grade: 'bad',
-            fb: 'Тогда агентству придётся грузить 50 файлов вместо одного — нагрузка на людей вырастет в 50 раз.',
-            say: 'Режем не лимиты пользователя, а делаем фоновую пакетную обработку.'
-          },
-          {
-            t: '«1) Защита от дублей (не даём отправить один и тот же файл дважды); 2) Отправка в фоне со статусами „Ждём ответ реестра → Принято / Ошибка“; 3) Уведомление по почте или в кабинете, чтобы не сидеть перед экраном; 4) История — кто и когда отправил».',
-            grade: 'best',
-            fb: 'БРАВО!! Защита от дублей, фоновая отправка, честные статусы и история действий — простыми словами, и при этом бьёт прямо в задачи Ozon ОРД!',
-            say: '«Уводим отправку в фон с защитой от дублей и честным статусом „Ждём ответ реестра“, плюс уведомление, когда готово».',
-            stickies: [
-              { col: 2, color: 'r', text: 'Защита от дублей + асинхронный статус ЕРИР' },
-              { col: 2, color: 'g', text: 'Метрики: тикеты 25–30 числа ↓, сдача с 1-й попытки ↑' },
-              { col: 2, color: 'y', text: 'Пилот: тестовый контур + 5 агентств' }
-            ]
-          }
+          { t: 'Крутилка на весь экран с надписью «Не закрывайте вкладку 15 минут!».', grade: 'bad', fb: 'Вкладка закроется — человек потеряет статус и сделает дубль.' },
+          { t: 'Ограничить файлы до 10 строк.', grade: 'bad', fb: 'Придётся грузить 50 файлов вместо одного.' },
+          { t: 'Отправка в фоне + защита от повторной отправки того же файла + честный статус «Ждём ответ реестра» + уведомление по готовности. Цифры: падение обращений 25–30 числа и сдача с 1-й попытки.', grade: 'best', fb: 'Безупречно! Простыми словами закрыл и технический сбой, и нервы людей, и цифры.', say: '«Фоновая отправка, защита от дублей, честный статус ожидания и уведомление».', stickies: [{ col: 2, color: 'r', text: 'Фон + защита от дублей + статус ожидания' }, { col: 2, color: 'g', text: 'Цифры: тикеты 25–30 ↓, сдача с 1-й попытки ↑' }] }
         ]
       }
     ]
   },
-
   {
     id: 'blitz-traps',
-    level: 'Уровень 4 · Блиц (каверзы)',
-    lvlClass: 'blitz',
+    level: 'Кейс 4 · Блиц',
+    tagCls: 'a',
     time: '3 мин',
-    title: '6 каверзных реплик от Вадима и Насти',
-    desc: 'Отрабатываем быстрые спокойные реакции, если тебя перебили, урезали сроки или ты реально чего-то не знаешь.',
+    title: '4 частые каверзы на созвоне',
+    desc: 'Спокойные готовые ответы, если урезали сроки, попался незнакомый закон или в голове вдруг пустота.',
     takeaways: [
-      'Никогда не защищайся в штыки и не сдавайся молча — переводи возражение в совместный выбор компромисса.',
-      'Если чего-то не знаешь про внутренний процесс Ozon — спокойно скажи: «Сделаю допущение X, поправьте меня?».',
-      'Если уводят в мелкую деталь на 15-й минуте — вежливо паркуй её на стикер «На потом», чтобы дойти до конца!'
+      'Урезали сроки — не спорь и не сдавайся, а предложи урезанный первый шаг.',
+      'Не знаешь тонкий закон — честно скажи и сделай допущение для доски.',
+      'Словил пустоту в голове — перечитай вслух 2 последних стикера!'
     ],
     steps: [
       {
-        col: 0, stage: 'КАВЕРЗА 1 · Ограничение от разработки', stageClass: 's1',
-        speaker: 'Вадим', role: 'Вбрасывает жёсткое ограничение', ava: 'vadim',
-        quote: '«Антон, идея крутая, но бэкенд сказал, что это API мы не перепишем за полгода. У нас есть только 1 спринт на первую версию. Что делать?»',
-        question: 'Твоя лучшая реакция?',
+        col: 0, stage: 'КАВЕРЗА 1 · Урезали сроки', stageClass: 's1',
+        speaker: 'Вадим', role: 'Жёсткое ограничение', ava: 'vadim',
+        quote: '«Идея хорошая, но сервер мы не перепишем за полгода. У нас есть только 2 недели на первую версию. Что делать?»',
+        question: 'Твоя спокойная реакция?',
         options: [
-          {
-            t: '«Ну тогда вообще нет смысла делать, давайте отложим проект на полгода».',
-            grade: 'bad',
-            fb: 'Слишком жёстко — в продукте почти всегда есть ограничения API, и дизайнер должен уметь находить ценность внутри рамок.',
-            say: 'Поблагодари за вводную и предложи урезанный MVP на текущем API.'
-          },
-          {
-            t: '«Спасибо за вводную — фиксирую это в ограничениях! Тогда давайте посмотрим, какую часть боли мы можем закрыть уже за 1 спринт на старом API (например, валидация на фронте + шаблоны), а глубокую автоматизацию вынесем во 2-ю фазу».',
-            grade: 'best',
-            fb: 'Идеально! Спокойно, конструктивно, по-партнёрски — Вадим сразу видит, что с тобой легко работать в реальных спринтах.',
-            say: '«Фиксирую ограничение. За 1 спринт закроем 60–70% боли на старом API через [X], а новую ручку API поставим во 2-ю фазу».',
-            stickies: [{ col: 0, color: 'y', text: 'Ограничение: 1 спринт, старое API → режем MVP' }]
-          },
-          {
-            t: '«Ой, а я не знал… Давайте я тогда начну всё заново».',
-            grade: 'bad',
-            fb: 'Не нужно паниковать и перечёркивать всю работу — просто адаптируй скоуп прямо на ходу.',
-            say: 'Воспринимай такие вбросы не как ошибку, а как нормальный рабочий диалог.'
-          }
+          { t: '«Тогда вообще нет смысла начинать, откладываем на полгода».', grade: 'bad', fb: 'Дизайнер должен уметь принести пользу и в жёстких рамках.' },
+          { t: '«Спасибо за вводную — фиксирую! Давайте посмотрим, какую часть боли закроем уже за 2 недели на текущем сервере (например, шаблоны и проверка на форме), а доработку сервера поставим во вторую очередь».', grade: 'best', fb: 'Очень зрело и по-партнёрски!', say: '«Фиксирую 2 недели — закроем главную часть на текущем сервере, а тяжёлую доработку перенесём на 2-й этап».', stickies: [{ col: 0, color: 'y', text: 'Срок 2 нед → упрощаем первый шаг' }] },
+          { t: '«Ой, я не знал… Давайте начнём всё заново».', grade: 'bad', fb: 'Не паникуй — просто подстрой рамки прямо на ходу.' }
         ]
       },
       {
-        col: 1, stage: 'КАВЕРЗА 2 · Незнакомый домен', stageClass: 's2',
-        speaker: 'Настя', role: 'Проверяет честность и адаптивность', ava: 'nastya',
-        quote: '«А как тут правильно распределить суммы по договорам с учётом саморекламы и НДС? Ты знаешь эти правила?»',
-        question: 'Что ответить, если ты реально не юрист по ОРД?',
+        col: 1, stage: 'КАВЕРЗА 2 · Незнакомые правила', stageClass: 's2',
+        speaker: 'Настя', role: 'Проверяет честность', ava: 'nastya',
+        quote: '«А как тут правильно распределить суммы по договорам с учётом саморекламы и НДС? Знаешь эти правила?»',
+        question: 'Что скажешь, если не знаешь деталей закона?',
         options: [
-          {
-            t: 'Начать уверенно придумывать юридические правила на ходу.',
-            grade: 'bad',
-            fb: 'Мгновенный красный флаг! В B2B-домене со штрафами выдумывать правила опаснее всего.',
-            say: 'Честно обозначь границу и предложи разумное допущение.'
-          },
-          {
-            t: '«Я честно не знаю всех юридических тонкостей НДС в саморекламе — на реальной задаче я бы первым делом сходил к юристам и аналитику за матрицей правил. Сейчас для логики доски давайте сделаю допущение, что [X], поправите меня, если иначе?»',
-            grade: 'best',
-            fb: 'Блестящий взрослый ответ! Честность + знание правильного процесса (сходить к юристам/аналитику) + умение не зависнуть на доске.',
-            say: '«Юридическую матрицу в реальности заберу у экспертов, а сейчас сделаю допущение [X], чтобы достроить сценарий».',
-            stickies: [{ col: 1, color: 'b', text: 'Допущение [X] → проверить с юристом/аналитиком' }]
-          },
-          {
-            t: '«Я с ОРД раньше не работал, давайте поменяем задачу».',
-            grade: 'bad',
-            fb: 'Не сдавайся! Тебя проверяют не на знание ФЗ «О рекламе», а на умение разбираться в незнакомом процессе.',
-            say: 'Сделай допущение и спокойно иди дальше по 3 шагам.'
-          }
+          { t: 'Начать уверенно выдумывать правила на ходу.', grade: 'bad', fb: 'В рабочих системах со штрафами выдумывать правила опасно.' },
+          { t: '«Честно — тонкостей НДС в саморекламе не знаю. В реальной работе сначала сходил бы к юристам и аналитику за таблицей правил. Сейчас для логики доски сделаю допущение [X], поправите, если иначе?»', grade: 'best', fb: 'Идеальный честный ответ! И границы показал, и процесс не остановил.', say: '«Точные правила в работе заберу у юристов, а сейчас сделаю допущение, чтобы достроить логику».', stickies: [{ col: 1, color: 'b', text: 'Допущение → уточнить у юристов' }] },
+          { t: '«Я с этим не работал, давайте другую задачу».', grade: 'bad', fb: 'Проверяют не знание закона, а твой способ разбираться в новом.' }
         ]
       },
       {
         col: 1, stage: 'КАВЕРЗА 3 · Уводят в мелкую деталь', stageClass: 's2',
-        speaker: 'Вика', role: 'Задаёт точечный вопрос', ava: 'nastya',
-        quote: '«А если пользователь захочет ещё и выгружать историю комментариев в PDF со своим логотипом — как мы это тут предусмотрим?»',
-        question: 'У тебя осталось 15 минут до конца. Как отреагируешь?',
+        speaker: 'Вика', role: 'Точечный вопрос', ava: 'nastya',
+        quote: '«А если человек захочет выгружать историю комментариев в красивый PDF со своим логотипом?»',
+        question: 'Осталось 15 минут. Как отреагируешь?',
         options: [
-          {
-            t: '«Супер мысль, давайте сейчас на 10 минут разберём конструктор PDF-шаблонов и выбор логотипов!»',
-            grade: 'bad',
-            fb: 'Ловушка времени! Утонешь в второстепенной фиче и не успеешь дойти до крайних случаев и метрик.',
-            say: 'Вежливо зафиксируй на парковку и вернись к главному пути.'
-          },
-          {
-            t: '«Классная идея! Чтобы мы точно успели закрыть главный сценарий и метрики, я запишу PDF-выгрузку на стикер „Парковка / Фаза 2“ — если останется время в конце, обязательно разберём. Ок?»',
-            grade: 'best',
-            fb: 'Мастерский тайм-менеджмент! И коллегу услышал, и доску удержал в фокусе.',
-            say: '«Фиксирую на парковку, чтобы успеть дойти до крайних случаев и метрик».',
-            stickies: [{ col: 1, color: 'y', text: 'Парковка (Фаза 2): экспорт в PDF' }]
-          },
-          {
-            t: '«Нет, это никому не нужно, PDF — прошлый век».',
-            grade: 'bad',
-            fb: 'Резкий отказ без аргументов бьёт по впечатлению о командной работе.',
-            say: 'Никогда не отмахивайся резко — паркуй в бэклог через приоритет.'
-          }
+          { t: '«Супер, давай 10 минут пообсуждаем шаблоны PDF и логотипы!»', grade: 'bad', fb: 'Не успеешь дойти до сбоев и цифр!' },
+          { t: '«Хорошая идея! Чтобы мы точно успели закрыть главный путь и цифры, запишу PDF на стикер „На потом“ — если останется время, вернёмся. Ок?»', grade: 'best', fb: 'Отличное управление временем и уважение к коллеге!', say: '«Запишу на парковку „На потом“, чтобы успеть закрыть основной сценарий».', stickies: [{ col: 1, color: 'y', text: 'На потом: выгрузка в PDF' }] },
+          { t: '«Нет, PDF никому не нужен».', grade: 'bad', fb: 'Резко — лучше мягко отложить через приоритет.' }
         ]
       },
       {
-        col: 2, stage: 'КАВЕРЗА 4 · «Слишком хаотично / пустота в голове»', stageClass: 's3',
-        speaker: 'Тренер', role: 'Момент, когда ты вдруг завис', ava: 'coach',
-        quote: '«Представь: на 25-й минуте в голове внезапно звенящая пустота, ты потерял нить и не знаешь, что сказать дальше. Что делаешь?»',
-        question: 'Самый рабочий ход в эту секунду?',
+        col: 2, stage: 'КАВЕРЗА 4 · Пустота в голове', stageClass: 's3',
+        speaker: 'Тренер', role: 'Если вдруг завис', ava: 'sit',
+        quote: '«На 25-й минуте в голове внезапно звенящая пустота, ты потерял нить. Что делаешь?»',
+        question: 'Самый рабочий приём в эту секунду?',
         options: [
-          {
-            t: 'Молчать 40 секунд с напряжённым лицом, пытаясь придумать идеальную гениальную фразу.',
-            grade: 'bad',
-            fb: 'Тишина усиливает панику у тебя и тревогу у интервьюеров.',
-            say: 'Перечитай вслух 2 последних стикера — мозг тут же подхватит нить!'
-          },
-          {
-            t: 'Спокойно сказать: «Секунду, сверюсь с тем, что мы уже собрали на доске…» → прочитать вслух 2 стикера из колонки «Понять» и спросить себя: «Мы закрыли эту боль? Какие тут могут быть ошибки?»',
-            grade: 'best',
-            fb: '100% рабочий приём! Чтение собственных стикеров вслух даёт тебе 15 секунд передышки, выглядит супер-структурно и моментально возвращает ход мысли.',
-            say: '«Секунду, сверюсь с доской: наша цель — [X], путь — [Y]. Давайте проверим, что тут может сломаться…»',
-            stickies: [{ col: 2, color: 'g', text: 'Анти-ступор: прочитать 2 стикера вслух!' }]
-          },
-          {
-            t: 'Сказать «Ну вроде я всё рассказал» на 25-й минуте.',
-            grade: 'bad',
-            fb: 'Сдаваться на полпути не нужно — всегда можно пройти по списку «3. ПРОВЕРИТЬ»: крайние случаи, метрики, запуск.',
-            say: 'Если кажется, что всё готово — переходи к «А что если сломалось?» и метрикам.'
-          }
-        ]
-      },
-      {
-        col: 2, stage: 'КАВЕРЗА 5 · Вопрос Вадима про ценность B2E', stageClass: 's3',
-        speaker: 'Вадим', role: 'Проверяет продуктовое мышление', ava: 'vadim',
-        quote: '«Слушай, операторы — наши внутренние сотрудники, они всё равно никуда не денутся, будут работать и в старом Excel. Зачем нам вообще вкладываться в удобный интерфейс?»',
-        question: 'Как аргументируешь бизнесу?',
-        options: [
-          {
-            t: '«Ну чтобы им было приятно работать и интерфейс выглядел красиво и современно!»',
-            grade: 'bad',
-            fb: 'Бизнес не покупает «красиво» во внутренних сервисах — ему нужен измеримый эффект.',
-            say: 'Переводи удобство в сэкономленные часы, отсутствие найма и снижение цены ошибки.'
-          },
-          {
-            t: '«Сотрудники не уйдут, но компания платит за плохой интерфейс живыми деньгами: лишние 10 минут на операцию × тысячи задач = десятки лишних ставок найма, плюс дорогие ошибки и текучка операторов».',
-            grade: 'best',
-            fb: 'В десятку!! Это буквально главный тезис Вадима Чекрыжова о B2E-дизайне: в масштабе Ozon секунды на операции превращаются в миллионы рублей.',
-            say: '«Плохой B2E-интерфейс стоит компании ставок найма, штрафов за ошибки и долгого онбординга новичков».',
-            stickies: [{ col: 2, color: 'g', text: 'Эффект B2E: минуты × масштаб = экономия ставок' }]
-          },
-          {
-            t: '«Потому что у конкурентов уже красивые внутренние админки».',
-            grade: 'bad',
-            fb: 'Во внутренних инструментах аргумент «как у конкурентов» почти не работает.',
-            say: 'Считай деньги, ошибки и пропускную способность команды.'
-          }
-        ]
-      },
-      {
-        col: 2, stage: 'КАВЕРЗА 6 · Что сделаешь в первую неделю после доски?', stageClass: 's3',
-        speaker: 'Настя', role: 'Финальный вопрос на зрелость', ava: 'nastya',
-        quote: '«Отлично поработали на доске! Представь, что завтра ты реально забираешь эту задачу в работу. Какие 3 шага сделаешь в первую неделю, прежде чем рисовать макеты?»',
-        question: 'Твой зрелый план старта?',
-        options: [
-          {
-            t: '«Сразу открою Figma и за 3 дня отрисую все 15 экранов в OZI, чтобы показать бизнесу».',
-            grade: 'bad',
-            fb: 'Рисовать до валидации с реальными сотрудниками и разработкой — высокий риск переделывать всё с нуля.',
-            say: 'Сначала живые пользователи, данные поддержки и ограничения API.'
-          },
-          {
-            t: '«Проведу опрос в Google Forms на 50 вопросов на всю компанию и буду ждать месяц».',
-            grade: 'mid',
-            fb: 'Опрос на 50 вопросов никто не заполнит, и он не покажет реальные обходные пути в Excel.',
-            say: 'Лучше 5 коротких наблюдений, как люди реально кликают в живой работе.'
-          },
-          {
-            t: '«1) Сяду рядом (или на созвон с шарингом) с 5 реальными операторами посмотреть, как они реально кликают сейчас; 2) Посмотрю топ-20 тикетов поддержки за месяц; 3) Синхронизируюсь с разработкой по реальным ограничениям API и соберу быстрый кликабельный прототип на тест».',
-            grade: 'best',
-            fb: 'Идеальный финал Senior-дизайнера!! Наблюдение вместо «догадок» + реальные тикеты + API + быстрый прототип до кода.',
-            say: '«5 живых наблюдений + топ тикетов поддержки + ограничения API + быстрый прототип до разработки».',
-            stickies: [{ col: 2, color: 'y', text: 'Неделя 1: 5 наблюдений + тикеты + API + прототип' }]
-          }
+          { t: 'Молчать 40 секунд, пытаясь придумать идеальную фразу.', grade: 'bad', fb: 'Тишина только усиливает тревогу.' },
+          { t: 'Спокойно сказать: «Секунду, сверюсь с тем, что мы уже записали…» → прочитать вслух 2 последних стикера и спросить: «А что тут может пойти не так?»', grade: 'best', fb: 'Работает безотказно! Даёт тебе 15 секунд передышки и выглядит очень структурно.', say: '«Сверюсь с доской: наша цель — [X], путь — [Y]. Давайте проверим, что тут может сломаться…»', stickies: [{ col: 2, color: 'g', text: 'Анти-ступор: прочитать 2 стикера вслух' }] },
+          { t: 'Сказать «Ну вроде я всё рассказал» на 25-й минуте.', grade: 'bad', fb: 'Всегда остаётся этап «Проверить» — сбои, цифры и пробный запуск.' }
         ]
       }
     ]
   }
 ];
 
+// ============================================================
+// STATE & ADAPTIVE ENGINE
+// ============================================================
 let state = {
-  tab: 'home',
-  lessonId: null,
-  stepIdx: 0,
+  tab: 'skills',       // 'skills' | 'cases' | 'sheet'
+  mode: null,          // null | 'skill' | 'case'
+  activeId: null,
+  queue: [],           // adaptive queue of { qIdx, isRepeat }
+  qPos: 0,
+  firstPassRight: 0,
+  firstPassTotal: 0,
   answered: null,
   boardOpen: true,
   boardStickies: [[], [], []],
-  score: 0,
-  xp: parseInt(localStorage.getItem('ozon_wb_xp') || '0', 10),
-  done: JSON.parse(localStorage.getItem('ozon_wb_done') || '{}')
+  xp: parseInt(localStorage.getItem('ozon_wb2_xp') || '0', 10),
+  skillScores: JSON.parse(localStorage.getItem('ozon_wb2_skills') || '{}'), // id -> 0..100
+  caseScores: JSON.parse(localStorage.getItem('ozon_wb2_cases') || '{}')
 };
 
-function saveProgress() {
-  localStorage.setItem('ozon_wb_xp', String(state.xp));
-  localStorage.setItem('ozon_wb_done', JSON.stringify(state.done));
+function save() {
+  localStorage.setItem('ozon_wb2_xp', String(state.xp));
+  localStorage.setItem('ozon_wb2_skills', JSON.stringify(state.skillScores));
+  localStorage.setItem('ozon_wb2_cases', JSON.stringify(state.caseScores));
 }
 
 function goTab(tab) {
   state.tab = tab;
-  state.lessonId = null;
+  state.mode = null;
+  state.activeId = null;
   document.querySelectorAll('.bn-btn').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   document.getElementById('bnav').style.display = 'block';
   render();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-function startLesson(id) {
-  state.lessonId = id;
-  state.stepIdx = 0;
+function startSkill(id) {
+  const sk = SKILLS.find(s => s.id === id);
+  state.mode = 'skill';
+  state.activeId = id;
+  state.queue = sk.questions.map((_, i) => ({ qIdx: i, isRepeat: false }));
+  state.qPos = 0;
+  state.firstPassRight = 0;
+  state.firstPassTotal = sk.questions.length;
   state.answered = null;
-  state.boardStickies = [[], [], []];
-  state.score = 0;
-  state.boardOpen = true;
   document.getElementById('bnav').style.display = 'none';
   render();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-function chooseOpt(idx) {
+function startCase(id) {
+  const cs = CASES.find(c => c.id === id);
+  state.mode = 'case';
+  state.activeId = id;
+  state.queue = cs.steps.map((_, i) => ({ qIdx: i, isRepeat: false }));
+  state.qPos = 0;
+  state.firstPassRight = 0;
+  state.firstPassTotal = cs.steps.length;
+  state.answered = null;
+  state.boardOpen = true;
+  state.boardStickies = [[], [], []];
+  document.getElementById('bnav').style.display = 'none';
+  render();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+function startWeakestSkill() {
+  // Pick first untouched skill, or lowest scored skill!
+  let target = SKILLS.find(s => !(s.id in state.skillScores));
+  if (!target) {
+    target = [...SKILLS].sort((a, b) => (state.skillScores[a.id] || 0) - (state.skillScores[b.id] || 0))[0];
+  }
+  startSkill(target.id);
+}
+
+function chooseAnswer(optIdx) {
   if (state.answered !== null) return;
-  const lesson = LESSONS.find(l => l.id === state.lessonId);
-  const step = lesson.steps[state.stepIdx];
-  const opt = step.options[idx];
-  state.answered = idx;
-  if (opt.grade === 'best') {
-    state.score += 1;
-    state.xp += 20;
-    saveProgress();
-  } else if (opt.grade === 'mid') {
-    state.xp += 10;
-    saveProgress();
+  state.answered = optIdx;
+  const item = state.queue[state.qPos];
+  let opt, bestOpt;
+
+  if (state.mode === 'skill') {
+    const sk = SKILLS.find(s => s.id === state.activeId);
+    const q = sk.questions[item.qIdx];
+    opt = q.options[optIdx];
+    bestOpt = q.options.find(o => o.grade === 'best');
+    if (opt.grade === 'best') {
+      if (!item.isRepeat) state.firstPassRight += 1;
+      state.xp += item.isRepeat ? 10 : 20;
+    } else {
+      // ADAPTIVE: push this exact question to the end of the drill to reinforce!
+      const alreadyQueued = state.queue.slice(state.qPos + 1).some(x => x.qIdx === item.qIdx);
+      if (!alreadyQueued) state.queue.push({ qIdx: item.qIdx, isRepeat: true });
+      if (opt.grade === 'mid') state.xp += 5;
+    }
+  } else {
+    const cs = CASES.find(c => c.id === state.activeId);
+    const st = cs.steps[item.qIdx];
+    opt = st.options[optIdx];
+    bestOpt = st.options.find(o => o.grade === 'best');
+    if (opt.grade === 'best') {
+      state.firstPassRight += 1;
+      state.xp += 20;
+    } else if (opt.grade === 'mid') {
+      state.xp += 10;
+    }
+    if (bestOpt && bestOpt.stickies) {
+      bestOpt.stickies.forEach(s => {
+        if (!state.boardStickies[s.col].some(x => x.text === s.text)) {
+          state.boardStickies[s.col].push(s);
+        }
+      });
+    }
   }
-  // Always add the best option's sticky notes onto the visual whiteboard so Anton sees how the board evolves!
-  const bestOpt = step.options.find(o => o.grade === 'best');
-  if (bestOpt && bestOpt.stickies) {
-    bestOpt.stickies.forEach(st => {
-      if (!state.boardStickies[st.col].some(x => x.text === st.text)) {
-        state.boardStickies[st.col].push(st);
-      }
-    });
-  }
+  save();
   render();
   setTimeout(() => {
     const fb = document.getElementById('fb-block');
@@ -1021,15 +1039,19 @@ function chooseOpt(idx) {
   }, 60);
 }
 
-function nextStep() {
-  const lesson = LESSONS.find(l => l.id === state.lessonId);
-  if (state.stepIdx < lesson.steps.length - 1) {
-    state.stepIdx += 1;
+function nextItem() {
+  if (state.qPos < state.queue.length - 1) {
+    state.qPos += 1;
     state.answered = null;
   } else {
-    state.stepIdx = lesson.steps.length; // summary
-    state.done[lesson.id] = Math.max(state.done[lesson.id] || 0, Math.round((state.score / lesson.steps.length) * 100));
-    saveProgress();
+    state.qPos = state.queue.length; // summary
+    const pct = Math.round((state.firstPassRight / state.firstPassTotal) * 100);
+    if (state.mode === 'skill') {
+      state.skillScores[state.activeId] = Math.max(state.skillScores[state.activeId] || 0, pct);
+    } else {
+      state.caseScores[state.activeId] = Math.max(state.caseScores[state.activeId] || 0, pct);
+    }
+    save();
   }
   render();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1040,14 +1062,22 @@ function toggleBoard() {
   render();
 }
 
+function skillStatus(id) {
+  if (!(id in state.skillScores)) return { cls: '', label: 'Не проверен', bar: '#475569', pct: 0 };
+  const pct = state.skillScores[id];
+  if (pct >= 80) return { cls: 'st-ok', label: `Сильно · ${pct}%`, bar: '#22C55E', pct };
+  if (pct >= 50) return { cls: 'st-mid', label: `Норм · ${pct}%`, bar: '#F59E0B', pct };
+  return { cls: 'st-weak', label: `Подкачать · ${pct}%`, bar: '#EF4444', pct };
+}
+
 function renderBoard(activeCol) {
   const titles = ['1. ПОНЯТЬ', '2. ПРИДУМАТЬ', '3. ПРОВЕРИТЬ'];
   const total = state.boardStickies.reduce((a, c) => a + c.length, 0);
   return `
     <div class="wb-box">
       <div class="wb-head">
-        <div class="wb-title"><span class="wb-dot"></span>Доска FigJam (${total} стик.)</div>
-        <button class="wb-toggle" onclick="toggleBoard()">${state.boardOpen ? 'Свернуть' : 'Показать доску'}</button>
+        <div class="wb-title"><span class="wb-dot"></span>Доска стикеров (${total})</div>
+        <button class="wb-toggle" onclick="toggleBoard()">${state.boardOpen ? 'Свернуть' : 'Показать'}</button>
       </div>
       ${state.boardOpen ? `
         <div class="wb-cols">
@@ -1056,7 +1086,7 @@ function renderBoard(activeCol) {
               <div class="wb-col-h">${t}</div>
               ${state.boardStickies[i].length
                 ? state.boardStickies[i].map(s => `<div class="sticky ${s.color}">${s.text}</div>`).join('')
-                : `<div class="wb-empty">${activeCol === i ? 'Ждёт ответа…' : '—'}</div>`
+                : `<div class="wb-empty">${activeCol === i ? 'Ждёт хода…' : '—'}</div>`
               }
             </div>
           `).join('')}
@@ -1066,47 +1096,81 @@ function renderBoard(activeCol) {
   `;
 }
 
-function renderHome() {
-  const doneCount = Object.keys(state.done).length;
+// ============================================================
+// VIEWS
+// ============================================================
+function pluralRu(n, one, few, many) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return `${n} ${one}`;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return `${n} ${few}`;
+  return `${n} ${many}`;
+}
+
+function renderSkillsTab() {
+  const tested = SKILLS.filter(s => s.id in state.skillScores).length;
+  const avg = tested
+    ? Math.round(SKILLS.reduce((sum, s) => sum + (state.skillScores[s.id] || 0), 0) / SKILLS.length)
+    : 0;
+  let nextSkill = SKILLS.find(s => !(s.id in state.skillScores));
+  let ctaTxt = nextSkill
+    ? `⚡ Начать: ${nextSkill.short} (${pluralRu(nextSkill.questions.length, 'вопрос', 'вопроса', 'вопросов')})`
+    : '🔁 Подкачать самое слабое место';
+  if (!nextSkill) {
+    const weakest = [...SKILLS].sort((a, b) => (state.skillScores[a.id] || 0) - (state.skillScores[b.id] || 0))[0];
+    ctaTxt = (state.skillScores[weakest.id] || 0) >= 85
+      ? '🎯 Все 6 навыков зелёные! Идём в кейсы Ozon →'
+      : `🔁 Добить слабое место: ${weakest.short}`;
+  }
+
   return `
     <header class="hdr">
       <div class="hdr-brand">
-        <div class="hdr-logo">WB</div>
+        <div class="hdr-logo">6</div>
         <div>
-          <div class="hdr-title">Вайтборд Ozon B2E</div>
-          <div class="hdr-sub">Пройдено уроков: ${doneCount} из ${LESSONS.length}</div>
+          <div class="hdr-title">Тренажёр по этапам</div>
+          <div class="hdr-sub">Проверено навыков: ${tested} из 6</div>
         </div>
       </div>
       <div class="xp-pill">⚡ ${state.xp} XP</div>
     </header>
 
-    <div class="hero-card">
-      <div class="hero-tag">● Без рисования UI · стикеры и логика</div>
-      <h1 class="hero-h">Тренажёр под Вадима и Настю</h1>
-      <p class="hero-p">Проходи короткие уроки с телефона. На каждом шаге выбирай ход — и смотри, как сама собирается доска FigJam.</p>
-      <div class="formula-row">
-        <div class="f-chip"><b>1. ПОНЯТЬ</b><span>боль · рамки</span></div>
-        <div class="f-chip"><b>2. ПРИДУМАТЬ</b><span>2 идеи · путь</span></div>
-        <div class="f-chip"><b>3. ПРОВЕРИТЬ</b><span>ошибки · цифры</span></div>
+    <div class="dash">
+      <div class="dash-top">
+        <h1 class="dash-h">Твоя карта 6 навыков</h1>
+        <span class="dash-pct">${avg}%</span>
       </div>
+      <p class="dash-p">Тренируй по одному этапу за 3 минуты. Если ошибся — вопрос вернётся в конце урока, пока логика не закрепится.</p>
+      <div class="radar-grid">
+        ${SKILLS.map(s => {
+          const st = skillStatus(s.id);
+          const icon = st.cls === 'st-ok' ? '🟢' : (st.cls === 'st-mid' ? '🟡' : (st.cls === 'st-weak' ? '🔴' : '⚪'));
+          return `
+            <button class="r-pill ${st.cls}" onclick="startSkill('${s.id}')">
+              <div class="r-pill-top"><span>${icon}</span><span>${s.id in state.skillScores ? st.pct + '%' : '—'}</span></div>
+              <b>${s.short}</b>
+            </button>
+          `;
+        }).join('')}
+      </div>
+      <button class="smart-btn" onclick="${!nextSkill && avg >= 85 ? "goTab('cases')" : "startWeakestSkill()"}">${ctaTxt}</button>
     </div>
 
-    <div class="sec-label">Маршрут подготовки (от простого к Ozon ОРД)</div>
-    <div class="lesson-list">
-      ${LESSONS.map((l, idx) => {
-        const pct = state.done[l.id] || 0;
-        const isDone = l.id in state.done;
+    <div class="sec-label"><span>6 навыков по порядку процесса</span><span style="white-space:nowrap">~3 мин каждый</span></div>
+    <div class="list">
+      ${SKILLS.map((s, idx) => {
+        const st = skillStatus(s.id);
+        const tagCls = st.cls === 'st-ok' ? 'g' : (st.cls === 'st-mid' ? 'a' : (st.cls === 'st-weak' ? 'r' : ''));
         return `
-          <button class="l-card ${isDone ? 'done' : ''}" onclick="startLesson('${l.id}')">
-            <div class="l-num">${isDone ? '✓' : idx + 1}</div>
-            <div class="l-body">
-              <div class="l-top">
-                <span class="l-lvl ${l.lvlClass}">${l.level}</span>
-                <span class="l-time">${l.time} · ${l.steps.length} шага</span>
+          <button class="card ${st.cls}" onclick="startSkill('${s.id}')">
+            <div class="c-num">${st.cls === 'st-ok' ? '✓' : idx + 1}</div>
+            <div class="c-body">
+              <div class="c-top">
+                <span class="tag ${tagCls}">${s.id in state.skillScores ? st.label : s.stepLabel}</span>
+                <span class="c-meta">${pluralRu(s.questions.length, 'ситуация', 'ситуации', 'ситуаций')}</span>
               </div>
-              <div class="l-title">${l.title}</div>
-              <div class="l-desc">${l.desc}</div>
-              ${isDone ? `<div class="l-prog"><i style="width:${Math.max(pct, 25)}%"></i></div>` : ''}
+              <div class="c-title">${s.title}</div>
+              <div class="c-desc">${s.desc}</div>
+              ${s.id in state.skillScores ? `<div class="c-bar"><i style="width:${Math.max(st.pct, 15)}%;background:${st.bar}"></i></div>` : ''}
             </div>
           </button>
         `;
@@ -1115,66 +1179,202 @@ function renderHome() {
   `;
 }
 
-function renderLesson() {
-  const lesson = LESSONS.find(l => l.id === state.lessonId);
-  if (state.stepIdx >= lesson.steps.length) {
-    const nextIdx = LESSONS.findIndex(l => l.id === lesson.id) + 1;
-    const nextLesson = LESSONS[nextIdx];
+function renderCasesTab() {
+  const doneCnt = Object.keys(state.caseScores).length;
+  return `
+    <header class="hdr">
+      <div class="hdr-brand">
+        <div class="hdr-logo">OZ</div>
+        <div>
+          <div class="hdr-title">Сквозные кейсы Ozon</div>
+          <div class="hdr-sub">Пройдено: ${doneCnt} из ${CASES.length} · с живой доской</div>
+        </div>
+      </div>
+      <div class="xp-pill">⚡ ${state.xp} XP</div>
+    </header>
+
+    <div class="rule-strip">
+      <b>Когда проходить:</b> когда прогонишь 6 отдельных навыков — тут собираем <b>целую доску из 3 колонок</b> от старта до финала на задачах в стиле Вадима и Насти.
+    </div>
+
+    <div class="list">
+      ${CASES.map((c, idx) => {
+        const isDone = c.id in state.caseScores;
+        const pct = state.caseScores[c.id] || 0;
+        return `
+          <button class="card ${isDone ? 'st-ok' : ''}" onclick="startCase('${c.id}')">
+            <div class="c-num">${isDone ? '✓' : idx + 1}</div>
+            <div class="c-body">
+              <div class="c-top">
+                <span class="tag ${c.tagCls}">${c.level}</span>
+                <span class="c-meta">${c.time} · ${c.steps.length} шага</span>
+              </div>
+              <div class="c-title">${c.title}</div>
+              <div class="c-desc">${c.desc}</div>
+              ${isDone ? `<div class="c-bar"><i style="width:${Math.max(pct, 25)}%;background:#22C55E"></i></div>` : ''}
+            </div>
+          </button>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function renderSkillDrill() {
+  const sk = SKILLS.find(s => s.id === state.activeId);
+  if (state.qPos >= state.queue.length) {
+    const pct = Math.round((state.firstPassRight / state.firstPassTotal) * 100);
+    const nextIdx = SKILLS.findIndex(s => s.id === sk.id) + 1;
+    const nextSk = SKILLS[nextIdx];
+    const verdict = pct >= 80
+      ? 'Отлично! Этот этап у тебя уже уверенный.'
+      : (pct >= 50 ? 'Неплохо, но можно ещё раз прогнать завтра за 2 минуты.' : 'Хорошо, что поймали это сейчас — мы уже повторили ошибки, завтра закрепим ещё раз!');
     return `
       <div class="quiz-top">
-        <button class="icon-btn" onclick="goTab('home')">✕</button>
+        <button class="icon-btn" onclick="goTab('skills')">✕</button>
         <div class="bar-wrap"><div class="bar-fill" style="width:100%"></div></div>
         <div class="step-cnt">Готово</div>
       </div>
 
       <div class="sum-hero">
-        <div class="sum-ico">🎯</div>
-        <h2 class="sum-h">Урок пройден! (${state.score} из ${lesson.steps.length} точно)</h2>
-        <p class="sum-p">Вот так выглядит твоя готовая доска по этой задаче — без единого нарисованного экрана.</p>
+        <div style="font-size:32px">${pct >= 80 ? '🟢' : (pct >= 50 ? '🟡' : '🔴')}</div>
+        <h2 class="sum-h">${sk.short}: ${pct}% с первой попытки</h2>
+        <p class="sum-p">${verdict}</p>
       </div>
 
-      ${renderBoard(-1)}
+      <div class="rule-strip">${sk.rule}</div>
 
-      <div class="takeaways">
-        <h4>Что забрать с собой на созвон</h4>
-        <ul>${lesson.takeaways.map(t => `<li>${t}</li>`).join('')}</ul>
-      </div>
-
-      ${nextLesson
-        ? `<button class="cta-btn" onclick="startLesson('${nextLesson.id}')">Следующий урок: ${nextLesson.level} →</button>`
-        : `<button class="cta-btn" onclick="goTab('sheet')">Открыть «Лист на 3 шага» →</button>`
+      ${nextSk
+        ? `<button class="cta-btn" onclick="startSkill('${nextSk.id}')">Дальше: ${nextSk.title} →</button>`
+        : `<button class="cta-btn" onclick="goTab('cases')">Все 6 навыков пройдены → Кейсы Ozon!</button>`
       }
-      <button class="cta-btn sec" onclick="goTab('home')">К списку всех уроков</button>
+      <button class="cta-btn sec" onclick="startSkill('${sk.id}')">Пройти этот навык ещё раз</button>
+      <button class="cta-btn sec" onclick="goTab('skills')">К карте всех 6 навыков</button>
     `;
   }
 
-  const step = lesson.steps[state.stepIdx];
-  const pct = Math.round(((state.stepIdx + (state.answered !== null ? 1 : 0)) / lesson.steps.length) * 100);
+  const item = state.queue[state.qPos];
+  const q = sk.questions[item.qIdx];
+  const pct = Math.round(((state.qPos + (state.answered !== null ? 1 : 0)) / state.queue.length) * 100);
+  const letters = ['А', 'Б', 'В'];
+  const chosen = state.answered !== null ? q.options[state.answered] : null;
+  const bestOpt = q.options.find(o => o.grade === 'best');
+
+  return `
+    <div class="quiz-top">
+      <button class="icon-btn" onclick="goTab('skills')">✕</button>
+      <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div>
+      <div class="step-cnt">${state.qPos + 1} / ${state.queue.length}</div>
+    </div>
+
+    <div class="rule-strip">${sk.rule}</div>
+
+    <div>
+      ${item.isRepeat ? `<span class="rep-pill">🔁 Повтор после ошибки</span>` : ''}
+      <span class="stage-pill ${sk.stageClass}">${sk.short} · ${q.ctx}</span>
+    </div>
+
+    <div class="prompt-card">
+      <div class="sp-row">
+        <div class="sp-ava sit">${state.qPos + 1}</div>
+        <div>
+          <div class="sp-name">Ситуация: ${q.ctx}</div>
+          <div class="sp-role">${sk.title}</div>
+        </div>
+      </div>
+      <p class="pr-txt">${q.text}</p>
+      <div class="pr-q">${q.q}</div>
+    </div>
+
+    <div class="opts">
+      ${q.options.map((o, i) => {
+        let cls = '';
+        if (state.answered !== null) {
+          if (i === state.answered) cls = o.grade === 'best' ? 'best' : (o.grade === 'mid' ? 'mid' : 'wrong');
+          else if (o.grade === 'best') cls = 'best';
+          else cls = 'dim';
+        }
+        return `
+          <button class="opt ${cls}" ${state.answered !== null ? 'disabled' : ''} onclick="chooseAnswer(${i})">
+            <span class="opt-ltr">${letters[i]}</span>
+            <span>${o.t}</span>
+          </button>
+        `;
+      }).join('')}
+    </div>
+
+    ${chosen ? `
+      <div id="fb-block" class="fb ${chosen.grade === 'best' ? 'good' : (chosen.grade === 'mid' ? 'warn' : 'bad')}">
+        <div class="fb-h">
+          ${chosen.grade === 'best' ? '✓ Точно! Закрепили (+20 XP)' : '✕ Запомни на повтор — вернёмся к этому в конце урока'}
+        </div>
+        <p class="fb-txt">${chosen.fb}</p>
+        <div class="say-box">
+          <b>Как сказать простыми словами и что записать на стикер</b>
+          ${bestOpt.say}
+          ${bestOpt.sticky ? `<div class="sticky-preview"><span class="sticky ${bestOpt.sticky.color}">📌 ${bestOpt.sticky.text}</span></div>` : ''}
+        </div>
+      </div>
+      <button class="cta-btn" onclick="nextItem()">${state.qPos < state.queue.length - 1 ? 'Дальше →' : 'Посмотреть результат навыка →'}</button>
+    ` : ''}
+  `;
+}
+
+function renderCaseDrill() {
+  const cs = CASES.find(c => c.id === state.activeId);
+  if (state.qPos >= cs.steps.length) {
+    const nextIdx = CASES.findIndex(c => c.id === cs.id) + 1;
+    const nextCs = CASES[nextIdx];
+    return `
+      <div class="quiz-top">
+        <button class="icon-btn" onclick="goTab('cases')">✕</button>
+        <div class="bar-wrap"><div class="bar-fill" style="width:100%"></div></div>
+        <div class="step-cnt">Готово</div>
+      </div>
+      <div class="sum-hero">
+        <div style="font-size:32px">🎯</div>
+        <h2 class="sum-h">Кейс собран! (${state.firstPassRight} из ${cs.steps.length})</h2>
+        <p class="sum-p">Вот твоя готовая доска из 3 колонок — без единого нарисованного экрана.</p>
+      </div>
+      ${renderBoard(-1)}
+      <div class="takeaways">
+        <h4>Что запомнить из этого кейса</h4>
+        <ul>${cs.takeaways.map(t => `<li>${t}</li>`).join('')}</ul>
+      </div>
+      ${nextCs
+        ? `<button class="cta-btn" onclick="startCase('${nextCs.id}')">Следующий кейс: ${nextCs.level} →</button>`
+        : `<button class="cta-btn" onclick="goTab('skills')">Вернуться к карте 6 навыков</button>`
+      }
+      <button class="cta-btn sec" onclick="goTab('cases')">К списку кейсов</button>
+    `;
+  }
+
+  const step = cs.steps[state.qPos];
+  const pct = Math.round(((state.qPos + (state.answered !== null ? 1 : 0)) / cs.steps.length) * 100);
   const letters = ['А', 'Б', 'В'];
   const chosen = state.answered !== null ? step.options[state.answered] : null;
   const bestOpt = step.options.find(o => o.grade === 'best');
 
   return `
     <div class="quiz-top">
-      <button class="icon-btn" onclick="goTab('home')">✕</button>
+      <button class="icon-btn" onclick="goTab('cases')">✕</button>
       <div class="bar-wrap"><div class="bar-fill" style="width:${pct}%"></div></div>
-      <div class="step-cnt">${state.stepIdx + 1} / ${lesson.steps.length}</div>
+      <div class="step-cnt">${state.qPos + 1} / ${cs.steps.length}</div>
     </div>
 
     ${renderBoard(step.col)}
-
     <div class="stage-pill ${step.stageClass}">${step.stage}</div>
 
-    <div class="speaker-card">
-      <div class="speaker-row">
+    <div class="prompt-card">
+      <div class="sp-row">
         <div class="sp-ava ${step.ava}">${step.speaker[0]}</div>
         <div>
           <div class="sp-name">${step.speaker}</div>
           <div class="sp-role">${step.role}</div>
         </div>
       </div>
-      <p class="sp-quote">${step.quote}</p>
-      <div class="sp-q">${step.question}</div>
+      <p class="pr-txt">${step.quote}</p>
+      <div class="pr-q">${step.question}</div>
     </div>
 
     <div class="opts">
@@ -1186,7 +1386,7 @@ function renderLesson() {
           else cls = 'dim';
         }
         return `
-          <button class="opt ${cls}" ${state.answered !== null ? 'disabled' : ''} onclick="chooseOpt(${i})">
+          <button class="opt ${cls}" ${state.answered !== null ? 'disabled' : ''} onclick="chooseAnswer(${i})">
             <span class="opt-ltr">${letters[i]}</span>
             <span>${o.t}</span>
           </button>
@@ -1196,113 +1396,68 @@ function renderLesson() {
 
     ${chosen ? `
       <div id="fb-block" class="fb ${chosen.grade === 'best' ? 'good' : (chosen.grade === 'mid' ? 'warn' : 'bad')}">
-        <div class="fb-h">
-          ${chosen.grade === 'best' ? '✓ Точное попадание! (+20 XP)' : (chosen.grade === 'mid' ? '◐ Неплохо, но можно сильнее (+10 XP)' : '✕ Тут Вадим/Настя поймают')}
-        </div>
+        <div class="fb-h">${chosen.grade === 'best' ? '✓ Точное попадание! (+20 XP)' : (chosen.grade === 'mid' ? '◐ Норм, но можно сильнее' : '✕ Тут Вадим/Настя поймают')}</div>
         <p class="fb-txt">${chosen.fb}</p>
         <div class="say-box">
-          <b>Что сказать голосом (и что легло на доску)</b>
-          ${chosen.grade === 'best' ? chosen.say : bestOpt.say}
+          <b>Что сказать голосом (и приклеить на доску)</b>
+          ${bestOpt.say}
         </div>
       </div>
-      <button class="cta-btn" onclick="nextStep()">${state.stepIdx < lesson.steps.length - 1 ? 'Дальше →' : 'Посмотреть готовую доску →'}</button>
+      <button class="cta-btn" onclick="nextItem()">${state.qPos < cs.steps.length - 1 ? 'Дальше →' : 'Посмотреть готовую доску →'}</button>
     ` : ''}
   `;
 }
 
-function renderSheet() {
+function renderSheetTab() {
   return `
     <header class="hdr">
       <div class="hdr-brand">
         <div class="hdr-logo">3</div>
         <div>
-          <div class="hdr-title">Лист на стену · 3 шага</div>
+          <div class="hdr-title">Шпаргалка · 3 шага</div>
           <div class="hdr-sub">Читай сверху вниз, если словил пустоту</div>
         </div>
       </div>
     </header>
 
     <div class="cs-card">
-      <h3>🎬 Старт (30 секунд)</h3>
-      <div class="cs-quote">«Давайте пойдём в 3 шага: сначала поймём задачу и рамки, потом придумаем решение стикерами, в конце проверим ошибки и метрики. Ок?»</div>
+      <h3>🎬 Старт (первые 30 секунд)</h3>
+      <div class="cs-quote">«Давайте пойдём в 3 шага: сначала поймём задачу и рамки, потом придумаем решение стикерами, в конце проверим сбои и цифры. Ок?»</div>
     </div>
 
     <div class="cs-card">
       <h3>1️⃣ ПОНЯТЬ (~15 мин)</h3>
       <ul>
-        <li><b>Что болит?</b> Время, деньги, ошибки, тикеты? Где главное узкое место?</li>
-        <li><b>Кто участвует и как сейчас?</b> Все роли + текущий костыль (Excel / чаты).</li>
-        <li><b>Какие ограничения?</b> Сроки, старое API, безопасность, платформа.</li>
+        <li><b>Что болит?</b> Время, деньги, ошибки? Где главная пробка?</li>
+        <li><b>Кто люди и как делают сейчас?</b> Все стороны (кто просит / кто проверяет / кто делает руками).</li>
+        <li><b>Какие ограничения?</b> Сроки, сервер, правила безопасности.</li>
       </ul>
-      <div class="cs-quote">«Фиксирую рамки: в первую версию берём [X], остальное — на потом. Договорились?»</div>
+      <div class="cs-quote">«В первую версию берём [X], остальное — на потом. Договорились?»</div>
     </div>
 
     <div class="cs-card">
       <h3>2️⃣ ПРИДУМАТЬ (~25 мин)</h3>
       <ul>
-        <li>Накидай <b>2 варианта</b> (совсем простой vs сбалансированный MVP) → <b>выбери 1</b> и объясни почему.</li>
-        <li>Разложи <b>5–6 стикеров пути</b> слева направо + <b>статусы</b> (без рисования UI!).</li>
+        <li>Назови <b>2–3 варианта</b> (простой / золотая середина / идеал на потом) и выбери один.</li>
+        <li>Разложи <b>5–6 шагов пути стикерами</b> + статусы (рисовать экраны не надо!).</li>
       </ul>
     </div>
 
     <div class="cs-card">
       <h3>3️⃣ ПРОВЕРИТЬ (~15 мин)</h3>
       <ul>
-        <li><b>3 вопроса «А что если…?»</b>: ошибка/отмена · наплыв 100 штук · ответственный в отпуске / тормозит API.</li>
-        <li><b>2–3 B2E-метрики:</b> время на задачу, доля ошибок/возвратов, тикеты в поддержку.</li>
-        <li><b>Запуск:</b> сначала пилот на 1 отделе, не «рубильником» на всех.</li>
+        <li><b>4 проверки «А что если…?»</b>: ошибся/отменил · наплыв 100 штук · начальник в отпуске · сервер тормозит.</li>
+        <li><b>2–3 простые цифры:</b> время на задачу, число ошибок, обращения в чаты/поддержку.</li>
+        <li><b>Запуск:</b> сначала пробно на 1 отделе, потом на всех.</li>
       </ul>
     </div>
 
     <div class="cs-card">
-      <h3>🛟 Если в голове пустота</h3>
-      <div class="cs-quote">«Секунду, сверюсь с тем, что мы уже записали на доске…» *(прочитай вслух 2 последних стикера — мозг тут же подхватит нить!)*</div>
-    </div>
-  `;
-}
-
-function renderOzon() {
-  return `
-    <header class="hdr">
-      <div class="hdr-brand">
-        <div class="hdr-logo">O</div>
-        <div>
-          <div class="hdr-title">Кто в комнате и что ценят</div>
-          <div class="hdr-sub">Ozon Tech · Внутренние и операционные сервисы</div>
-        </div>
-      </div>
-    </header>
-
-    <div class="cs-card">
-      <h3>👤 Вадим Чекрыжов · Лид отдела (B2E)</h3>
+      <h3>👥 Кто будет на звонке</h3>
       <ul>
-        <li>Руководит дизайном <b>внутренних сервисов Ozon</b> (500+ инструментов на базе дизайн-системы <b>OZI</b>).</li>
-        <li><b>На что смотрит:</b> экономия времени сотрудников (часы × объём = деньги), снижение ошибок, понятный бизнес-эффект, отношение без снобизма к «табличкам и формам».</li>
-        <li><b>Что точно зайдёт:</b> сужение до MVP, B2E-метрики (не DAU/MAU!) и безопасный запуск через пилот.</li>
-      </ul>
-    </div>
-
-    <div class="cs-card">
-      <h3>👤 Настя · Дизайн-лид операционных сервисов</h3>
-      <ul>
-        <li>Ведёт сложные операционные контуры (в т.ч. доступы / правила / <b>Ozon ОРД</b>).</li>
-        <li><b>На что смотрит:</b> аккуратность логики, роли и права, статусная модель, «защита от дурака», крайние случаи и комфорт в диалоге.</li>
-      </ul>
-    </div>
-
-    <div class="cs-card">
-      <h3>👤 Вика · Старший дизайнер</h3>
-      <ul>
-        <li>Тихая, внимательно слушает, может задать 1–2 точечных вопроса про UX-деталь. Если вопрос уводит в сторону — вежливо <b>паркуй на стикер «Фаза 2»</b>.</li>
-      </ul>
-    </div>
-
-    <div class="cs-card">
-      <h3>⚡ Твои главные козыри из Эквио</h3>
-      <ul>
-        <li><b>Массовые операции и фоновые процессы</b> (не вешаем экран на 500 строках).</li>
-        <li><b>Роли, права и замещение</b> (многоначалие, отпуск руководителя, аудит-таймлайн).</li>
-        <li><b>Защита от ошибок и мягкий запуск</b> (превалидация до отправки, пилот с возвратом к старой версии).</li>
+        <li><b>Вадим Чекрыжов</b> (лид отдела) — любит простые понятные цифры (время × люди = экономия), пробный запуск и уважение к рабочим инструментам.</li>
+        <li><b>Настя</b> (лид команды) — смотрит на логику, права, статусы, сбои и комфорт общения.</li>
+        <li><b>Вика</b> — тихая, может задать точечный вопрос (если уводит в сторону — мягко на стикер «На потом»).</li>
       </ul>
     </div>
   `;
@@ -1310,17 +1465,17 @@ function renderOzon() {
 
 function render() {
   const root = document.getElementById('app');
-  if (state.lessonId) root.innerHTML = renderLesson();
-  else if (state.tab === 'home') root.innerHTML = renderHome();
-  else if (state.tab === 'sheet') root.innerHTML = renderSheet();
-  else root.innerHTML = renderOzon();
+  if (state.mode === 'skill') root.innerHTML = renderSkillDrill();
+  else if (state.mode === 'case') root.innerHTML = renderCaseDrill();
+  else if (state.tab === 'skills') root.innerHTML = renderSkillsTab();
+  else if (state.tab === 'cases') root.innerHTML = renderCasesTab();
+  else root.innerHTML = renderSheetTab();
 }
 
-// Optional preview query param for quick visual checks
 const _qp = new URLSearchParams(location.search);
-if (_qp.get('preview') === 'ord') {
-  startLesson('ord-bulk-acts');
-  chooseOpt(0);
+if (_qp.get('preview') === 'skill') {
+  startSkill('sk-1-questions');
+  chooseAnswer(1);
 } else {
   render();
 }
