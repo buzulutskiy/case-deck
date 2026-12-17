@@ -1,0 +1,1451 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Спокойный разбор вайтборда · Лонгрид для прогулки</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --surface-soft: #f3f1ec;
+    --surface-say: #eef4ff;
+    --border: #e4e0d8;
+    --border-strong: #c8c2b6;
+    --ink: #161616;
+    --ink-soft: #4a4843;
+    --ink-dim: #6f6c65;
+    --accent: #005bff;
+    --accent-soft: rgba(0, 91, 255, 0.09);
+    --green: #147a43;
+    --green-soft: #edf8f1;
+    --amber: #9a5800;
+    --amber-soft: #fff6e5;
+    --red: #b52626;
+    --red-soft: #fdf0f0;
+    --base-size: 17.5px;
+    --radius: 16px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #111214;
+    --surface: #1a1c20;
+    --surface-soft: #22252b;
+    --surface-say: #162238;
+    --border: #2c3038;
+    --border-strong: #3f4552;
+    --ink: #f1f2f4;
+    --ink-soft: #c5c8d0;
+    --ink-dim: #8f96a3;
+    --accent: #5b9bff;
+    --accent-soft: rgba(91, 155, 255, 0.14);
+    --green: #4cd084;
+    --green-soft: rgba(76, 208, 132, 0.11);
+    --amber: #f5b952;
+    --amber-soft: rgba(245, 185, 82, 0.12);
+    --red: #ff7a7a;
+    --red-soft: rgba(255, 122, 122, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: var(--base-size);
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+
+  /* Reading progress bar */
+  .progress-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: transparent;
+    z-index: 200;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.08s linear;
+  }
+
+  /* Sticky top bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+  }
+  .topbar-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .ctrl-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .ctrl-btn:active {
+    transform: scale(0.96);
+  }
+
+  /* Horizontal quick nav */
+  .nav-strip {
+    max-width: 700px;
+    margin: 8px auto 0;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .nav-strip::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    flex: 0 0 auto;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .nav-pill:active,
+  .nav-pill:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* Main container */
+  .wrap {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px 18px 24px;
+  }
+
+  /* Hero */
+  .hero {
+    margin-bottom: 26px;
+    padding-bottom: 22px;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .kicker {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    margin: 0 0 12px;
+    font-size: 1.72rem;
+    line-height: 1.18;
+    font-weight: 850;
+    letter-spacing: -0.025em;
+  }
+  .lead {
+    margin: 0 0 16px;
+    font-size: 1.02rem;
+    color: var(--ink-soft);
+  }
+
+  /* Timeline overview */
+  .roadmap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .road-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .road-num {
+    font-size: 11.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .road-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .road-sub {
+    font-size: 0.78rem;
+    color: var(--ink-dim);
+    margin-top: 2px;
+  }
+
+  /* Section headings */
+  section {
+    scroll-margin-top: 102px;
+    margin-top: 38px;
+  }
+  .sec-label {
+    font-size: 12px;
+    font-weight: 850;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 1.42rem;
+    line-height: 1.22;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+  }
+  h3 {
+    margin: 22px 0 8px;
+    font-size: 1.12rem;
+    line-height: 1.3;
+    font-weight: 800;
+  }
+  p {
+    margin: 0 0 12px;
+  }
+  ul {
+    margin: 0 0 14px;
+    padding-left: 20px;
+  }
+  li {
+    margin-bottom: 7px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 16px;
+    margin: 14px 0;
+  }
+  .card.strong {
+    border: 1.5px solid var(--accent);
+  }
+  .card-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 850;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    background: var(--surface-soft);
+    color: var(--ink-soft);
+  }
+  .card-tag.blue { background: var(--accent-soft); color: var(--accent); }
+  .card-tag.green { background: var(--green-soft); color: var(--green); }
+  .card-tag.amber { background: var(--amber-soft); color: var(--amber); }
+  .card-tag.red { background: var(--red-soft); color: var(--red); }
+
+  /* Read-aloud speech box */
+  .say {
+    background: var(--surface-say);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    padding: 12px 14px;
+    margin: 10px 0 12px;
+    font-size: 0.98rem;
+  }
+  .say-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 850;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .say p:last-child { margin-bottom: 0; }
+
+  /* Note / insight callout */
+  .note {
+    background: var(--surface-soft);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 12px 0;
+    font-size: 0.93rem;
+    color: var(--ink-soft);
+  }
+  .note strong { color: var(--ink); }
+
+  .warn {
+    background: var(--amber-soft);
+    border-left: 4px solid var(--amber);
+    border-radius: 0 12px 12px 0;
+    padding: 12px 14px;
+    margin: 12px 0;
+    font-size: 0.94rem;
+  }
+  .warn strong { color: var(--amber); }
+
+  .good {
+    background: var(--green-soft);
+    border-left: 4px solid var(--green);
+    border-radius: 0 12px 12px 0;
+    padding: 12px 14px;
+    margin: 12px 0;
+    font-size: 0.95rem;
+  }
+
+  /* Solution recipe card */
+  .recipe {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+    margin: 12px 0;
+  }
+  .recipe-head {
+    font-size: 1rem;
+    font-weight: 850;
+    margin-bottom: 6px;
+  }
+  .recipe-arrow {
+    font-weight: 800;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 8px 11px;
+    border-radius: 10px;
+    margin: 8px 0;
+    line-height: 1.4;
+  }
+  .recipe-ex {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  /* Full worked case card */
+  .case {
+    background: var(--surface);
+    border: 1.5px solid var(--border-strong);
+    border-radius: 18px;
+    padding: 18px 16px;
+    margin: 22px 0;
+  }
+  .case-num {
+    font-size: 12px;
+    font-weight: 850;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+  }
+  .case-title {
+    margin: 4px 0 10px;
+    font-size: 1.24rem;
+    line-height: 1.25;
+    font-weight: 850;
+  }
+  .case-brief {
+    background: var(--surface-soft);
+    border-radius: 12px;
+    padding: 12px 13px;
+    font-size: 0.93rem;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+    border-left: 3px solid var(--border-strong);
+  }
+  .case-step {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border-strong);
+  }
+  .case-step-title {
+    font-size: 0.85rem;
+    font-weight: 850;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-dim);
+    margin-bottom: 8px;
+  }
+
+  .qa-pair {
+    background: var(--surface-soft);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin: 8px 0;
+    font-size: 0.94rem;
+  }
+  .qa-q {
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .qa-a {
+    color: var(--ink-soft);
+  }
+  .qa-why {
+    font-size: 0.86rem;
+    color: var(--green);
+    font-weight: 700;
+    margin-top: 5px;
+  }
+
+  .step-list {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 10px;
+  }
+  .step-list li {
+    background: var(--surface-soft);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+  }
+  .step-list li strong {
+    color: var(--ink);
+  }
+  .check-line {
+    display: block;
+    font-size: 0.87rem;
+    color: var(--green);
+    font-weight: 700;
+    margin-top: 4px;
+  }
+
+  /* Case index pills */
+  .case-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 12px 0 18px;
+  }
+  .case-link {
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 750;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    padding: 6px 11px;
+    border-radius: 10px;
+  }
+  .case-link:active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Final calm footer */
+  .final-box {
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    padding: 20px 18px;
+    margin-top: 34px;
+  }
+
+  .top-float {
+    position: fixed;
+    right: 14px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 150;
+    background: var(--ink);
+    color: var(--bg);
+    border: none;
+    border-radius: 999px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .top-float.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @media (max-width: 420px) {
+    .roadmap { grid-template-columns: 1fr; }
+    .wrap { padding: 16px 15px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Вайтборд в 16:00 · Лонгрид</div>
+    <div class="controls">
+      <button class="ctrl-btn" id="fontDown" aria-label="Уменьшить шрифт">A−</button>
+      <button class="ctrl-btn" id="fontUp" aria-label="Увеличить шрифт">A+</button>
+      <button class="ctrl-btn" id="themeBtn" aria-label="Переключить тему">🌙</button>
+    </div>
+  </div>
+  <nav class="nav-strip">
+    <a class="nav-pill" href="#step1">1. Задача</a>
+    <a class="nav-pill" href="#step2">2. Вопросы</a>
+    <a class="nav-pill" href="#step3">3. Решение</a>
+    <a class="nav-pill" href="#step4">4. Финал</a>
+    <a class="nav-pill" href="#recipes">6 приёмов</a>
+    <a class="nav-pill" href="#cases">7 разборов</a>
+    <a class="nav-pill" href="#rescue">Спасатели</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ==================== HERO ==================== -->
+  <div class="hero">
+    <span class="kicker">Читать вслух на прогулке · ~15 минут</span>
+    <h1>Спокойный разбор вайтборда от начала до конца</h1>
+    <p class="lead">
+      Ничего зубрить не нужно. Просто иди, читай вслух синие блоки <strong>«Говорю вслух»</strong> и следи за логикой. После прогулки в голове останется простая привычка: <em>сначала понять → спросить 3 вещи → собрать простой костяк → проверить сбои</em>.
+    </p>
+
+    <div class="note">
+      <strong>Что на самом деле проверяют на вайтборде без рисования UI:</strong><br>
+      Не «гениальный интерфейс» и не умные термины. Интервьюер мысленно проверяет одно: <em>«Вот мы в понедельник придём к нему с кривой сырой задачей от бизнеса — как он будет с нами разговаривать?»</em> Если ты спокойно уточняешь задачу, задаёшь человеческие вопросы и не теряешь цель — это уже сильный сеньорский уровень.
+    </div>
+
+    <div class="roadmap">
+      <div class="road-item">
+        <div class="road-num">Этап 1 · ~3 мин</div>
+        <div class="road-title">Постановка задачи</div>
+        <div class="road-sub">Роль · Проблема · Боль · Цель</div>
+      </div>
+      <div class="road-item">
+        <div class="road-num">Этап 2 · ~6–8 мин</div>
+        <div class="road-title">Вопросы</div>
+        <div class="road-sub">КАК → ПОЧЕМУ → МОЖНО</div>
+      </div>
+      <div class="road-item">
+        <div class="road-num">Этап 3 · ~12–15 мин</div>
+        <div class="road-title">Костяк решения</div>
+        <div class="road-sub">3–4 простых шага без UI</div>
+      </div>
+      <div class="road-item">
+        <div class="road-num">Этап 4 · ~3 мин</div>
+        <div class="road-title">Финал</div>
+        <div class="road-sub">Сбои · Цифры · Пилот</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== СТАРТ ==================== -->
+  <div class="card strong">
+    <span class="card-tag blue">Первые 20 секунд созвона</span>
+    <p>Как только тебе дали текст задачи — не кидайся сразу отвечать. Сними с себя напряжение одной честной фразой. Это сразу переводит разговор из «экзамена» в нормальный рабочий созвон:</p>
+    <div class="say">
+      <span class="say-label">Говорю вслух</span>
+      <p>«Дайте мне минуту спокойно прочитать. Формат вайтборда для меня новый, поэтому пойду как на обычном рабочем созвоне с заказчиком: сначала зафиксирую, как я понял задачу, потом задам несколько вопросов по текущему процессу, а потом предложу простой костяк решения. Если куда-то уйду не туда — сразу меня поправляйте, договорились?»</p>
+    </div>
+  </div>
+
+  <!-- ==================== ЭТАП 1 ==================== -->
+  <section id="step1">
+    <div class="sec-label">Этап 1 · ~3 минуты</div>
+    <h2>Постановка задачи: вытаскиваем 4 опоры</h2>
+    <p>Пока мы не поняли, <strong>кому</strong> помогаем и <strong>зачем</strong> это бизнесу, думать про экраны и кнопки бессмысленно. На первом этапе мы просто читаем условие вслух и раскладываем его по 4 полкам.</p>
+
+    <div class="card">
+      <span class="card-tag blue">1. Роль · контекст · задача</span>
+      <p><strong>Что ищем:</strong> кто главный человек за экраном, с какого устройства и в каких условиях он работает (телефон на бегу или компьютер в офисе), какую свою задачу он хочет сделать — и есть ли вторая сторона (кто проверяет, принимает или согласует).</p>
+      <p><strong>Зачем это нужно:</strong> от условий напрямую зависит всё решение. Владелец ПВЗ на стройке держит в руках телефон и не будет заполнять таблицу на 40 полей. А бухгалтер или менеджер по рекламе сидит за большим монитором в офисе и спокойно работает со списком из 50 строк.</p>
+      <div class="say">
+        <span class="say-label">Говорю вслух</span>
+        <p>«Давайте я сначала проговорю, как понял задачу. Главный пользователь у нас — [роль], его задача — [что он делает]. Правильно я понимаю, что он работает с [ПК / телефона], а на второй стороне его работу проверяет [вторая роль]?»</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-tag blue">2. Проблема (из жизни, без интерфейсов)</span>
+      <p><strong>Что ищем:</strong> что именно сейчас идёт не так. Описываем обычными человеческими словами, без слов «плохой интерфейс» — просто факт из текста.</p>
+      <p><strong>Зачем это нужно:</strong> чтобы сузить задачу до конкретной точки и не начать придумывать «удобный кабинет вообще».</p>
+      <div class="warn">
+        <strong>Важно:</strong> если в тексте задачи проблема описана туманно или её вообще нет — <strong>не выдумывай её сам</strong>. Так и скажи: <em>«В условии не сказано, в чём главная проблема, сейчас уточню у вас на следующем шаге»</em>.
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-tag blue">3. Боль бизнеса</span>
+      <p><strong>Что ищем:</strong> что компания теряет <strong>из-за этой проблемы</strong>. Обычно это что-то из простого списка: теряем деньги / заказы, срываем сроки, платим штрафы, тратим часы дорогих сотрудников (юристов, поддержки, менеджеров), злим клиентов.</p>
+      <p><strong>Зачем это нужно:</strong> чтобы понять цену вопроса и не предложить решение дороже самой проблемы. Если проблема стоит компании копейки — не строим сложную систему. Если из-за ошибки срывается открытие ПВЗ или прилетает штраф — защита от ошибки на первом месте.</p>
+      <div class="say">
+        <span class="say-label">Если в тексте про боль бизнеса ничего не написано — спрашиваю прямо</span>
+        <p>«А подскажите, что компания сейчас больше всего теряет из-за этого — время сотрудников, деньги, срываются сроки или люди просто уходят?»</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-tag green">4. Цель = просто перевёрнутая Боль</span>
+      <p>Не нужно придумывать сложные продуктовые формулировки. Просто возьми Боль бизнеса и <strong>переверни её в плюс</strong>. В 90% задач цель — это 1 или 2 пункта из четырёх:</p>
+      <ul>
+        <li><strong>Быстрее</strong> (меньше времени на задачу или согласование);</li>
+        <li><strong>С первого раза</strong> (меньше ошибок, переделок и возвратов);</li>
+        <li><strong>Меньше обращений и писем</strong> (разгрузить поддержку, юристов, менеджеров);</li>
+        <li><strong>Больше людей доходит до конца</strong> (не бросают на полпути).</li>
+      </ul>
+      <p><strong>Зачем это нужно:</strong> Цель работает как <strong>компас</strong> на Шаге 3 (любую идею проверяем: «а это приближает к цели?») и автоматически становится <strong>метриками</strong> на Шаге 4!</p>
+      <div class="say">
+        <span class="say-label">Говорю вслух в конце Этапа 1</span>
+        <p>«Тогда наша главная цель на сегодня — чтобы [роль] выполнял задачу [быстрее / с первого раза / без лишних обращений]. Всё верно, ничего не упустил?»</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Если попалась слишком широкая задача</strong> (типа «помоги студентам лучше учиться» или «улучши онбординг вообще»): не пугайся. Сам предложи сузить до 1 роли и 1 ситуации:
+      <br><em>«Задача очень широкая, давайте для первой версии сфокусируемся на одном самом болезненном сценарии — […], окей?»</em>
+    </div>
+  </section>
+
+  <!-- ==================== ЭТАП 2 ==================== -->
+  <section id="step2">
+    <div class="sec-label">Этап 2 · ~6–8 минут · Самое важное место</div>
+    <h2>Вопросы: всего три слова — КАК → ПОЧЕМУ → МОЖНО</h2>
+    <p>Забудь длинные списки из 10 «правильных вопросов». Они звучат механически и в стрессе вылетают из головы. Вся твоя задача на этом этапе — провести живой разговор по трём простым словам: <strong>КАК → ПОЧЕМУ → МОЖНО</strong>.</p>
+
+    <div class="card strong">
+      <span class="card-tag blue">Слово 1 · КАК (узнать текущий путь руками)</span>
+      <div class="say">
+        <span class="say-label">Говорю вслух</span>
+        <p>«Расскажите, пожалуйста, как [роль] сейчас выполняет эту задачу руками — вот прямо шаг за шагом? С чего начинает, куда заходит и чем всё заканчивается?»</p>
+      </div>
+      <p><strong>Главное правило:</strong> задал этот вопрос — <strong>замолчи и реально выслушай ответ</strong>. Собеседник сам расскажет тебе 3–4 шага, как сейчас устроена жизнь. Мысленно ищи в его рассказе <strong>самое нелепое или болезненное место</strong>: где человек что-то переписывает руками, ждёт 5 дней вслепую или узнаёт об ошибке слишком поздно.</p>
+      <p><strong>Зачем:</strong> пока не знаешь, как делают сейчас, ты чинишь вслепую.</p>
+    </div>
+
+    <div class="card strong">
+      <span class="card-tag blue">Слово 2 · ПОЧЕМУ (сломать старую привычку)</span>
+      <p>Этот вопрос не надо придумывать заранее — он <strong>сам рождается из ответа на первый вопрос</strong>. Ты просто тыкаешь пальцем в самое неудобное место, которое только что услышал, и по-человечески удивляешься:</p>
+      <div class="say">
+        <span class="say-label">Говорю вслух (подставь то, что услышал!)</span>
+        <p>«Подождите, а почему они сейчас делают именно вот так — [неудобное место из ответа 1]? Почему нельзя сделать это иначе?»</p>
+      </div>
+      <p><strong>Живые примеры, как «ПОЧЕМУ» звучит в разных задачах:</strong></p>
+      <ul>
+        <li>Услышал, что проверяют после ремонта / после отправки → <em>«А почему проверяют только в самом конце? Нельзя проверить ДО покупки / ДО отправки?»</em></li>
+        <li>Услышал, что сначала смотрит юрист, потом безопасность → <em>«А почему они ждут друг друга по очереди? Нельзя проверять параллельно?»</em></li>
+        <li>Услышал, что все пишут в один общий чат → <em>«А почему мелкие вопросы и срочные поломки валятся в одну кучу?»</em></li>
+        <li>Услышал, что человек сам переносит цифры или реквизиты → <em>«А почему он вбивает это руками, а не берёт готовое?»</em></li>
+        <li>Услышал, что возвращают всю анкету целиком → <em>«А почему нельзя вернуть на правку только одно ошибочное поле?»</em></li>
+      </ul>
+      <p><strong>Как ответ влияет на решение:</strong> если собеседник говорит <em>«ну, просто так исторически сложилось, никто не делал»</em> — бинго, ты только что нашёл главное решение! Если говорит <em>«так требует закон»</em> — отлично, ты узнал жёсткое правило и не сломаешь его.</p>
+    </div>
+
+    <div class="card strong">
+      <span class="card-tag blue">Слово 3 · МОЖНО (данные заранее + объём и рамки)</span>
+      <p>Два последних спокойных уточнения перед тем, как собирать решение:</p>
+
+      <h3>3а. Про данные заранее (чтобы убрать ручной ввод и ловить ошибки ДО)</h3>
+      <div class="say">
+        <span class="say-label">Говорю вслух</span>
+        <p>«А есть ли у нас уже какие-то данные заранее — в системе, в базе, в профиле или в файле — чтобы не заставлять человека вводить их руками и поймать ошибку ДО того, как она случится?»</p>
+      </div>
+      <p><strong>Как ответ влияет на решение:</strong> если данные уже есть (ИНН, каталог одобренной мебели, прошлые ставки, профиль сотрудника, расписание) — мы <strong>подставляем их автоматически</strong> или сразу подсвечиваем ошибку до отправки. Если данных нет — значит, даём человеку понятный шаблон или подсказку прямо в момент ввода.</p>
+
+      <h3>3б. Про объём и ограничения (формат решения и границы)</h3>
+      <div class="say">
+        <span class="say-label">Говорю вслух</span>
+        <p>«И два последних вопроса: как часто человек это делает — одну штуку за раз или пачкой по 30–50 штук? И какие есть технические или процессные ограничения — чего нам точно нельзя менять?»</p>
+      </div>
+      <p><strong>Как ответ влияет на решение:</strong></p>
+      <ul>
+        <li><strong>1 штука за раз</strong> (открыть ПВЗ, подключить ресторан) → спокойный пошаговый экран (шаг 1 → шаг 2 → шаг 3).</li>
+        <li><strong>Пачка 30–50 штук</strong> (ставки рекламы, акты ОРД) → список/таблица, галочки «выбрать всё», массовое действие и кнопка «Откатить».</li>
+        <li><strong>Ограничения</strong> (закон, нельзя отменить проверку СБ, нет бюджета на склад мебели) → принимаем как данность и строим решение внутри этих стен.</li>
+      </ul>
+    </div>
+
+    <div class="good">
+      <strong>Проверь себя:</strong> всего 4 человеческих вопроса (КАК → ПОЧЕМУ → МОЖНО про данные → МОЖНО про объём и рамки) — и у тебя на руках уже вся картина, чтобы спокойно предложить сильное решение!
+    </div>
+  </section>
+
+  <!-- ==================== ЭТАП 3 ==================== -->
+  <section id="step3">
+    <div class="sec-label">Этап 3 · ~12–15 минут · Без рисования UI</div>
+    <h2>Простой костяк решения: 3–4 понятных шага</h2>
+    <p>На этом этапе главная ловушка — попытаться придумать «космолёт», который сразу решает все редкие случаи мира. <strong>Не надо!</strong> Интервьюер наоборот ждёт, что сеньор-дизайнер умеет собрать <strong>простой рабочий костяк для первой версии (MVP)</strong> и осознанно отсечь лишнее.</p>
+
+    <div class="card">
+      <span class="card-tag blue">Шаг 3.1 · Мостик от вопросов к решению (15 секунд)</span>
+      <p>Перед тем как предлагать решение, вслух свяжи его с тем, что вы только что выяснили. Так собеседник увидит, что ты не придумал идею с потолка, а опираешься на его ответы:</p>
+      <div class="say">
+        <span class="say-label">Говорю вслух</span>
+        <p>«Окей, картина сложилась. Напомню: главная боль у нас — [боль], цель — [цель]. Мы выяснили, что всё ломается в месте [узкое место из КАК/ПОЧЕМУ]. Не будем строить космолёт — давайте для первой версии соберём простой костяк из 3 шагов, который напрямую закрывает эту боль.»</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-tag blue">Шаг 3.2 · Рассказ по 3–4 естественным шагам</span>
+      <p>Не натягивай задачу на искусственные слова вроде «экран входа / экран действия». Называй шаги <strong>естественно под саму задачу</strong> — просто по порядку, как пройдёт человек от начала до результата.</p>
+      <p><strong>Два золотых правила, которые сделают любое решение сильным:</strong></p>
+      <ul>
+        <li><strong>Правило времени («ДО, а не ПОСЛЕ»):</strong> если в задаче есть дорогое или необратимое действие (купить мебель, перевести деньги, отправить отчёт в налоговую/ЕРИР, поменять ставки на 50 кампаниях) — проверка и подсказка должны стоять <strong>ДО</strong> этого действия, а не после!</li>
+        <li><strong>Сверка вслух на каждом шаге:</strong> проговорил шаг → тут же коротко добавь: <em>«Вот этим шагом мы как раз закрываем нашу боль […], чтобы не было […]»</em>. Это звучит невероятно зрело и структурно.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="card-tag blue">Шаг 3.3 · Отрезаем лишнее и сверяемся</span>
+      <p>В конце рассказа покажи, что ты умеешь управлять объёмом работы:</p>
+      <div class="say">
+        <span class="say-label">Говорю вслух</span>
+        <p>«Более сложные вещи — вроде [какая-нибудь навороченная автоматизация / редкий случай] — я бы осознанно отложил на вторую версию, чтобы быстро запустить основу и проверить её в деле. По логике это закрывает нашу цель и не ломает ваши ограничения?»</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ЭТАП 4 ==================== -->
+  <section id="step4">
+    <div class="sec-label">Этап 4 · ~3 минуты · Спокойная точка</div>
+    <h2>Финал: Сбои · Цифры · Пилот</h2>
+    <p>Когда костяк согласован, сами закрываем три последние вещи, которые всегда ценят у опытного дизайнера. Всё предельно просто и шаблонно — здесь думать почти не надо.</p>
+
+    <div class="card">
+      <span class="card-tag amber">1. Сбои (крайние случаи — без тупняка!)</span>
+      <p>Чтобы не сидеть в ступоре с мыслью «какие бывают эдж-кейсы?», просто задай своему решению <strong>всего два бытовых вопроса</strong>:</p>
+      <ul>
+        <li><strong>Сбой №1 — «Чего-то или кого-то нет прямо сейчас»:</strong> нет под рукой нужного документа/фото, пропал интернет, нет одобренного поставщика в городе, проверяющий ушёл в отпуск. <br><em>Простое решение:</em> сохраняем <strong>черновик</strong>, даём <strong>запасной путь</strong> или переводим задачу на замену.</li>
+        <li><strong>Сбой №2 — «Ошибся и уже нажал / прилетело 50 штук сразу»:</strong> человек случайно подтвердил не ту цифру, или в 2 документах из 50 ошибка, а остальные 48 хорошие. <br><em>Простое решение:</em> кнопка <strong>«Откатить»</strong>, правка <strong>одного места</strong> без сброса всей работы, <strong>хорошие уходят сразу — проблемные остаются сверху</strong>.</li>
+      </ul>
+      <div class="say">
+        <span class="say-label">Говорю вслух</span>
+        <p>«Давайте сразу проверю пару рабочих сбоев. Первое: а что, если [нет данных / пропала связь / кого-то нет на месте]? Тогда мы […]. И второе: а что, если [человек ошибся и нажал / в части пачки ошибка]? Тогда […].»</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-tag green">2. Цифры (метрики) + 3. Пилот</span>
+      <p><strong>Цифры:</strong> не выдумывай сложные формулы — просто вернись к <strong>Цели из Этапа 1</strong> и скажи «было / стало».</p>
+      <p><strong>Пилот:</strong> не выкатываем сразу на всю страну — сначала проверяем вживую на маленькой группе.</p>
+      <div class="say">
+        <span class="say-label">Говорю вслух в финале</span>
+        <p>«Как поймём, что решение сработало? Посмотрим на нашу цель: уменьшилось ли время на задачу, выросла ли доля задач с первого раза без возвратов и стало ли меньше обращений в поддержку. Запускать я бы стал аккуратно: сначала проверим сценарий вживую на 5 пользователях, потом запустим пилот на небольшой группе или одном отделе, сравним цифры со старым процессом и только потом раскатаем на всех.»</p>
+      </div>
+    </div>
+
+    <div class="card strong">
+      <span class="card-tag blue">Вся цепочка целиком — чтобы точно ничего не забыть</span>
+      <p style="margin-bottom:8px;">Если пробежаться глазами за 20 секунд, весь созвон — это просто 8 спокойных шагов по порядку:</p>
+      <ol style="margin:0;padding-left:20px;">
+        <li style="margin-bottom:6px;"><strong>Старт:</strong> взял минуту прочитать и честно сказал, что пойду как на рабочем созвоне.</li>
+        <li style="margin-bottom:6px;"><strong>Роль + устройство + задача:</strong> понял, кто за экраном, с телефона или ПК, и кто проверяет на 2-й стороне.</li>
+        <li style="margin-bottom:6px;"><strong>Проблема из жизни:</strong> без экранов, только факты из текста (если нет — уточняю).</li>
+        <li style="margin-bottom:6px;"><strong>Боль бизнеса → Цель:</strong> что теряет компания (если нет в тексте — спросил в лоб!) → перевернул в Цель (быстрее / с 1-го раза / меньше писем / доходят до конца).</li>
+        <li style="margin-bottom:6px;"><strong>КАК:</strong> попросил рассказать шаг за шагом, как делают руками сейчас — и сделал паузу.</li>
+        <li style="margin-bottom:6px;"><strong>ПОЧЕМУ + МОЖНО:</strong> ткнул в самое неудобное место («почему так?») → спросил, какие данные есть заранее, какой объём (1 или пачкой) и что нельзя менять.</li>
+        <li style="margin-bottom:6px;"><strong>Костяк решения (3 шага):</strong> напомнил Боль и Цель → разложил 3 естественных шага (проверка ДО траты/отправки!) → отрезал сложное во 2-ю версию.</li>
+        <li style="margin-bottom:0;"><strong>Финал:</strong> проверил 2 сбоя («чего-то нет» / «ошибся или 50 штук») → повторил Цель как цифры → предложил 5 человек и пилот.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ==================== КОПИЛКА РЕШЕНИЙ ==================== -->
+  <section id="recipes">
+    <div class="sec-label">Шпаргалка для Шага 3</div>
+    <h2>6 очевидных приёмов: видишь такую боль → бери это решение</h2>
+    <p>Почти любая задача на вайтборде (особенно в B2E и сервисах Ozon) сводится к одной из шести типовых болей. Если на Шаге 3 вдруг не знаешь, что предложить — просто узнай боль и возьми готовый приём.</p>
+
+    <div class="recipe">
+      <div class="recipe-head">Приём 1 · Всё вбивают руками или выбирают «на глаз»</div>
+      <div>Человек долго переписывает реквизиты, путает цифры или наугад покупает мебель / технику.</div>
+      <div class="recipe-arrow">→ Подставить готовые данные из системы или дать готовый каталог / шаблон</div>
+      <div class="recipe-ex"><strong>Где работает:</strong> реквизиты договора по ИНН · каталог одобренной мебели для ПВЗ · список готовых доступов по должности новичка.</div>
+    </div>
+
+    <div class="recipe">
+      <div class="recipe-head">Приём 2 · Об ошибке узнают слишком поздно</div>
+      <div>Брак находят после ремонта, ошибку в отчёте — 30-го числа вечером, лишний ноль в ставке — когда бюджет уже сгорел.</div>
+      <div class="recipe-arrow">→ Перенести проверку и напоминание ДО траты денег / ДО отправки</div>
+      <div class="recipe-ex"><strong>Где работает:</strong> согласовать фото мебели до оплаты · проверить пустые поля ОРД до ЕРИР + напомнить за 5 дней · экран сверки ставок «Было → Станет» до запуска.</div>
+    </div>
+
+    <div class="recipe">
+      <div class="recipe-head">Приём 3 · Каша в одном общем чате или почте</div>
+      <div>В один поток валятся и банальные вопросы («как настроить принтер?»), и срочные аварии («упала оплата»).</div>
+      <div class="recipe-arrow">→ Разделить поток на входе: типовые мелочи закрыть ДО специалиста, срочное — поднять наверх</div>
+      <div class="recipe-ex"><strong>Где работает:</strong> внутренняя IT-поддержка · чат поддержки банка · заявки в HR или бухгалтерию.</div>
+    </div>
+
+    <div class="recipe">
+      <div class="recipe-head">Приём 4 · Правят 30–100 штук по одной руками</div>
+      <div>Рутина съедает полдня, в спешке легко ошибиться на ноль и получить дорогой скандал.</div>
+      <div class="recipe-arrow">→ Массовое действие пачкой + экран проверки аномалий + кнопка «Откатить»</div>
+      <div class="recipe-ex"><strong>Где работает:</strong> ставки и бюджеты в Ozon Performance · массовая отправка готовых актов в Ozon ОРД · загрузка товаров прайсом.</div>
+    </div>
+
+    <div class="recipe">
+      <div class="recipe-head">Приём 5 · Слепые очереди и возвраты «делай всё сначала»</div>
+      <div>Заявка лежит 5 дней непонятно у кого, отделы ждут друг друга, а из-за одной опечатки всё возвращают в конец очереди.</div>
+      <div class="recipe-arrow">→ Параллельная проверка + трекер «на ком висит» + точечная правка одного поля</div>
+      <div class="recipe-ex"><strong>Где работает:</strong> согласование подрядчиков (юристы + СБ одновременно) · подготовка распродажи между 4 отделами · ипотечная сделка с 4 участниками.</div>
+    </div>
+
+    <div class="recipe">
+      <div class="recipe-head">Приём 6 · Хаос с нуля и страх перед длинной инструкцией</div>
+      <div>Человеку присылают PDF на 80 страниц или 10 писем — непонятно, с чего начать, и он бросает или ошибается.</div>
+      <div class="recipe-arrow">→ Короткий пошаговый план (3–4 понятных этапа) + сохранение черновика</div>
+      <div class="recipe-ex"><strong>Где работает:</strong> открытие ПВЗ · подключение нового ресторана в доставку · онбординг нового сотрудника в первый месяц.</div>
+    </div>
+  </section>
+
+  <!-- ==================== 7 ПОЛНЫХ РАЗБОРОВ ==================== -->
+  <section id="cases">
+    <div class="sec-label">Живые примеры от начала до конца</div>
+    <h2>7 задач, которые мы разбирали — читай как готовый диалог</h2>
+    <p>Ниже — все основные задачи, через которые мы прошли. В каждой показан один и тот же спокойный ритм: <strong>1. Постановка → 2. Вопросы (КАК / ПОЧЕМУ / МОЖНО) → 3. Костяк из 3 шагов → 4. Сбои, цифры, пилот</strong>. Обращай внимание не на детали конкретной задачи, а на то, <em>как одно спокойно вытекает из другого</em>.</p>
+
+    <div class="case-index">
+      <a class="case-link" href="#c1">1. Ozon ПВЗ</a>
+      <a class="case-link" href="#c2">2. Ozon ОРД</a>
+      <a class="case-link" href="#c3">3. Ozon Performance</a>
+      <a class="case-link" href="#c4">4. Подрядчики (Юристы + ИБ)</a>
+      <a class="case-link" href="#c5">5. IT-поддержка</a>
+      <a class="case-link" href="#c6">6. Распродажа (4 отдела)</a>
+      <a class="case-link" href="#c7">7. Термины в лекциях</a>
+    </div>
+
+    <!-- ===== CASE 1: OZON PVZ ===== -->
+    <article class="case" id="c1">
+      <div class="case-num">Разбор 1 из 7 · Мобилка на стройке + согласование ДО покупки</div>
+      <h3 class="case-title">Ozon ПВЗ · Брендирование и мебель при открытии</h3>
+      <div class="case-brief">
+        <strong>Условие:</strong> Мы — Ozon. Часть ПВЗ открывают ИП и ООО, всё общение идёт через мобильное приложение. Часто сталкиваемся с проблемами при открытии: неправильное брендирование (внутри и снаружи) и неподходящее качество мебели. Предложи, как улучшить результат обустройства ПВЗ.
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">1. Постановка задачи</div>
+        <ul>
+          <li><strong>Роль и контекст:</strong> владелец ПВЗ (ИП/ООО), работает <strong>с телефона прямо на стройке</strong>, в руках рулетка и ремонтники. На второй стороне — менеджер Ozon (с ПК), который принимает пункт.</li>
+          <li><strong>Задача:</strong> обустроить и открыть ПВЗ по стандартам Ozon.</li>
+          <li><strong>Проблема:</strong> владелец закупает неподходящую мебель и делает неправильное брендирование — пункт не проходит приёмку.</li>
+          <li><strong>Боль бизнеса:</strong> (в тексте не указана прямо → уточняю!) <em>«Что Ozon теряет больше всего — срываются сроки открытия и упускаем заказы в районе, плюс менеджеры тратят время на повторные проверки?»</em></li>
+          <li><strong>Цель:</strong> чтобы ПВЗ проходил приёмку <strong>с первого раза</strong> и открывался <strong>в срок</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">2. Вопросы: КАК → ПОЧЕМУ → МОЖНО</div>
+        <div class="qa-pair">
+          <div class="qa-q">КАК: «Как владелец сейчас обустраивает пункт шаг за шагом?»</div>
+          <div class="qa-a">Ответ: получает большой PDF-брендбук → сам ищет мебель и вывеску по рынку → покупает и вешает → в самом конце шлёт фото в приложение → менеджер отклоняет, и приходится переделывать за свой счёт.</div>
+        </div>
+        <div class="qa-pair">
+          <div class="qa-q">ПОЧЕМУ: «Подождите, а почему менеджер смотрит на мебель и вывеску только ПОСЛЕ ремонта? Нельзя проверять ДО покупки?»</div>
+          <div class="qa-a">Ответ: просто исторически так сделали одну финальную приёмку в конце.</div>
+          <div class="qa-why">→ Вывод: переносим проверку ДО того, как человек потратил деньги!</div>
+        </div>
+        <div class="qa-pair">
+          <div class="qa-q">МОЖНО (данные): «Есть ли у Ozon заранее список одобренных поставщиков мебели/вывесок или параметры помещения, чтобы не выбирать на глаз?»</div>
+          <div class="qa-a">Ответ: да, есть проверенные поставщики, но про них мало кто знает, а в малых городах их может не быть.</div>
+        </div>
+        <div class="qa-pair">
+          <div class="qa-q">МОЖНО (рамки): «Какие есть ограничения — мы можем заставить покупать только у Ozon?»</div>
+          <div class="qa-a">Ответ: заставить нельзя, особенно в регионах. Но можно рекомендовать или согласовывать свой вариант заранее.</div>
+        </div>
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">3. Костяк решения (3 шага, без UI)</div>
+        <div class="say">
+          <span class="say-label">Говорю вслух</span>
+          <p>«Главная причина — человек узнаёт об ошибке, когда деньги уже потрачены и вывеска висит. Поэтому в первой версии разобьём ремонт на 3 понятных шага прямо в приложении:»</p>
+        </div>
+        <ul class="step-list">
+          <li><strong>Шаг 1. Понятный план вместо PDF на 80 страниц.</strong> Владелец видит 3 коротких этапа: «1. Выбрать мебель и вывеску → 2. Купить и смонтировать → 3. Финальная приёмка».
+            <span class="check-line">✓ Снимает хаос на старте, всё удобно с телефона.</span>
+          </li>
+          <li><strong>Шаг 2. Согласование ДО покупки.</strong> Два пути: либо выбрать из <strong>одобренного каталога Ozon</strong> (тогда согласование проходит автоматически), либо загрузить фото/ссылку своего варианта на быструю проверку <strong>до оплаты</strong>.
+            <span class="check-line">✓ Закрывает главную боль: ошибки ловятся до траты денег и переделок.</span>
+          </li>
+          <li><strong>Шаг 3. Монтаж по фото-слотам + точечная правка.</strong> Для каждой зоны («вывеска», «стойка», «примерочная») — отдельный слот с примером «как правильно / как не надо». Если менеджер нашёл недочёт в 1 месте — возвращает только это 1 фото, остальное остаётся принятым.
+            <span class="check-line">✓ Ускоряет приёмку и убирает повторные круги по всему пункту.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">4. Финал: Сбои · Цифры · Пилот</div>
+        <ul>
+          <li><strong>Сбой 1 (нет поставщика в городе / нет связи на стройке):</strong> свой вариант согласуется по фото до покупки; фото сохраняются в черновик и догружаются, когда появится сеть.</li>
+          <li><strong>Сбой 2 (привезли мебель другого цвета):</strong> быстрая пометка в слоте, пересогласование только этой позиции без сброса остального ремонта.</li>
+          <li><strong>Цифры:</strong> доля ПВЗ, принятых с 1-го раза; средний срок от заявки до открытия; меньше повторных проверок у менеджеров.</li>
+          <li><strong>Пилот:</strong> пройти путь вживую с 5 новыми ИП → пилот на 1 регионе → раскатка на всех.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ===== CASE 2: OZON ORD ===== -->
+    <article class="case" id="c2">
+      <div class="case-num">Разбор 2 из 7 · Профильная команда (Ozon ОРД)</div>
+      <h3 class="case-title">Ozon ОРД · Сдача ежемесячных отчётов до 30-го числа</h3>
+      <div class="case-brief">
+        <strong>Условие:</strong> Каждый месяц до 30-го числа клиенты Ozon ОРД обязаны сдавать отчёты и акты по рекламе, иначе грозит крупный штраф. Люди заходят в кабинет редко, забывают про срок, а в последний день не видят, какие из 10 отчётов уже готовы, а в каких есть ошибки. 29–30 числа поддержка тонет в панике. Задача: упростить сдачу отчётов в срок.
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">1. Постановка задачи</div>
+        <ul>
+          <li><strong>Роль и контекст:</strong> бухгалтер или менеджер рекламного агентства, работает <strong>с компьютера в офисе</strong>, заходит в кабинет раз в месяц. На второй стороне — система ЕРИР (принимает отчёты) и поддержка Ozon.</li>
+          <li><strong>Задача:</strong> сдать все ежемесячные акты и отчёты до 30-го числа.</li>
+          <li><strong>Проблема:</strong> забывают про срок, а 29–30 числа в списке не видно, какие акты готовы, а в каких ошибки.</li>
+          <li><strong>Боль бизнеса:</strong> поддержка задыхается в конце месяца, клиенты ловят штрафы и злятся на сервис (могут уйти в другой ОРД).</li>
+          <li><strong>Цель:</strong> чтобы клиенты сдавали отчёты <strong>заранее и с первого раза</strong>, а пик обращений в поддержку 29–30 числа упал.</li>
+        </ul>
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">2. Вопросы: КАК → ПОЧЕМУ → МОЖНО</div>
+        <div class="qa-pair">
+          <div class="qa-q">КАК: «Как клиент сейчас сдаёт отчёты 29-го числа — шаг за шагом?»</div>
+          <div class="qa-a">Ответ: вспоминает в последний день → заходит в общий список актов → открывает каждый из 10 по очереди → отправляет → через час ловит отказ «ошибка в данных» → паникует и пишет в поддержку.</div>
+        </div>
+        <div class="qa-pair">
+          <div class="qa-q">ПОЧЕМУ: «А почему клиент узнаёт об ошибке только ПОСЛЕ отправки? И почему он должен открывать каждый из 10 актов руками, чтобы понять, готов ли он?»</div>
+          <div class="qa-a">Ответ: сейчас проверки запускаются только при отправке в ЕРИР, а в списке нет статуса готовности.</div>
+          <div class="qa-why">→ Вывод: проверяем акты заранее и сразу показываем статус прямо в списке!</div>
+        </div>
+        <div class="qa-pair">
+          <div class="qa-q">МОЖНО (данные): «Есть ли у нас заранее правила, какие поля обязательны, и данные прошлых договоров — чтобы подсветить пустые поля ДО отправки?»</div>
+          <div class="qa-a">Ответ: да, 80% отказов — это банально пустой ИНН, неверная дата или сумма не сходится. Мы это видим ещё до ЕРИР.</div>
+        </div>
+        <div class="qa-pair">
+          <div class="qa-q">МОЖНО (рамки): «У клиентов бывает по 50–100 актов? И срок 30-е число — это закон, его двигать нельзя?»</div>
+          <div class="qa-a">Ответ: да, у агентств до 100 актов; срок двигать нельзя — это закон о рекламе.</div>
+        </div>
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">3. Костяк решения (3 шага, без UI)</div>
+        <div class="say">
+          <span class="say-label">Говорю вслух</span>
+          <p>«Закон и дату 30-го мы не отменим, но можем убрать панику и слепую отправку. Соберём простой костяк из 3 шагов:»</p>
+        </div>
+        <ul class="step-list">
+          <li><strong>Шаг 1. Полезное напоминание заранее (за 5–7 дней).</strong> Не пустое «не забудьте сдать», а письмо/уведомление с конкретикой: <em>«До 30-го осталось 5 дней: 8 отчётов готовы, в 2 есть ошибки»</em> + прямая ссылка.
+            <span class="check-line">✓ Убирает забывчивость и размазывает нагрузку с 30-го числа на неделю раньше.</span>
+          </li>
+          <li><strong>Шаг 2. Один экран «К сдаче за месяц» с предпроверкой ДО отправки.</strong> Все акты сразу разделены на две понятные группы: <strong>«Нужно поправить (2)»</strong> сверху и <strong>«Готовы к отправке (8)»</strong> ниже. В проблемных сразу человеческим языком написано, что именно пусто (например, «не указан ИНН площадки»), без сухих кодов ошибок.
+            <span class="check-line">✓ Закрывает боль «не вижу, где ошибки» и убирает лишние вопросы в поддержку.</span>
+          </li>
+          <li><strong>Шаг 3. Массовая отправка готовых одной кнопкой + честный статус.</strong> Готовые 8 актов уходят одной кнопкой сразу, не дожидаясь двух проблемных. После отправки виден понятный статус от ЕРИР («Отправлено → Принято»).
+            <span class="check-line">✓ Экономит время агентствам с десятками актов и снимает тревогу «ушло или нет?».</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">4. Финал: Сбои · Цифры · Пилот</div>
+        <ul>
+          <li><strong>Сбой 1 (в 2 актах из 100 нет документа от подрядчика):</strong> 98 готовых уходят сразу, 2 проблемных висят в черновиках наверху с напоминанием.</li>
+          <li><strong>Сбой 2 (ЕРИР всё-таки вернул редкую ошибку уже после отправки):</strong> акт поднимается наверх в «Нужно поправить», переводим код ошибки на русский язык + даём исправить и дослать только его.</li>
+          <li><strong>Цифры:</strong> доля клиентов, сдавших до 28-го числа; падение обращений в поддержку 29–30 числа; доля актов, принятых с 1-го раза.</li>
+          <li><strong>Пилот:</strong> проверить экран на 5 бухгалтерах → пилот на 10% активных клиентов в следующем месяце → раскатка на всех.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ===== CASE 3: OZON PERFORMANCE ===== -->
+    <article class="case" id="c3">
+      <div class="case-num">Разбор 3 из 7 · Профильная команда (Ozon Performance)</div>
+      <h3 class="case-title">Ozon Performance · Массовая правка ставок и бюджетов</h3>
+      <div class="case-brief">
+        <strong>Условие:</strong> Менеджеры по рекламе каждый день меняют ставки и дневной бюджет сразу в 30–50 рекламных кампаниях. Сейчас приходится заходить в каждую кампанию отдельно и вводить цифры руками. В спешке часто путают ноль — бюджет клиента сливается за час, начинаются скандалы. Предложи решение.
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">1. Постановка задачи</div>
+        <ul>
+          <li><strong>Роль и контекст:</strong> менеджер по рекламе, работает <strong>с ПК в офисе</strong>, делает это каждый день, часто в спешке.</li>
+          <li><strong>Задача:</strong> быстро и безопасно обновить ставки и дневные бюджеты сразу по 30–50 кампаниям.</li>
+          <li><strong>Проблема:</strong> долгая ручная правка по одной кампании и отсутствие защиты от случайного лишнего нуля.</li>
+          <li><strong>Боль бизнеса:</strong> слив бюджета клиента → компенсации, скандалы, потеря доверия к рекламной платформе + трата часов менеджера на рутину.</li>
+          <li><strong>Цель:</strong> менять ставки по десяткам кампаний <strong>в разы быстрее</strong> и свести к нулю <strong>ошибки с лишним нулём</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">2. Вопросы: КАК → ПОЧЕМУ → МОЖНО</div>
+        <div class="qa-pair">
+          <div class="qa-q">КАК: «Как менеджер сейчас обновляет 50 кампаний — шаг за шагом?»</div>
+          <div class="qa-a">Ответ: открывает список → кликает в первую кампанию → меняет ставку → сохраняет → возвращается назад → повторяет 50 раз. Про лишний ноль узнаёт через час, когда звонит злой клиент.</div>
+        </div>
+        <div class="qa-pair">
+          <div class="qa-q">ПОЧЕМУ: «Они меняют ставки одинаково (например, всем +10%) или в каждой кампании своя разная цифра?»</div>
+          <div class="qa-a">Ответ: 70% случаев — одинаковое правило на группу («поднять на 15%» или «поставить бюджет 5000 ₽»), и 30% — разные точечные цифры.</div>
+          <div class="qa-why">→ Вывод: нужны и массовое действие по правилу, и быстрая правка прямо в строках таблицы!</div>
+        </div>
+        <div class="qa-pair">
+          <div class="qa-q">МОЖНО (данные): «Система ведь знает текущую ставку и обычный средний бюджет этой кампании — можем автоматически ловить резкий скачок (например, в 3 раза) ДО применения?»</div>
+          <div class="qa-a">Ответ: да, история ставок и бюджетов есть прямо в базе.</div>
+        </div>
+        <div class="qa-pair">
+          <div class="qa-q">МОЖНО (рамки): «Есть ли жёсткие ограничения — например, можно ли откатить изменение обратно за пару минут?»</div>
+          <div class="qa-a">Ответ: поменять ставку обратно на старую можно в любой момент; деньги, уже списанные за минуту, не вернёшь, но остановить слив мгновенно — можно.</div>
+        </div>
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">3. Костяк решения (3 шага, без UI)</div>
+        <div class="say">
+          <span class="say-label">Говорю вслух</span>
+          <p>«Нам нужно закрыть две вещи одновременно: скорость на 50 кампаниях и страховку от лишнего нуля. Предлагаю простой костяк из 3 шагов:»</p>
+        </div>
+        <ul class="step-list">
+          <li><strong>Шаг 1. Выбор пачкой + быстрая правка в таблице.</strong> Галочками выбираем 30–50 нужных кампаний и задаём общее действие («увеличить на % / задать сумму»). А для редких точечных правок — меняем цифру прямо в ячейке таблицы, не проваливаясь внутрь карточки.
+            <span class="check-line">✓ Закрывает боль скорости: вместо 50 переходов — одно действие.</span>
+          </li>
+          <li><strong>Шаг 2. Короткий экран сверки «Было → Станет» ДО запуска.</strong> Перед нажатием «Применить» система показывает итог: сколько кампаний изменится и какой станет общий дневной бюджет. Если где-то ставка или бюджет выросли больше чем в 3 раза — строка <strong>подсвечивается красным</strong> и требует отдельной галочки подтверждения.
+            <span class="check-line">✓ Закрывает главную боль с лишним нулём ДО того, как деньги начнут списываться.</span>
+          </li>
+          <li><strong>Шаг 3. Применение + кнопка «Откатить правку».</strong> После запуска появляется уведомление с кнопкой «Отменить последние изменения» (и запись в истории правок), чтобы в один клик вернуть старые ставки, если менеджер всё-таки передумал.
+            <span class="check-line">✓ Вторая линия страховки от человеческой ошибки.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">4. Финал: Сбои · Цифры · Пилот</div>
+        <ul>
+          <li><strong>Сбой 1 (в 2 из 50 кампаний сработала красная защита на ×3):</strong> остальные 48 можно применить сразу, а 2 подозрительных либо поправить, либо явно подтвердить (вдруг это реальный запуск чёрной пятницы).</li>
+          <li><strong>Сбой 2 (две кампании в паузе или уже в архиве):</strong> система предупреждает «2 архивные пропущены, правка применится к 48 активным».</li>
+          <li><strong>Цифры:</strong> среднее время на обновление 30+ кампаний; количество инцидентов и жалоб на перерасход бюджета.</li>
+          <li><strong>Пилот:</strong> проверить сценарий на 5 рекламных менеджерах → пилот на одной группе агентств → раскатка на всех.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ===== CASE 4: CONTRACTORS ===== -->
+    <article class="case" id="c4">
+      <div class="case-num">Разбор 4 из 7 · Внутренний B2E-процесс Ozon</div>
+      <h3 class="case-title">Согласование нового подрядчика (Менеджер · Юристы · ИБ)</h3>
+      <div class="case-brief">
+        <strong>Условие:</strong> Менеджеры Ozon подают заявки на согласование новых подрядчиков. Сейчас они заполняют длинную форму и прикладывают кучу файлов. Заявка лежит по 5 дней, а потом юристы или служба безопасности возвращают её целиком в начало из-за одной ошибки. Сделки срываются.
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">1. Постановка задачи</div>
+        <ul>
+          <li><strong>Роли и контекст:</strong> менеджер Ozon (с ПК в офисе) подаёт заявку; на второй стороне — юристы и ИБ проверяют.</li>
+          <li><strong>Задача:</strong> быстро провести нового подрядчика через проверку и подписать договор.</li>
+          <li><strong>Проблема:</strong> непонятно, какие поля и файлы нужны, форма пропускает ошибки, заявка висит вслепую и возвращается целиком в конец очереди.</li>
+          <li><strong>Боль бизнеса:</strong> срываются контракты и сроки проектов + юристы и ИБ тратят часы на повторные проверки кривых заявок.</li>
+          <li><strong>Цель:</strong> сократить время согласования и увеличить долю заявок, которые проходят <strong>с первого раза</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">2. Вопросы: КАК → ПОЧЕМУ → МОЖНО</div>
+        <div class="qa-pair">
+          <div class="qa-q">КАК: «Как менеджер сейчас подаёт заявку — шаг за шагом?»</div>
+          <div class="qa-a">Ответ: заполняет одну огромную анкету на все случаи жизни → вбивает реквизиты руками → шлёт в очередь юристам → через 3 дня юристы передают в ИБ → на 5-й день ИБ находит опечатку и возвращает всё в самое начало.</div>
+        </div>
+        <div class="qa-pair">
+          <div class="qa-q">ПОЧЕМУ: «Почему юристы и ИБ проверяют строго по очереди? И почему из-за одной ошибки сбрасывают всю заявку?»</div>
+          <div class="qa-a">Ответ: да, технически им не обязательно ждать друг друга, и перепроверять уже принятую часть не нужно — просто старая форма так устроена.</div>
+          <div class="qa-why">→ Вывод: делим проверку на параллельную + делаем точечный возврат 1 поля!</div>
+        </div>
+        <div class="qa-pair">
+          <div class="qa-q">МОЖНО (данные): «Можем подтягивать реквизиты компании автоматически по ИНН и сразу выделить 3–4 частых типа договоров, чтобы показывать только нужные поля?»</div>
+          <div class="qa-a">Ответ: да, по ИНН данные есть в госреестре, а 80% заявок — это 3 типовых вида услуг.</div>
+        </div>
+        <div class="qa-pair">
+          <div class="qa-q">МОЖНО (рамки): «Ограничения: отменить проверку юристов или ИБ нельзя?»</div>
+          <div class="qa-a">Ответ: нельзя, это обязательный комплаенс.</div>
+        </div>
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">3. Костяк решения (3 шага, без UI)</div>
+        <ul class="step-list">
+          <li><strong>Шаг 1. Выбор типа договора + автозаполнение по ИНН.</strong> Менеджер выбирает 1 из частых шаблонов — система показывает только нужные под него поля и список обязательных файлов. Вводит ИНН — реквизиты подставляются сами, пустые поля проверяются <strong>ДО отправки</strong>.
+            <span class="check-line">✓ Сразу отсекает глупые опечатки и убирает лишние поля.</span>
+          </li>
+          <li><strong>Шаг 2. Параллельная проверка + понятный статус «на ком висит».</strong> Заявка уходит <strong>одновременно</strong> юристам и в ИБ. Менеджер видит в карточке два независимых статуса: кто уже одобрил, кто ещё смотрит и какой срок.
+            <span class="check-line">✓ Срезает время ожидания почти вдвое и убирает тревожные письма «ну что там?».</span>
+          </li>
+          <li><strong>Шаг 3. Точечный возврат без сброса очереди.</strong> Если юрист нашёл ошибку в одном файле — он помечает только этот пункт. Менеджеру приходит уведомление, он правит <strong>только 1 поле</strong>, и заявка возвращается сразу этому же проверяющему (а одобрение ИБ не сгорает!).
+            <span class="check-line">✓ Убирает главный кошмар — прохождение 5-дневного круга заново.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">4. Финал: Сбои · Цифры · Пилот</div>
+        <ul>
+          <li><strong>Сбой 1 (нестандартный подрядчик, нет подходящего шаблона):</strong> пункт «Другой договор» с базовым набором полей + автоподстановкой по ИНН.</li>
+          <li><strong>Сбой 2 (проверяющий в отпуске):</strong> заявка не висит мёртвым грузом, через X часов уходит дежурному в очереди отдела.</li>
+          <li><strong>Цифры:</strong> среднее время согласования (было 5 дней → стало 1–2); доля возвратов; нагрузка на юристов и ИБ.</li>
+          <li><strong>Пилот:</strong> 5 менеджеров → пилот на одном направлении закупок → на всю компанию.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ===== CASE 5: IT SUPPORT ===== -->
+    <article class="case" id="c5">
+      <div class="case-num">Разбор 5 из 7 · Разделение хаоса на входе</div>
+      <h3 class="case-title">Внутренняя IT-поддержка · Общий чат тонет в заявках</h3>
+      <div class="case-brief">
+        <strong>Условие:</strong> Все сотрудники компании пишут в один общий чат IT-поддержки. Туда валится всё подряд: и мелочи вроде «как подключить принтер / дайте доступ», и срочные поломки («упал рабочий сервис у всего отдела»). Сотрудники ждут часами и не знают статус, а айтишники выгорают.
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">1. Постановка задачи</div>
+        <ul>
+          <li><strong>Роли и контекст:</strong> две роли — сотрудник (пишет с ПК/телефона, когда что-то сломалось) и инженер IT-поддержки (разбирает очередь с ПК).</li>
+          <li><strong>Проблема:</strong> один неструктурированный поток — срочные аварии тонут среди сотни однотипных мелких вопросов, статусов нет.</li>
+          <li><strong>Боль бизнеса:</strong> простой сотрудников, которые не могут работать, и выгорание дорогих IT-специалистов на банальной рутине.</li>
+          <li><strong>Цель:</strong> чтобы срочные поломки решались <strong>быстро</strong>, типовые мелочи закрывались <strong>без участия инженера</strong>, а сотрудник всегда видел <strong>статус</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">2. Вопросы: КАК → ПОЧЕМУ → МОЖНО</div>
+        <div class="qa-pair">
+          <div class="qa-q">КАК: «Как сейчас сотрудник обращается за помощью и как инженер её разбирает?»</div>
+          <div class="qa-a">Ответ: сотрудник пишет в общий чат «помогите, не работает» → инженер тратит 10 минут на уточнение, что именно сломалось и какая у него роль → в это время ещё 20 сообщений уносят срочную аварию наверх.</div>
+        </div>
+        <div class="qa-pair">
+          <div class="qa-q">ПОЧЕМУ: «Почему банальные вопросы вроде принтера и доступов вообще доходят до живого инженера?»</div>
+          <div class="qa-a">Ответ: инструкции где-то лежат на вики, но искать их лень, проще написать в чат.</div>
+          <div class="qa-why">→ Вывод: даём быстрый ответ / автодоступ прямо на входе ДО создания заявки!</div>
+        </div>
+        <div class="qa-pair">
+          <div class="qa-q">МОЖНО (данные): «Система ведь уже знает профиль сотрудника (отдел, город, модель ноутбука) и топ-5 самых частых поломок?»</div>
+          <div class="qa-a">Ответ: да, профиль есть в корпоративном логине, а 60% обращений — это 5 повторяющихся тем (пароль, VPN, принтер, доступы, софт).</div>
+        </div>
+        <div class="qa-pair">
+          <div class="qa-q">МОЖНО (рамки): «Есть ограничения — можем закрыть общий чат?»</div>
+          <div class="qa-a">Ответ: резко закрыть чат нельзя — люди привыкли в мессенджер, но можно перевести вход в простого бота/форму в том же мессенджере.</div>
+        </div>
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">3. Костяк решения (3 шага, без UI)</div>
+        <ul class="step-list">
+          <li><strong>Шаг 1. Понятный вход вместо хаоса в чате (бот/форма в 2 клика).</strong> Сотрудник выбирает тему из 4–5 частых кнопок (или «Срочно: ничего не работает»). Профиль и данные устройства подтягиваются сами — не надо писать руками.
+            <span class="check-line">✓ Убирает пустые сообщения «помогите» и сразу сортирует срочное.</span>
+          </li>
+          <li><strong>Шаг 2. Быстрое решение ДО живого инженера.</strong> Если это частая мелочь (принтер, VPN, типовой доступ) — сразу приходит короткая инструкция в 3 шага или кнопка «Получить доступ». Не помогло → в один клик уходит инженеру со всеми данными.
+            <span class="check-line">✓ Снимает до половины рутинной нагрузки с IT-команды.</span>
+          </li>
+          <li><strong>Шаг 3. Очередь по приоритетам + живой статус.</strong> У инженера срочные аварии всегда наверху списка, а сотруднику автоматически приходит статус: «Заявка №12 принята → В работе у Ивана → Готово».
+            <span class="check-line">✓ Убирает тревожные пинги «ну вы посмотрели?» и простой бизнеса.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">4. Финал: Сбои · Цифры · Пилот</div>
+        <ul>
+          <li><strong>Сбой 1 (все начнут жать «Срочно» ради скорости):</strong> в «Срочно» короткий уточняющий выбор («упало у отдела / не могу работать совсем»), а инженер может в 1 клик понизить приоритет.</li>
+          <li><strong>Сбой 2 (упал сам мессенджер или нет интернета на ноутбуке):</strong> короткий номер / вход с телефона на ту же форму.</li>
+          <li><strong>Цифры:</strong> доля обращений, закрытых самообслуживанием; время реакции на срочные поломки; меньше повторных «ну что там?».</li>
+          <li><strong>Пилот:</strong> 5 сотрудников → пилот на одном крупном отделе на 2 недели → раскатка на компанию.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ===== CASE 6: SALE TRACKER ===== -->
+    <article class="case" id="c6">
+      <div class="case-num">Разбор 6 из 7 · Общий трекер между отделами</div>
+      <h3 class="case-title">Подготовка крупной распродажи между 4 отделами</h3>
+      <div class="case-brief">
+        <strong>Условие:</strong> Перед крупной распродажей в Ozon должны сработать 4 отдела: коммерция (скидки), маркетинг (баннеры), логистика (запасы) и IT (нагрузка). Сейчас всё координируют в чатах и табличках. Непонятно, на ком всё тормозит, задачи срываются в последний вечер, и распродажа стартует с задержкой.
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">1. Постановка задачи</div>
+        <ul>
+          <li><strong>Роли и контекст:</strong> 4 команды (работают с ПК) + ответственный руководитель запуска распродажи, который собирает общую картину.</li>
+          <li><strong>Задача:</strong> вовремя и согласованно подготовить все части распродажи к дате старта.</li>
+          <li><strong>Проблема:</strong> нет единого места, где видно статус по всем отделам и на ком прямо сейчас всё застряло.</li>
+          <li><strong>Боль бизнеса:</strong> задержка старта крупной распродажи = прямая потеря миллионов выручки каждый час + авралы ночью перед запуском.</li>
+          <li><strong>Цель:</strong> чтобы распродажи запускались <strong>точно в срок</strong>, а задержки были видны <strong>заранее, а не за час до старта</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">2. Вопросы: КАК → ПОЧЕМУ → МОЖНО</div>
+        <div class="qa-pair">
+          <div class="qa-q">КАК: «Как сейчас 4 отдела готовят распродажу — шаг за шагом?»</div>
+          <div class="qa-a">Ответ: каждый отдел ведёт задачи у себя → маркетинг ждёт финальный список товаров от коммерции, но не знает, что коммерция его ещё не сдала → в последний день выясняется, что баннеры не готовы.</div>
+        </div>
+        <div class="qa-pair">
+          <div class="qa-q">ПОЧЕМУ: «Почему следующий отдел узнаёт о задержке предыдущего только в последний день, а не сразу?»</div>
+          <div class="qa-a">Ответ: нет общего чек-листа со сроками и связями «кто кого ждёт».</div>
+          <div class="qa-why">→ Вывод: нужен один общий чек-лист запуска с понятными сроками и блокерами!</div>
+        </div>
+        <div class="qa-pair">
+          <div class="qa-q">МОЖНО (данные): «Список шагов для каждой распродажи примерно одинаковый — можем сделать готовый шаблон чек-листа с обратным отсчётом от даты старта?»</div>
+          <div class="qa-a">Ответ: да! 80% задач повторяются от распродажи к распродаже (за 14 дней — скидки, за 7 — баннеры, за 3 — тест нагрузки).</div>
+        </div>
+        <div class="qa-pair">
+          <div class="qa-q">МОЖНО (рамки): «Можем заставить все 4 отдела отказаться от их привычных трекеров?»</div>
+          <div class="qa-a">Ответ: нет, у IT свой трекер, у маркетинга свой. Нужно только 1 общее окно статуса по ключевым точкам запуска.</div>
+        </div>
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">3. Костяк решения (3 шага, без UI)</div>
+        <ul class="step-list">
+          <li><strong>Шаг 1. Готовый шаблон запуска от даты старта.</strong> Руководитель создаёт распродажу и ставит дату старта — система сама разворачивает <strong>единый чек-лист контрольных точек</strong> по 4 отделам с автоматическими сроками («за 14 дней», «за 7 дней», «за 2 дня») и ответственным за каждый пункт.
+            <span class="check-line">✓ Сразу видно, кто за что отвечает и к какому дню, без ручной сборки таблиц.</span>
+          </li>
+          <li><strong>Шаг 2. Один экран готовности «Светофор + на ком висит».</strong> На одном экране 4 полосы отделов (Готово / В работе / Риск срыва) и простая связка «Маркетинг ждёт шаг Коммерции». Как только коммерция закрывает свой шаг — маркетингу <strong>автоматически приходит сигнал «можно брать в работу»</strong>.
+            <span class="check-line">✓ Закрывает главную боль «непонятно, на ком тормозит».</span>
+          </li>
+          <li><strong>Шаг 3. Раннее предупреждение ДО срыва.</strong> За 2 дня до дедлайна этапа, если статус не «Готово», ответственный и руководитель запуска получают чёткий сигнал — время решить проблему днём, а не в ночь перед стартом.
+            <span class="check-line">✓ Убирает ночные авралы и срывы даты запуска.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">4. Финал: Сбои · Цифры · Пилот</div>
+        <ul>
+          <li><strong>Сбой 1 (отдел забывает обновлять статус в общей доске):</strong> один короткий запрос раз в день в мессенджер «Этап в графике? Да / Есть риск» — обновляется в 1 клик, не заходя в систему.</li>
+          <li><strong>Сбой 2 (ответственный заболел или сдвинулась дата всей распродажи):</strong> при сдвиге даты старта все сроки пересчитываются автоматически; у каждого этапа есть заместитель.</li>
+          <li><strong>Цифры:</strong> процент распродаж, стартовавших точно в срок; количество просроченных контрольных точек.</li>
+          <li><strong>Пилот:</strong> обкатать на одной ближайшей небольшой акции → докрутить шаблон → перевести крупные распродажи.</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ===== CASE 7: EDTECH TERMS (FROM ANTON'S SCREENSHOT) ===== -->
+    <article class="case" id="c7">
+      <div class="case-num">Разбор 7 из 7 · Продуктовый кейс (из твоего скриншота)</div>
+      <h3 class="case-title">Обучающая платформа · Жалобы на непонятные термины в видеолекциях</h3>
+      <div class="case-brief">
+        <strong>Условие:</strong> На платформе много курсов (дизайн, маркетинг и др.), основной формат — видеолекции. Низкая готовность рекомендовать платформу. В отзывах ученики часто жалуются на непонятные термины в лекциях. Сейчас есть отдельный урок-словарь в начале курса и общая база терминов по кнопке со всех курсов сразу.
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">1. Постановка задачи</div>
+        <ul>
+          <li><strong>Роль и контекст:</strong> начинающий или middle-специалист, смотрит <strong>видеолекцию</strong> (с ПК или телефона), вовлечён в объяснение.</li>
+          <li><strong>Задача:</strong> понять материал лекции, не теряя нить рассказа.</li>
+          <li><strong>Проблема:</strong> в речи лектора звучит незнакомый термин — человек не понимает смысл, вынужден ставить видео на паузу, лезть в общую базу или в Google и часто находит определение не из контекста этого курса.</li>
+          <li><strong>Боль бизнеса:</strong> люди раздражаются, падает удовлетворённость и рекомендации платформы (меньше новых учеников по сарафану).</li>
+          <li><strong>Цель:</strong> снизить жалобы на непонятные термины и повысить готовность рекомендовать платформу (чтобы ученик понимал термин <strong>сразу, не выпадая из лекции</strong>).</li>
+        </ul>
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">2. Вопросы: КАК → ПОЧЕМУ → МОЖНО</div>
+        <div class="qa-pair">
+          <div class="qa-q">КАК: «Как ученик сейчас узнаёт незнакомый термин во время просмотра видео?»</div>
+          <div class="qa-a">Ответ: слышит термин → ставит паузу → уходит со страницы в общий словарь всех курсов (или в Google) → долго ищет среди десятков значений → возвращается, уже потеряв мысль.</div>
+        </div>
+        <div class="qa-pair">
+          <div class="qa-q">ПОЧЕМУ: «Почему словарь лежит отдельно в начале курса и смешан по всем направлениям, а не появляется прямо в момент, когда звучит термин в видео?»</div>
+          <div class="qa-a">Ответ: просто сделали одну общую страницу словаря для экономии, не привязывая к урокам.</div>
+          <div class="qa-why">→ Вывод: переносим объяснение прямо в контекст конкретного урока и в момент видео!</div>
+        </div>
+        <div class="qa-pair">
+          <div class="qa-q">МОЖНО (данные): «У видео ведь уже есть субтитры или текстовая расшифровка и список терминов этого курса — можем автоматически привязать термины к таймкодам?»</div>
+          <div class="qa-a">Ответ: да, субтитры и текст лекций есть почти везде, а определения методисты уже написали в стартовом уроке-словаре.</div>
+        </div>
+        <div class="qa-pair">
+          <div class="qa-q">МОЖНО (рамки): «Можем перезаписывать старые видеолекции?»</div>
+          <div class="qa-a">Ответ: нет, перезаписывать сотни часов видео слишком дорого — решение должно работать поверх готовых видео.</div>
+        </div>
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">3. Костяк решения (3 шага, без UI)</div>
+        <div class="say">
+          <span class="say-label">Говорю вслух</span>
+          <p>«Перезаписывать видео мы не можем, но у нас уже есть и тексты лекций, и правильные определения методистов. Главное — не выгонять ученика из видео в Google. Соберём простой костяк из 3 шагов:»</p>
+        </div>
+        <ul class="step-list">
+          <li><strong>Шаг 1. Подсказка термина прямо во время видео.</strong> Когда в лекции звучит сложный термин, в углу плеера на пару секунд аккуратно появляется чип с этим словом (и подчёркнутое слово в интерактивных субтитрах).
+            <span class="check-line">✓ Ученику не нужно искать слово руками и уходить со страницы.</span>
+          </li>
+          <li><strong>Шаг 2. Объяснение в 1 клик с автопаузой.</strong> Клик по термину ставит видео на мягкую паузу и открывает короткую карточку: <strong>простое объяснение именно в смысле этого курса + 1 жизненный пример</strong>. Закрыл карточку — видео спокойно пошло дальше с того же места.
+            <span class="check-line">✓ Закрывает главную боль: понимание мгновенно, без Google и потери нити.</span>
+          </li>
+          <li><strong>Шаг 3. Мини-словарь именно этого урока под видео.</strong> Под плеером — короткий список только тех терминов, которые встретились в <em>этой</em> лекции (с переходом к нужному таймкоду), а не свалка из всех курсов платформы.
+            <span class="check-line">✓ Удобно повторить после урока и работает даже для тех, кто пропустил всплывашку.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="case-step">
+        <div class="case-step-title">4. Финал: Сбои · Цифры · Пилот</div>
+        <ul>
+          <li><strong>Сбой 1 (встретился термин, которого нет в базе методистов):</strong> кнопка «Непонятное слово» прямо под видео — ученик отмечает таймкод, методисты видят, чего не хватает, и быстро добавляют в базу.</li>
+          <li><strong>Сбой 2 (опытному ученику подсказки мешают):</strong> простой переключатель «Скрыть подсказки терминов» прямо в плеере.</li>
+          <li><strong>Цифры:</strong> падение упоминаний «непонятные термины» в отзывах; рост оценки готовности рекомендовать (NPS) на пилотных курсах; клики по подсказкам.</li>
+          <li><strong>Пилот:</strong> проверить на 5 учениках → включить на 2 самых «жалобных» курсах → сравнить отзывы и NPS с остальными.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== ФРАЗЫ-СПАСАТЕЛИ ==================== -->
+  <section id="rescue">
+    <div class="sec-label">На любой неловкий момент</div>
+    <h2>Фразы-спасатели (просто прочти вслух пару раз)</h2>
+    <p>Если на созвоне вдруг станет некомфортно, повиснет пауза или интервьюер задаст каверзный вопрос — просто возьми одну из этих спокойных человеческих фраз.</p>
+
+    <div class="card">
+      <span class="card-tag blue">Если интервьюер отвечает сухо / «придумай сам»</span>
+      <div class="say">
+        <span class="say-label">Говорю вслух</span>
+        <p>«Окей, тогда давайте я возьму за основу самый простой рабочий вариант — […], и пойдём от него. Подойдёт?»</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-tag amber">На каверзный вопрос или критику (никогда не спорь!)</span>
+      <div class="say">
+        <span class="say-label">Говорю вслух</span>
+        <p>«Очень хорошая точка, спасибо! Тогда у нас два варианта: либо сразу добавим сюда [простую проверку], либо осознанно вынесем это во вторую версию, чтобы не раздувать старт. Как вам кажется разумнее?»</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-tag blue">Если затупил или поймал пустую голову</span>
+      <div class="say">
+        <span class="say-label">Говорю вслух</span>
+        <p>«Дайте мне буквально 20 секунд собраться с мыслями… Смотрите, я сейчас сомневаюсь между двумя путями — [вариант А] и [вариант Б]. Как бы вы со стороны продукта на это посмотрели?»</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="card-tag green">Если чувствуешь, что закапываешься в детали</span>
+      <div class="say">
+        <span class="say-label">Говорю вслух</span>
+        <p>«Чтобы мы не утонули в мелких деталях, давайте я зафиксирую основной костяк, сверимся с целью — и если останется время, вернёмся к деталям.»</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ФИНАЛ ==================== -->
+  <div class="final-box">
+    <h2 style="margin-top:0;">Главное перед 16:00</h2>
+    <p>У тебя 11 лет реального опыта в продуктовом дизайне. Всё, что написано выше — это не новая наука, а просто спокойный порядок того, что ты и так умеешь делать на работе:</p>
+    <p style="font-weight:800;font-size:1.05rem;">
+      1. Понять задачу (Роль · Проблема · Боль · Цель)<br>
+      2. Спросить по-человечески (КАК → ПОЧЕМУ → МОЖНО)<br>
+      3. Собрать простой костяк в 3 шага (без космолётов)<br>
+      4. Закрыть сбоями, цифрами и пилотом
+    </p>
+    <p style="margin-bottom:0;color:var(--ink-soft);">
+      Пройдись спокойно по улице, подыши воздухом, поешь и приходи на созвон отдохнувшим. Всё уже в голове — в 16:00 просто поговори с ними как сильный коллега. Удачи!
+    </p>
+  </div>
+
+</main>
+
+<button class="top-float" id="toTop" aria-label="Наверх">↑ Наверх</button>
+
+<script>
+  (function () {
+    const root = document.documentElement;
+    const progressBar = document.getElementById('progressBar');
+    const toTop = document.getElementById('toTop');
+    const themeBtn = document.getElementById('themeBtn');
+    const fontDown = document.getElementById('fontDown');
+    const fontUp = document.getElementById('fontUp');
+
+    let size = parseFloat(localStorage.getItem('wb16_size') || '17.5');
+    function applySize(val) {
+      size = Math.min(22, Math.max(15, val));
+      root.style.setProperty('--base-size', size + 'px');
+      localStorage.setItem('wb16_size', String(size));
+    }
+    applySize(size);
+
+    let theme = localStorage.getItem('wb16_theme') || 'light';
+    function applyTheme(t) {
+      theme = t;
+      if (t === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        themeBtn.textContent = '☀️';
+      } else {
+        root.removeAttribute('data-theme');
+        themeBtn.textContent = '🌙';
+      }
+      localStorage.setItem('wb16_theme', t);
+    }
+    applyTheme(theme);
+
+    themeBtn.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
+    fontDown.addEventListener('click', () => applySize(size - 1));
+    fontUp.addEventListener('click', () => applySize(size + 1));
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      progressBar.style.width = pct + '%';
+      if (window.scrollY > 420) {
+        toTop.classList.add('show');
+      } else {
+        toTop.classList.remove('show');
+      }
+    }, { passive: true });
+
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  })();
+</script>
+</body>
+</html>
